@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodVocab AI</title>
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <style>
+    body { width: 390px; }
+    .wrap { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .header { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 32px; height: 32px; border-radius: 8px; background: var(--accent-blue); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+    .title { font-size: 15px; font-weight: 700; margin: 0; }
+    .sub { font-size: 11.5px; color: var(--text-muted); margin: 0; }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #1e293b; border: 1px solid var(--border-subtle); border-radius: 999px; transition: 0.2s; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 2px; bottom: 2px; background: #ffffff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider { background: var(--accent-blue); border-color: var(--accent-blue); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    .status-line { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
+    .dot.listening { background: #3b82f6; }
+    .dot.paused { background: #94a3b8; }
+    .video-title { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 10px; line-height: 1.35; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: var(--text-muted); text-transform: uppercase; }
+    .link-action { background: none; border: none; color: #60a5fa; font-size: 12px; font-weight: 600; padding: 0; }
+
+    .add-form { display: none; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+    .add-form.open { display: flex; }
+    .form-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+    .lookup-result { margin-top: 8px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 8px 10px; font-size: 12px; display: none; }
+
+    .seg-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .seg-btn { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 7px 6px; font-size: 12px; font-weight: 600; }
+    .seg-btn.active { background: var(--accent-blue); color: #ffffff; border-color: var(--accent-blue); }
+
+    .check-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--text-secondary); padding: 4px 0; cursor: pointer; }
+    .footer-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .error-msg { background: var(--accent-blue-soft); border: 1px solid var(--accent-blue); padding: 6px 8px; border-radius: 6px; font-size: 11.5px; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1 class="title">PodVocab AI</h1>
+          <p class="sub" id="terms-count">0 built-in &amp; custom terms</p>
+        </div>
+      </div>
+      <label class="switch" title="Turn PodVocab AI On/Off">
+        <input type="checkbox" id="toggle-active" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="status-line">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Idle</span>
+      </div>
+      <p class="video-title" id="tab-title">Open a YouTube video or podcast tab</p>
+      <div id="diag-line" style="font-size:11px; color:var(--text-muted); margin:-4px 0 8px;">Pipeline: Idle</div>
+      <div class="two-col">
+        <button id="btn-show-aside" class="btn">Show Aside Pop-Up</button>
+        <button id="btn-side-panel" class="btn-secondary">Side Panel</button>
+      </div>
+      <div id="popup-error" class="error-msg"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <span class="section-label">Quick Dictionary Lookup</span>
+        <button id="btn-toggle-add" class="link-action">+ Add Word</button>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input id="lookup-input" class="input" placeholder="Type any tough term (e.g., cognitive dissonance)..." />
+        <button id="btn-lookup" class="btn" style="padding:8px 12px;">Go</button>
+      </div>
+      <div id="lookup-result" class="lookup-result"></div>
+
+      <div id="add-word-form" class="add-form">
+        <input id="add-term" class="input" placeholder="Term (e.g., Epistemology)" />
+        <div class="form-row">
+          <input id="add-pron" class="input" placeholder="Pronunciation" />
+          <select id="add-diff" class="select">
+            <option value="Beginner">Light (1)</option>
+            <option value="Intermediate" selected>Heavy (2)</option>
+            <option value="Advanced">Expert (3)</option>
+          </select>
+        </div>
+        <textarea id="add-meaning" class="textarea" rows="2" placeholder="Clear plain-English meaning..."></textarea>
+        <div class="two-col">
+          <button id="btn-cancel-add" class="btn-secondary">Cancel</button>
+          <button id="btn-save-add" class="btn">Save Term</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <span class="section-label">Difficulty Filter</span>
+        <span style="font-size:11.5px; color:var(--text-muted);" id="diff-label">All Tough</span>
+      </div>
+      <div class="seg-group">
+        <button class="seg-btn active" data-filter="All">All (1+)</button>
+        <button class="seg-btn" data-filter="Heavy">Heavy (2+)</button>
+        <button class="seg-btn" data-filter="Expert">Expert (3)</button>
+      </div>
+      <label class="check-row">
+        <span>Pause podcast &amp; speak meaning aloud</span>
+        <input type="checkbox" id="chk-speak-instead" />
+      </label>
+      <label class="check-row">
+        <span>Auto-capture YouTube captions silently</span>
+        <input type="checkbox" id="chk-silent-captions" />
+      </label>
+      <label class="check-row">
+        <span>Pause video when clicking a term</span>
+        <input type="checkbox" id="chk-pause-click" />
+      </label>
+    </div>
+
+    <div class="footer-nav">
+      <button id="open-dict" class="btn-secondary">Dictionary</button>
+      <button id="open-rev" class="btn-secondary">Revision</button>
+      <button id="open-settings" class="btn-secondary">Settings</button>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

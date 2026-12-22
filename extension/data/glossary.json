@@ -1,0 +1,72 @@
+[
+  {
+    "term": "Cognitive Dissonance",
+    "pronunciation": "KOG-nuh-tiv DIS-uh-nuhns",
+    "category": "General Knowledge",
+    "difficulty_level": "Intermediate",
+    "simple_definition": "The mental discomfort felt when holding two conflicting beliefs or values at the same time."
+  },
+  {
+    "term": "Epistemology",
+    "pronunciation": "ih-pis-tuh-MOL-uh-jee",
+    "category": "Science",
+    "difficulty_level": "Advanced",
+    "simple_definition": "The branch of philosophy that studies the nature, origin, and limits of human knowledge."
+  },
+  {
+    "term": "RAG",
+    "pronunciation": "rag (Retrieval-Augmented Generation)",
+    "category": "Artificial Intelligence",
+    "difficulty_level": "Intermediate",
+    "simple_definition": "A technique where an AI searches external documents for relevant facts before generating an answer."
+  },
+  {
+    "term": "LLM",
+    "pronunciation": "el-el-em (Large Language Model)",
+    "category": "Artificial Intelligence",
+    "difficulty_level": "Beginner",
+    "simple_definition": "An AI model trained on massive text data to understand and generate human-like language."
+  },
+  {
+    "term": "EBITDA",
+    "pronunciation": "EE-bit-dah",
+    "category": "Business",
+    "difficulty_level": "Intermediate",
+    "simple_definition": "Earnings Before Interest, Taxes, Depreciation, and Amortization—a measure of core operating profit."
+  },
+  {
+    "term": "Kubernetes",
+    "pronunciation": "koo-ber-NET-eez",
+    "category": "DevOps",
+    "difficulty_level": "Intermediate",
+    "simple_definition": "An open-source system for automating deployment, scaling, and management of containerized apps."
+  },
+  {
+    "term": "Heuristic",
+    "pronunciation": "hyoo-RIS-tik",
+    "category": "Software Engineering",
+    "difficulty_level": "Intermediate",
+    "simple_definition": "A practical rule-of-thumb or mental shortcut used to solve problems quickly."
+  },
+  {
+    "term": "Stochastic",
+    "pronunciation": "stuh-KAS-tik",
+    "category": "Mathematics",
+    "difficulty_level": "Advanced",
+    "simple_definition": "Having a random probability distribution that can be analyzed statistically but not predicted exactly."
+  },
+  {
+    "term": "Idempotent",
+    "pronunciation": "eye-dem-POH-tent",
+    "category": "Backend Development",
+    "difficulty_level": "Advanced",
+    "simple_definition": "An operation that produces the same result whether executed once or multiple times."
+  },
+  {
+    "term": "Zero-Trust",
+    "pronunciation": "ZEER-oh trust",
+    "category": "Cybersecurity",
+    "difficulty_level": "Intermediate",
+    "simple_definition": "A security model requiring strict identity verification for every user and device, inside or outside the network."
+  }
+]

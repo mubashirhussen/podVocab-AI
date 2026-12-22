@@ -1,0 +1,65 @@
+[
+  {
+    "domain": "Everyday Conversation",
+    "transcript": "We need to break down the problem and improve our daily approach.",
+    "expected_terms": {"break down": "Beginner", "improve": "Beginner", "approach": "Beginner"}
+  },
+  {
+    "domain": "Technology Podcast",
+    "transcript": "Kubernetes improves infrastructure scalability and zero-trust authentication.",
+    "expected_terms": {
+      "kubernetes": "Intermediate",
+      "infrastructure": "Intermediate",
+      "scalability": "Intermediate",
+      "zero-trust": "Intermediate",
+      "authentication": "Intermediate"
+    }
+  },
+  {
+    "domain": "AI Discussion",
+    "transcript": "A transformer model uses RAG to generate reliable answers.",
+    "expected_terms": {
+      "transformer": "Intermediate",
+      "model": "Beginner",
+      "rag": "Intermediate",
+      "generate": "Beginner",
+      "reliable": "Beginner"
+    }
+  },
+  {
+    "domain": "Programming Tutorial",
+    "transcript": "Make your API implementation idempotent and deterministic for resilience.",
+    "expected_terms": {
+      "api": "Beginner",
+      "implementation": "Intermediate",
+      "idempotent": "Hard",
+      "deterministic": "Hard",
+      "resilience": "Intermediate"
+    }
+  },
+  {
+    "domain": "Business Interview",
+    "transcript": "Managing EBITDA requires optimization and a clear trade-off.",
+    "expected_terms": {"ebitda": "Intermediate", "optimization": "Intermediate", "trade-off": "Intermediate"}
+  },
+  {
+    "domain": "Scientific Lecture",
+    "transcript": "Quantum superposition and stochastic convolution are heterogeneous processes.",
+    "expected_terms": {
+      "superposition": "Hard",
+      "stochastic": "Hard",
+      "convolution": "Hard",
+      "heterogeneous": "Hard"
+    }
+  },
+  {
+    "domain": "Academic Discussion",
+    "transcript": "Epistemology, ontological frameworks, and metacognition reduce cognitive dissonance.",
+    "expected_terms": {
+      "epistemology": "Hard",
+      "ontological": "Hard",
+      "metacognition": "Hard",
+      "cognitive dissonance": "Intermediate"
+    }
+  }
+]

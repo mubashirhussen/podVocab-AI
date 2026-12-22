@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "PodVocab AI — Podcast & YouTube Terminology Assistant",
+  "version": "1.0.0",
+  "description": "Continuously monitors captions or permitted tab audio on YouTube and podcasts, extracts contextual technical terminology with AI, and saves it to your personal dictionary.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "tabCapture",
+    "offscreen",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://en.wikipedia.org/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "PodVocab AI",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "dictionary/dictionary.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/content.js"],
+      "css": ["content/floating-panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["data/glossary.json"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

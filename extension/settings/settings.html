@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodVocab AI — Settings</title>
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <style>
+    .page { max-width: 760px; margin: 24px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .toggle { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+    .status-box { font-size: 12.5px; color: #93c5fd; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-brand">PodVocab AI</div>
+    <nav class="topnav-links">
+      <a class="nav-link" href="../dictionary/dictionary.html">Dictionary</a>
+      <a class="nav-link" href="../revision/revision.html">Revision</a>
+      <a class="nav-link active" href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h2 style="margin:0 0 12px; font-size:17px;">Backend & AI Provider Connection</h2>
+      <p style="margin:0 0 12px; font-size:12.5px; color:var(--text-muted);">
+        Provider API keys are stored securely on your FastAPI backend via environment variables — never inside the extension.
+      </p>
+      <div class="field">
+        <label>Backend API URL</label>
+        <input id="set-backend-url" class="input" placeholder="http://127.0.0.1:8000" />
+      </div>
+      <div class="field">
+        <label>Optional Backend Auth Token (X-PodVocab-Token)</label>
+        <input id="set-backend-token" type="password" class="input" placeholder="Leave empty if not enabled on backend" />
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button id="btn-test-conn" class="btn">Test Backend & AI Connection</button>
+        <button id="btn-save-settings" class="btn-secondary">Save Settings</button>
+      </div>
+      <div id="conn-status" class="status-box"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 12px; font-size:17px;">Listening & Explanation Preferences</h2>
+      <div class="field">
+        <label>Default Explanation Difficulty</label>
+        <select id="set-difficulty" class="select">
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Audio Chunk Interval (ms)</label>
+        <input id="set-chunk-ms" type="number" min="3000" max="15000" step="1000" class="input" />
+      </div>
+      <label class="toggle">
+        <span>Automatic terminology detection</span>
+        <input type="checkbox" id="set-autodetect" />
+      </label>
+      <label class="toggle">
+        <span>Automatic dictionary saving</span>
+        <input type="checkbox" id="set-autosave" />
+      </label>
+      <label class="toggle">
+        <span>Pause podcast &amp; speak meaning aloud (instead of podcast)</span>
+        <input type="checkbox" id="set-speak-instead" />
+      </label>
+      <label class="toggle">
+        <span>Auto-resume podcast after speaking meaning</span>
+        <input type="checkbox" id="set-auto-resume" />
+      </label>
+      <label class="toggle">
+        <span>Explicit consent for tab audio capture (Cloud STT)</span>
+        <input type="checkbox" id="set-consent" />
+      </label>
+      <label class="toggle">
+        <span>Prefer captions when available (YouTube)</span>
+        <input type="checkbox" id="set-prefer-captions" />
+      </label>
+      <label class="toggle">
+        <span>Show floating terminology panel on media pages</span>
+        <input type="checkbox" id="set-floating-panel" />
+      </label>
+      <label class="toggle" style="border-bottom:none;">
+        <span>Enable notifications</span>
+        <input type="checkbox" id="set-notifications" />
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 12px; font-size:17px;">Data Management</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btn-export-all" class="btn-secondary">Export Local Dictionary (JSON)</button>
+        <button id="btn-clear-data" class="btn-secondary">Clear Local Data</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

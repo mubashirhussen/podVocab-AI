@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodVocab AI — Personal Dictionary</title>
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <style>
+    .page { max-width: 1100px; margin: 24px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 16px; }
+    .toolbar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 10px; align-items: center; }
+    .actions-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .term-card { display: flex; flex-direction: column; gap: 8px; }
+    .term-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .term-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .term-meta { font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px; }
+    .term-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 520px; max-width: 100%; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    @media (max-width: 820px) { .toolbar { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-brand">PodVocab AI</div>
+    <nav class="topnav-links">
+      <a class="nav-link active" href="dictionary.html">Dictionary</a>
+      <a class="nav-link" href="../revision/revision.html">Revision</a>
+      <a class="nav-link" href="../settings/settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="actions-bar">
+      <div>
+        <h1 style="margin:0; font-size:22px;">Personal Terminology Dictionary</h1>
+        <p style="margin:2px 0 0; color:var(--text-muted); font-size:13px;" id="dict-summary">0 terms saved</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btn-add-term" class="btn">+ Add Term</button>
+        <button id="btn-add-cat" class="btn-secondary">+ Custom Category</button>
+        <button id="btn-export-json" class="btn-secondary">Export JSON</button>
+        <button id="btn-export-csv" class="btn-secondary">Export CSV</button>
+        <label class="btn-secondary" style="display:inline-flex; align-items:center;">
+          Import JSON
+          <input type="file" id="input-import" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <div class="card toolbar">
+      <input type="text" id="filter-search" class="input" placeholder="Search terms, definitions, or notes..." />
+      <select id="filter-category" class="select"><option value="">All Categories</option></select>
+      <select id="filter-difficulty" class="select">
+        <option value="">All Levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Hard">Hard / Advanced</option>
+      </select>
+      <select id="sort-by" class="select">
+        <option value="date_desc">Newest First</option>
+        <option value="date_asc">Oldest First</option>
+        <option value="alpha_asc">A → Z</option>
+        <option value="alpha_desc">Z → A</option>
+      </select>
+      <button id="btn-fav-only" class="btn-secondary">★ Favorites</button>
+    </div>
+
+    <div class="card" id="dict-stats-bar" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; text-align:center;">
+      <div><strong id="ds-total" style="font-size:20px; color:#60a5fa;">0</strong><div style="font-size:11px; color:var(--text-muted);">Total Detected</div></div>
+      <div><strong id="ds-beg" style="font-size:20px; color:#3b82f6;">0</strong><div style="font-size:11px; color:var(--text-muted);">Beginner</div></div>
+      <div><strong id="ds-int" style="font-size:20px; color:#93c5fd;">0</strong><div style="font-size:11px; color:var(--text-muted);">Intermediate</div></div>
+      <div><strong id="ds-hard" style="font-size:20px; color:#a78bfa;">0</strong><div style="font-size:11px; color:var(--text-muted);">Hard / Advanced</div></div>
+      <div><strong id="ds-learned" style="font-size:20px; color:#ffffff;">0</strong><div style="font-size:11px; color:var(--text-muted);">Learned</div></div>
+      <div><strong id="ds-rev" style="font-size:20px; color:#cbd5e1;">0</strong><div style="font-size:11px; color:var(--text-muted);">Awaiting Revision</div></div>
+    </div>
+
+    <div id="dict-grid" class="grid"></div>
+  </main>
+
+  <div id="term-modal" class="modal-backdrop">
+    <div class="card modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="modal-title" style="margin:0; font-size:18px;">Add Terminology</h2>
+        <button id="modal-close" class="btn-secondary" style="padding:4px 10px;">×</button>
+      </div>
+      <input type="hidden" id="edit-id" />
+      <label>Term <input id="edit-term" class="input" placeholder="e.g. Kubernetes" /></label>
+      <label>Category <select id="edit-category" class="select"></select></label>
+      <label>Difficulty
+        <select id="edit-difficulty" class="select">
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </label>
+      <label>Simple Definition <textarea id="edit-simple" class="textarea" rows="2"></textarea></label>
+      <label>Detailed Explanation <textarea id="edit-detail" class="textarea" rows="3"></textarea></label>
+      <label>Contextual Meaning <textarea id="edit-context-meaning" class="textarea" rows="2"></textarea></label>
+      <label>Example <input id="edit-example" class="input" /></label>
+      <label>User Notes <textarea id="edit-notes" class="textarea" rows="2"></textarea></label>
+      <div id="edit-occurrences" style="font-size:12px; color:var(--text-muted);"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="modal-cancel" class="btn-secondary">Cancel</button>
+        <button id="modal-save" class="btn">Save Terminology</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dictionary.js"></script>
+</body>
+</html>

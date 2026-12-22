@@ -1,0 +1,611 @@
+import { apiClient } from '../services/api-client.js';
+import {
+  getLocalDictionary,
+  getSessionState,
+  getSettings,
+  saveSettings,
+  setLocalDictionary,
+  setSessionState,
+  upsertLocalTerm
+} from '../services/storage.js';
+
+const OFFSCREEN_PATH = 'audio/offscreen.html';
+const recentTranscriptHashes = new Set();
+const recentExtractedTerms = new Map(); // normalized term -> timestamp
+let glossaryCache = null;
+
+const JS_STOPWORDS = new Set([
+  'about', 'after', 'again', 'against', 'almost', 'already', 'always', 'among', 'another',
+  'anything', 'around', 'because', 'become', 'before', 'behind', 'being', 'below', 'between',
+  'beyond', 'cannot', 'could', 'doing', 'during', 'either', 'enough', 'every', 'everyone',
+  'everything', 'following', 'found', 'further', 'getting', 'going', 'having', 'herself',
+  'himself', 'however', 'including', 'instead', 'itself', 'known', 'likely', 'little',
+  'maybe', 'might', 'myself', 'neither', 'never', 'nothing', 'often', 'other', 'others',
+  'ourselves', 'people', 'perhaps', 'possible', 'probably', 'quite', 'rather', 'really',
+  'right', 'should', 'since', 'someone', 'something', 'sometimes', 'still', 'always',
+  'their', 'theirs', 'themselves', 'there', 'these', 'they', 'thing', 'things', 'think',
+  'those', 'though', 'through', 'today', 'together', 'toward', 'towards', 'under', 'until',
+  'using', 'usually', 'where', 'whereas', 'whether', 'which', 'while', 'without', 'would',
+  'yourself', 'yourselves', 'actually', 'basically', 'literally', 'welcome', 'channel',
+  'subscribe', 'video', 'podcast', 'episode', 'thanks', 'thank', 'please', 'question'
+]);
+
+function classifyWordJS(word) {
+  const low = word.toLowerCase();
+  if (/^[A-Z0-9-]{2,6}$/.test(word)) return 'Intermediate';
+  if (/(ology|ological|asticity|morphism|ization|cognition|genous)$/i.test(low) || low.length >= 12) {
+    return 'Hard';
+  }
+  if (/(tion|ment|bility|ance|ence|ify|ize|ic|ous)$/i.test(low) || low.length >= 9) {
+    return 'Intermediate';
+  }
+  return 'Beginner';
+}
+
+async function loadGlossary() {
+  if (glossaryCache) return glossaryCache;
+  try {
+    const res = await fetch(chrome.runtime.getURL('data/glossary.json'));
+    const arr = await res.json();
+    glossaryCache = Array.isArray(arr) ? arr : [];
+  } catch {
+    glossaryCache = [];
+  }
+  return glossaryCache;
+}
+
+function hashText(text) {
+  return (text || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+async function ensureOffscreenDocument() {
+  const existing = await chrome.offscreen.hasDocument?.();
+  if (existing) return;
+  await chrome.offscreen.createDocument({
+    url: OFFSCREEN_PATH,
+    reasons: ['USER_MEDIA'],
+    justification: 'Capture permitted active tab audio while preserving playback for transcription.'
+  });
+}
+
+function broadcastState(session, settings) {
+  chrome.runtime.sendMessage({ type: 'SESSION_UPDATED', session, settings }).catch(() => {});
+  if (session?.tabId) {
+    chrome.tabs.sendMessage(session.tabId, { type: 'SESSION_UPDATED', session, settings }).catch(() => {});
+  }
+}
+
+async function lookupOnlineFallback(term, context = '', difficultyLevel = 'Intermediate', timestamp = '') {
+  const q = (term || '').trim().toLowerCase();
+  const [dict, glossary] = await Promise.all([getLocalDictionary(), loadGlossary()]);
+
+  const localHit = dict.find((d) => (d.term || '').trim().toLowerCase() === q);
+  if (localHit) return localHit;
+
+  const glossaryHit = glossary.find((g) => (g.term || '').trim().toLowerCase() === q);
+  if (glossaryHit) {
+    return {
+      ...glossaryHit,
+      detailed_explanation: glossaryHit.simple_definition,
+      contextual_meaning: context ? `Used in context: ${context.slice(0, 140)}` : glossaryHit.simple_definition,
+      real_world_example: '',
+      example_sentence: '',
+      related_terms: [],
+      original_context: context,
+      timestamp
+    };
+  }
+
+  // Free Dictionary API fallback
+  try {
+    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term.trim())}`);
+    if (res.ok) {
+      const data = await res.json();
+      const first = Array.isArray(data) ? data[0] : null;
+      const m = first?.meanings?.[0];
+      const def = m?.definitions?.[0]?.definition;
+      if (def) {
+        return {
+          term: first.word || term,
+          simple_definition: def,
+          detailed_explanation: def,
+          contextual_meaning: context || def,
+          real_world_example: m?.definitions?.[0]?.example || '',
+          example_sentence: m?.definitions?.[0]?.example || '',
+          category: m?.partOfSpeech || 'General Knowledge',
+          related_terms: [],
+          difficulty_level: difficultyLevel,
+          original_context: context,
+          timestamp
+        };
+      }
+    }
+  } catch {}
+
+  // Wikipedia REST Summary fallback
+  try {
+    const slug = encodeURIComponent(term.trim().replace(/\s+/g, '_'));
+    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.extract && data.type !== 'disambiguation') {
+        const sentences = data.extract.match(/[^.!?]+[.!?]+/g) || [data.extract];
+        const concise = sentences.slice(0, 2).join(' ').trim();
+        return {
+          term: data.title || term,
+          simple_definition: concise,
+          detailed_explanation: data.extract,
+          contextual_meaning: context || concise,
+          real_world_example: '',
+          example_sentence: '',
+          category: 'General Knowledge',
+          related_terms: [],
+          difficulty_level: difficultyLevel,
+          original_context: context,
+          timestamp
+        };
+      }
+    }
+  } catch {}
+
+  return null;
+}
+
+async function extractTermsOffline(text, context = '', difficultyLevel = 'Intermediate', timestamp = '') {
+  console.info('[VOCABULARY] Extraction started (local NLP + online dictionary fallback).');
+  const glossary = await loadGlossary();
+  const glossaryMap = new Map(glossary.map((g) => [(g.term || '').toLowerCase(), g]));
+  const lower = (text || '').toLowerCase();
+  const candidates = [];
+  const seen = new Set();
+  const now = Date.now();
+
+  // 1. Glossary multiword & single-word matches
+  for (const g of glossary) {
+    const key = (g.term || '').toLowerCase();
+    if (!key) continue;
+    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (new RegExp(`\\b${escaped}\\b`, 'i').test(lower)) {
+      seen.add(key);
+      candidates.push({ term: g.term, preset: g, confidence: 0.92 });
+    }
+  }
+
+  // 2. General NLP extraction: acronyms, hyphenated terms, and meaningful English/technical words (>= 6 chars)
+  const tokens = (text || '').match(/\b[A-Za-z][A-Za-z0-9-]{1,}\b/g) || [];
+  for (const tok of tokens) {
+    const low = tok.toLowerCase();
+    if (seen.has(low) || JS_STOPWORDS.has(low)) continue;
+    const lastSeen = recentExtractedTerms.get(low) || 0;
+    if (now - lastSeen < 120000) continue; // avoid repeating same word across consecutive segments
+
+    const isAcronym = /^[A-Z]{2,6}$/.test(tok) && !['THE', 'AND', 'FOR', 'YOU', 'ARE', 'NOT', 'USA'].includes(tok);
+    const isMidProper = tok[0] === tok[0].toUpperCase() && !isAcronym && !text.startsWith(tok);
+    if (!isAcronym && (isMidProper || low.length < 6)) continue;
+
+    seen.add(low);
+    candidates.push({ term: tok, preset: glossaryMap.get(low) || null, confidence: isAcronym ? 0.82 : 0.78 });
+    if (candidates.length >= 6) break;
+  }
+
+  console.info(`[VOCABULARY] ${candidates.length} candidate terms identified.`);
+  if (!candidates.length) return [];
+
+  const resolved = await Promise.all(
+    candidates.slice(0, 4).map(async (c) => {
+      recentExtractedTerms.set(c.term.toLowerCase(), now);
+      if (c.preset) {
+        return {
+          ...c.preset,
+          detailed_explanation: c.preset.simple_definition,
+          contextual_meaning: context ? `In this discussion: ${context.slice(0, 140)}` : c.preset.simple_definition,
+          real_world_example: '',
+          example_sentence: '',
+          related_terms: [],
+          difficulty_level: c.preset.difficulty_level || classifyWordJS(c.term),
+          original_context: context,
+          timestamp,
+          confidence: c.confidence,
+          confidence_level: 'High'
+        };
+      }
+      const looked = await lookupOnlineFallback(c.term, context, classifyWordJS(c.term), timestamp);
+      if (!looked) return null;
+      return {
+        ...looked,
+        difficulty_level: looked.difficulty_level || classifyWordJS(c.term),
+        confidence: c.confidence,
+        confidence_level: 'Medium'
+      };
+    })
+  );
+
+  const valid = resolved.filter(Boolean);
+  console.info(`[CLASSIFICATION] Difficulty levels assigned for ${valid.length} term(s).`);
+  return valid;
+}
+
+async function handleTranscriptText(text, meta = {}) {
+  const session = await getSessionState();
+  if (session.status !== 'listening') return { ok: true, skipped: true };
+
+  const clean = hashText(text);
+  if (!clean || clean.length < 12 || recentTranscriptHashes.has(clean)) {
+    return { ok: true, duplicate: true };
+  }
+  recentTranscriptHashes.add(clean);
+  if (recentTranscriptHashes.size > 150) {
+    const first = recentTranscriptHashes.values().next().value;
+    recentTranscriptHashes.delete(first);
+  }
+
+  const settings = await getSettings();
+  if (!settings.autoDetect) return { ok: true, autoDetectOff: true };
+
+  try {
+    if (session.tabId) {
+      chrome.tabs.sendMessage(session.tabId, { type: 'PROCESSING_STARTED' }).catch(() => {});
+    }
+
+    let explanations = [];
+    let backendOnline = false;
+    try {
+      const res = await apiClient.processVocabulary({
+        transcript: text,
+        context: meta.context || text,
+        learner_level: settings.difficultyLevel === 'Advanced' ? 'Hard' : settings.difficultyLevel || 'All',
+        source_website: meta.sourceWebsite || '',
+        source_title: meta.sourceTitle || session.tabTitle || '',
+        timestamp: meta.timestamp || '',
+        auto_save: Boolean(settings.autoSave)
+      });
+      backendOnline = true;
+      explanations = res?.items || [];
+      console.info(`[AI] Backend returned ${explanations.length} contextual explanation(s).`);
+    } catch {
+      console.info('[VOCABULARY] Backend offline; using local NLP + dictionary fallback.');
+      explanations = await extractTermsOffline(
+        text,
+        meta.context || text,
+        settings.difficultyLevel || 'Intermediate',
+        meta.timestamp || ''
+      );
+      if (!explanations.length) {
+        const qData = await chrome.storage.local.get(['offlineQueue']);
+        const queue = Array.isArray(qData.offlineQueue) ? qData.offlineQueue : [];
+        queue.push({ text, meta, queuedAt: Date.now() });
+        await chrome.storage.local.set({ offlineQueue: queue.slice(-25) });
+      }
+    }
+
+    const diagUpdate = {
+      ...(session.diagnostics || {}),
+      transcriptionStatus: 'active',
+      backendConnectivity: backendOnline ? 'connected' : 'offline_fallback',
+      extractionStatus: explanations.length ? `extracted (${explanations.length})` : 'no_new_terms',
+      meaningStatus: explanations.length ? 'generated' : 'idle',
+      storageStatus: settings.autoSave && explanations.length ? 'saved' : (session.diagnostics?.storageStatus || 'idle')
+    };
+
+    if (explanations.length) {
+      const updatedRecent = [...explanations, ...(session.recentTerms || [])].slice(0, 15);
+      const nextSession = await setSessionState({
+        detectedCount: (session.detectedCount || 0) + explanations.length,
+        recentTerms: updatedRecent,
+        diagnostics: diagUpdate,
+        lastError: ''
+      });
+
+      if (settings.autoSave) {
+        for (const exp of explanations) {
+          await upsertLocalTerm({
+            ...exp,
+            source_website: meta.sourceWebsite || '',
+            source_title: meta.sourceTitle || session.tabTitle || '',
+            original_context: meta.context || text
+          });
+        }
+        console.info(`[DICTIONARY] Saved ${explanations.length} vocabulary item(s) automatically.`);
+      }
+
+      if (nextSession.tabId) {
+        console.info('[DISPLAY] Delivering vocabulary to floating panel.');
+        chrome.tabs
+          .sendMessage(nextSession.tabId, {
+            type: 'NEW_EXPLANATIONS',
+            explanations,
+            session: nextSession
+          })
+          .catch(() => {});
+      }
+      broadcastState(nextSession, settings);
+    } else {
+      const nextSession = await setSessionState({ diagnostics: diagUpdate });
+      if (nextSession.tabId) {
+        chrome.tabs.sendMessage(nextSession.tabId, { type: 'PROCESSING_FINISHED' }).catch(() => {});
+      }
+      broadcastState(nextSession, settings);
+    }
+
+    return { ok: true, explanations };
+  } catch (err) {
+    const nextSession = await setSessionState({ lastError: err?.message || 'Processing failed' });
+    broadcastState(nextSession, settings);
+    return { ok: false, error: err?.message };
+  }
+}
+
+async function startListening(tab, mode = 'captions') {
+  const settings = await getSettings();
+  if (!tab?.id) throw new Error('No active tab found.');
+
+  if (mode === 'tab_audio') {
+    if (!settings.audioCaptureConsent) {
+      throw new Error('Explicit audio capture consent is required in Settings before capturing tab audio.');
+    }
+    await ensureOffscreenDocument();
+    const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
+    const offRes = await chrome.runtime.sendMessage({
+      type: 'OFFSCREEN_START_CAPTURE',
+      streamId,
+      backendUrl: settings.backendUrl,
+      backendToken: settings.backendToken,
+      chunkIntervalMs: settings.chunkIntervalMs
+    });
+    if (!offRes?.ok) throw new Error(offRes?.error || 'Failed to start tab audio capture.');
+  }
+
+  const nextSession = await setSessionState({
+    status: 'listening',
+    mode,
+    tabId: tab.id,
+    tabTitle: tab.title || tab.url || 'Active Tab',
+    lastError: ''
+  });
+
+  chrome.tabs.sendMessage(tab.id, { type: 'START_CONTENT_LISTENING', mode, settings }).catch(() => {});
+  broadcastState(nextSession, settings);
+  return nextSession;
+}
+
+async function stopListening() {
+  const session = await getSessionState();
+  const settings = await getSettings();
+  await chrome.runtime.sendMessage({ type: 'OFFSCREEN_STOP_CAPTURE' }).catch(() => {});
+  if (session.tabId) {
+    chrome.tabs.sendMessage(session.tabId, { type: 'STOP_CONTENT_LISTENING' }).catch(() => {});
+  }
+  const nextSession = await setSessionState({ status: 'idle', lastError: '' });
+  broadcastState(nextSession, settings);
+  return nextSession;
+}
+
+chrome.runtime.onInstalled.addListener(async () => {
+  await getSettings();
+  await getSessionState();
+});
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  (async () => {
+    try {
+      switch (message.type) {
+        case 'GET_FULL_STATE': {
+          const [settings, session, dictionary, glossary] = await Promise.all([
+            getSettings(),
+            getSessionState(),
+            getLocalDictionary(),
+            loadGlossary()
+          ]);
+          sendResponse({
+            ok: true,
+            settings,
+            session,
+            dictionary,
+            glossaryCount: glossary.length
+          });
+          break;
+        }
+        case 'OPEN_SIDE_PANEL': {
+          const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+          if (tab?.windowId && chrome.sidePanel?.open) {
+            await chrome.sidePanel.open({ windowId: tab.windowId });
+          }
+          sendResponse({ ok: true });
+          break;
+        }
+        case 'QUICK_LOOKUP': {
+          const q = (message.term || '').trim().toLowerCase();
+          const [dict, glossary, settings] = await Promise.all([
+            getLocalDictionary(),
+            loadGlossary(),
+            getSettings()
+          ]);
+          const localHit = dict.find((d) => (d.term || '').trim().toLowerCase() === q);
+          if (localHit) {
+            sendResponse({ ok: true, entry: localHit });
+            break;
+          }
+          const glossaryHit = glossary.find((g) => (g.term || '').trim().toLowerCase() === q);
+          if (glossaryHit) {
+            sendResponse({ ok: true, entry: glossaryHit });
+            break;
+          }
+          try {
+            const explained = await apiClient.explainTerm({
+              term: message.term,
+              transcript_context: '',
+              difficulty_level: settings.difficultyLevel || 'Intermediate',
+              source_website: message.sourceWebsite || '',
+              source_title: message.sourceTitle || '',
+              timestamp: ''
+            });
+            sendResponse({ ok: true, entry: explained });
+          } catch {
+            const fallback = await lookupOnlineFallback(
+              message.term,
+              '',
+              settings.difficultyLevel || 'Intermediate',
+              ''
+            );
+            if (fallback) {
+              sendResponse({ ok: true, entry: fallback });
+            } else {
+              sendResponse({ ok: false, error: `No definition found for "${message.term}".` });
+            }
+          }
+          break;
+        }
+        case 'UPDATE_SETTINGS': {
+          const settings = await saveSettings(message.settings || {});
+          const session = await getSessionState();
+          broadcastState(session, settings);
+          sendResponse({ ok: true, settings });
+          break;
+        }
+        case 'START_LISTENING': {
+          const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+          const session = await startListening(message.tab || activeTab, message.mode || 'captions');
+          sendResponse({ ok: true, session });
+          break;
+        }
+        case 'PAUSE_LISTENING': {
+          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_PAUSE_CAPTURE' }).catch(() => {});
+          const session = await setSessionState({ status: 'paused' });
+          broadcastState(session, await getSettings());
+          sendResponse({ ok: true, session });
+          break;
+        }
+        case 'RESUME_LISTENING': {
+          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_RESUME_CAPTURE' }).catch(() => {});
+          const session = await setSessionState({ status: 'listening' });
+          broadcastState(session, await getSettings());
+          sendResponse({ ok: true, session });
+          break;
+        }
+        case 'MUTE_PROCESSING': {
+          const muted = Boolean(message.muted);
+          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_MUTE_PROCESSING', muted }).catch(() => {});
+          const session = await setSessionState({ status: muted ? 'muted' : 'listening' });
+          broadcastState(session, await getSettings());
+          sendResponse({ ok: true, session });
+          break;
+        }
+        case 'STOP_LISTENING': {
+          const session = await stopListening();
+          sendResponse({ ok: true, session });
+          break;
+        }
+        case 'CAPTION_STATUS': {
+          const session = await getSessionState();
+          const diag = {
+            ...(session.diagnostics || {}),
+            captionAvailability: message.available ? `available (${message.source})` : 'unavailable'
+          };
+          await setSessionState({ diagnostics: diag });
+          console.info(`[CAPTIONS] Availability: ${diag.captionAvailability}`);
+          if (!message.available && session.status === 'listening' && session.mode === 'captions') {
+            const settings = await getSettings();
+            if (settings.audioCaptureConsent) {
+              const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+              if (activeTab?.id) {
+                console.info('[AUDIO] Captions unavailable; switching to Tab Audio capture.');
+                await startListening(activeTab, 'tab_audio');
+              }
+            }
+          }
+          sendResponse({ ok: true });
+          break;
+        }
+        case 'CAPTION_SEGMENT': {
+          const res = await handleTranscriptText(message.text, {
+            context: message.context,
+            sourceWebsite: sender.tab?.url || '',
+            sourceTitle: message.sourceTitle || sender.tab?.title || '',
+            timestamp: message.timestamp || ''
+          });
+          sendResponse(res);
+          break;
+        }
+        case 'TRANSCRIPT_FROM_AUDIO': {
+          const session = await getSessionState();
+          const res = await handleTranscriptText(message.text, {
+            timestamp: message.timestamp || '',
+            sourceTitle: session.tabTitle || ''
+          });
+          sendResponse(res);
+          break;
+        }
+        case 'EXPLAIN_SINGLE_TERM': {
+          const settings = await getSettings();
+          try {
+            const explained = await apiClient.explainTerm({
+              term: message.term,
+              transcript_context: message.context || '',
+              difficulty_level: message.difficultyLevel || settings.difficultyLevel || 'Intermediate',
+              source_website: message.sourceWebsite || sender.tab?.url || '',
+              source_title: message.sourceTitle || sender.tab?.title || '',
+              timestamp: message.timestamp || ''
+            });
+            sendResponse({ ok: true, explanation: explained });
+          } catch {
+            const fallback = await lookupOnlineFallback(
+              message.term,
+              message.context || '',
+              message.difficultyLevel || settings.difficultyLevel || 'Intermediate',
+              message.timestamp || ''
+            );
+            if (fallback) {
+              sendResponse({ ok: true, explanation: fallback });
+            } else {
+              sendResponse({ ok: false, error: `No definition found for "${message.term}".` });
+            }
+          }
+          break;
+        }
+        case 'SAVE_TERM': {
+          const termPayload = message.term;
+          const localSaved = await upsertLocalTerm(termPayload);
+          try {
+            const remoteSaved = await apiClient.saveDictionaryTerm({
+              term: localSaved.term,
+              simple_definition: localSaved.simple_definition,
+              detailed_explanation: localSaved.detailed_explanation,
+              contextual_meaning: localSaved.contextual_meaning,
+              category: localSaved.category,
+              example: localSaved.example,
+              example_sentence: localSaved.example_sentence,
+              related_terms: localSaved.related_terms,
+              difficulty_level: localSaved.difficulty_level,
+              source_website: localSaved.source_website,
+              source_title: localSaved.source_title,
+              timestamp: localSaved.timestamp,
+              original_context: termPayload.original_context || ''
+            });
+            await upsertLocalTerm(remoteSaved);
+          } catch {
+            // Local-first: keep saved locally even if backend is offline
+          }
+          sendResponse({ ok: true, item: localSaved });
+          break;
+        }
+        case 'AUDIO_CAPTURE_ERROR': {
+          const session = await setSessionState({ status: 'error', lastError: message.error || 'Audio error' });
+          broadcastState(session, await getSettings());
+          sendResponse({ ok: true });
+          break;
+        }
+        case 'CLEAR_LOCAL_DATA': {
+          await setLocalDictionary([]);
+          await setSessionState({ detectedCount: 0, recentTerms: [], lastError: '' });
+          sendResponse({ ok: true });
+          break;
+        }
+        default:
+          sendResponse({ ok: false, error: 'Unknown message type' });
+      }
+    } catch (err) {
+      sendResponse({ ok: false, error: err?.message || 'Service worker error' });
+    }
+  })();
+  return true;
+});
