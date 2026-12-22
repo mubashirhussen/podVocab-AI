@@ -251,6 +251,13 @@ async def process_vocabulary(req: VocabularyProcessRequest) -> VocabularyProcess
     saved_ids: list[str] = []
 
     for cand in [c for c in nlp_candidates if c is not None][: req.max_terms]:
+        norm = dictionary_service.normalize_term(cand.term)
+        with get_conn() as conn:
+            existing_row = conn.execute(
+                "SELECT id, familiarity_status FROM dictionary_terms WHERE normalized_term = ?",
+                (norm,),
+            ).fetchone()
+
         item = await _build_vocabulary_item(
             term=cand.term,
             context=safe_context,
@@ -259,6 +266,21 @@ async def process_vocabulary(req: VocabularyProcessRequest) -> VocabularyProcess
             confidence=cand.confidence,
             llm_provider=llm,
         )
+
+        if existing_row and existing_row["familiarity_status"] == "Mastered":
+            # Increment occurrence_count in DB, but avoid repeatedly showing Mastered words
+            _upsert_vocabulary_item(
+                item=item,
+                source_website=req.source_website,
+                source_title=req.source_title,
+                timestamp=req.timestamp,
+                original_context=safe_context,
+            )
+            continue
+
+        if existing_row:
+            item.familiarity_status = existing_row["familiarity_status"]
+
         items.append(item)
         # Save High and provisional Medium confidence items automatically; do not auto-save Low confidence
         if req.auto_save and item.confidence_level in {"High", "Medium"}:

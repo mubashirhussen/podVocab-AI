@@ -17,6 +17,8 @@
   let ytLastCueIdx = -1;
   let ytVideoEl = null;
   let ytLoadedVideoId = '';
+  let captionPollTimer = null;
+  let domCaptionConfirmed = false;
   let wasPlayingBeforeSpeak = false;
   let speakingMediaEl = null;
 
@@ -120,15 +122,21 @@
   function queueCaptionLine(line) {
     const clean = (line || '').replace(/\s+/g, ' ').trim();
     if (!clean || clean === lastCaptionLine) return;
+
+    // If YouTube progressively appends words to the same caption line, replace the prefix in buffer
+    if (lastCaptionLine && clean.startsWith(lastCaptionLine) && captionBuffer.length > 0) {
+      captionBuffer[captionBuffer.length - 1] = clean;
+    } else {
+      captionBuffer.push(clean);
+    }
     lastCaptionLine = clean;
     console.debug('[CAPTIONS] New caption segment received:', clean);
-    captionBuffer.push(clean);
 
     clearTimeout(bufferTimer);
-    if (captionBuffer.join(' ').length >= 110) {
+    if (captionBuffer.join(' ').length >= 90 || /[.!?]$/.test(clean)) {
       flushCaptionBuffer();
     } else {
-      bufferTimer = setTimeout(flushCaptionLineSafe, 2500);
+      bufferTimer = setTimeout(flushCaptionLineSafe, 2000);
     }
   }
 
@@ -347,12 +355,16 @@
 
       const ctx = document.createElement('p');
       ctx.className = 'pv-context';
-      ctx.textContent = item.contextual_meaning ? `Context: ${item.contextual_meaning}` : '';
+      const tsText = item.timestamp ? ` [${item.timestamp}]` : '';
+      ctx.textContent = item.contextual_meaning
+        ? `In this sentence${tsText}: ${item.contextual_meaning}`
+        : `Detected${tsText} • Auto-saved`;
 
       const detail = document.createElement('p');
       detail.className = 'pv-detail';
       detail.style.display = 'none';
-      detail.textContent = `${item.part_of_speech ? `[${item.part_of_speech}] ` : ''}${item.detailed_explanation || ''}${item.example_sentence ? ` Example: ${item.example_sentence}` : ''}`;
+      const synText = item.synonyms?.length ? ` • Synonyms: ${item.synonyms.join(', ')}` : '';
+      detail.textContent = `${item.part_of_speech ? `[${item.part_of_speech}] ` : ''}${item.detailed_explanation || ''}${item.example_sentence ? ` Example: ${item.example_sentence}` : ''}${synText}`;
 
       const actions = document.createElement('div');
       actions.className = 'pv-card-actions';
@@ -371,40 +383,18 @@
         toggleBtn.textContent = shown ? 'View Details' : 'Hide';
       });
 
-      const saveBtn = document.createElement('button');
-      saveBtn.type = 'button';
-      saveBtn.className = 'pv-mini-btn pv-save';
-      saveBtn.textContent = 'Save';
-      saveBtn.addEventListener('click', async () => {
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'Saving...';
-        const res = await safeSendMessage({
-          type: 'SAVE_TERM',
-          term: {
-            ...item,
-            difficulty_level: lvl,
-            source_website: location.href,
-            source_title: getSourceTitle()
-          }
-        });
-        saveBtn.textContent = res?.ok ? 'Saved' : 'Retry';
-        saveBtn.disabled = false;
-      });
-
-      const knownBtn = document.createElement('button');
-      knownBtn.type = 'button';
-      knownBtn.className = 'pv-mini-btn';
-      knownBtn.textContent = item.known ? 'Known ✓' : 'Mark as Known';
-      knownBtn.addEventListener('click', async () => {
-        item.known = !item.known;
+      const familiarBtn = document.createElement('button');
+      familiarBtn.type = 'button';
+      familiarBtn.className = 'pv-mini-btn';
+      familiarBtn.textContent = item.familiarity_status === 'Familiar' ? 'Familiar ✓' : 'Familiar';
+      familiarBtn.addEventListener('click', async () => {
+        item.familiarity_status = 'Familiar';
         await safeSendMessage({
           type: 'SAVE_TERM',
           term: {
             ...item,
             difficulty_level: lvl,
-            known: item.known,
-            understood: item.known,
-            needs_revision: !item.known,
+            familiarity_status: 'Familiar',
             source_website: location.href,
             source_title: getSourceTitle()
           }
@@ -412,7 +402,51 @@
         renderExplanationCards();
       });
 
-      actions.append(toggleBtn, saveBtn, knownBtn);
+      const masteredBtn = document.createElement('button');
+      masteredBtn.type = 'button';
+      masteredBtn.className = 'pv-mini-btn';
+      masteredBtn.textContent = item.familiarity_status === 'Mastered' ? 'Mastered ✓' : 'Mastered';
+      masteredBtn.addEventListener('click', async () => {
+        item.familiarity_status = 'Mastered';
+        item.known = true;
+        await safeSendMessage({
+          type: 'SAVE_TERM',
+          term: {
+            ...item,
+            difficulty_level: lvl,
+            known: true,
+            understood: true,
+            familiarity_status: 'Mastered',
+            needs_revision: false,
+            source_website: location.href,
+            source_title: getSourceTitle()
+          }
+        });
+        currentExplanations = currentExplanations.filter((x) => x.term !== item.term);
+        renderExplanationCards();
+      });
+
+      const favBtn = document.createElement('button');
+      favBtn.type = 'button';
+      favBtn.className = 'pv-mini-btn';
+      favBtn.textContent = item.favorite ? '★' : '☆';
+      favBtn.title = 'Favorite';
+      favBtn.addEventListener('click', async () => {
+        item.favorite = !item.favorite;
+        await safeSendMessage({
+          type: 'SAVE_TERM',
+          term: {
+            ...item,
+            difficulty_level: lvl,
+            favorite: item.favorite,
+            source_website: location.href,
+            source_title: getSourceTitle()
+          }
+        });
+        renderExplanationCards();
+      });
+
+      actions.append(toggleBtn, familiarBtn, masteredBtn, favBtn);
       card.append(head, simple);
       if (item.contextual_meaning) card.append(ctx);
       card.append(detail, actions);
@@ -563,8 +597,27 @@
     return attached;
   }
 
+  function readVisibleYouTubeCaptions() {
+    if (!isListening || sessionState.status !== 'listening') return;
+    const segs = document.querySelectorAll('.ytp-caption-segment');
+    if (!segs.length) return;
+    const text = Array.from(segs)
+      .map((s) => s.textContent)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!text) return;
+    if (!domCaptionConfirmed) {
+      domCaptionConfirmed = true;
+      safeSendMessage({ type: 'CAPTION_STATUS', available: true, source: 'youtube_dom' });
+    }
+    queueCaptionLine(text);
+  }
+
   async function startCaptionObserver() {
     if (captionObserver) captionObserver.disconnect();
+    if (captionPollTimer) clearInterval(captionPollTimer);
+    domCaptionConfirmed = false;
 
     // 1. Try silent YouTube captionTracks first (works even when CC is OFF)
     const hasSilentYt = await loadYouTubeCaptionTrack();
@@ -583,26 +636,29 @@
 
     // 2. Attach HTML5 <track> listeners for non-YouTube podcast/video players
     const hasHtml5Tracks = attachHtml5TextTracks();
-    if (!hasSilentYt && !hasHtml5Tracks && !location.hostname.includes('youtube.com')) {
+    const hasDomCaptionsNow = document.querySelectorAll('.ytp-caption-segment').length > 0;
+    if (hasDomCaptionsNow) {
+      readVisibleYouTubeCaptions();
+    } else if (!hasSilentYt && !hasHtml5Tracks && !location.hostname.includes('youtube.com')) {
       safeSendMessage({ type: 'CAPTION_STATUS', available: false, source: 'none' });
     }
 
-    // 3. Always observe live YouTube DOM caption segments as well
+    // 3. Observe live YouTube DOM caption segments + 600ms poll fallback
     captionObserver = new MutationObserver(() => {
-      if (!isListening || sessionState.status !== 'listening') return;
-      const segs = document.querySelectorAll('.ytp-caption-segment');
-      if (segs.length) {
-        const text = Array.from(segs).map((s) => s.textContent).join(' ');
-        queueCaptionLine(text);
-      }
+      readVisibleYouTubeCaptions();
     });
     captionObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    captionPollTimer = setInterval(readVisibleYouTubeCaptions, 600);
   }
 
   function stopCaptionObserver() {
     if (captionObserver) {
       captionObserver.disconnect();
       captionObserver = null;
+    }
+    if (captionPollTimer) {
+      clearInterval(captionPollTimer);
+      captionPollTimer = null;
     }
     if (ytVideoEl) {
       ytVideoEl.removeEventListener('timeupdate', onYouTubeTimeUpdate);

@@ -288,13 +288,12 @@ async function handleTranscriptText(text, meta = {}) {
     };
 
     if (explanations.length) {
-      const updatedRecent = [...explanations, ...(session.recentTerms || [])].slice(0, 15);
-      const nextSession = await setSessionState({
-        detectedCount: (session.detectedCount || 0) + explanations.length,
-        recentTerms: updatedRecent,
-        diagnostics: diagUpdate,
-        lastError: ''
-      });
+      const localDict = await getLocalDictionary();
+      const masteredSet = new Set(
+        localDict
+          .filter((d) => d.familiarity_status === 'Mastered')
+          .map((d) => (d.term || '').toLowerCase())
+      );
 
       if (settings.autoSave) {
         for (const exp of explanations) {
@@ -308,12 +307,24 @@ async function handleTranscriptText(text, meta = {}) {
         console.info(`[DICTIONARY] Saved ${explanations.length} vocabulary item(s) automatically.`);
       }
 
-      if (nextSession.tabId) {
+      const displayList = explanations.filter(
+        (exp) => !masteredSet.has((exp.term || '').toLowerCase())
+      );
+
+      const updatedRecent = [...displayList, ...(session.recentTerms || [])].slice(0, 15);
+      const nextSession = await setSessionState({
+        detectedCount: (session.detectedCount || 0) + displayList.length,
+        recentTerms: updatedRecent,
+        diagnostics: diagUpdate,
+        lastError: ''
+      });
+
+      if (nextSession.tabId && displayList.length) {
         console.info('[DISPLAY] Delivering vocabulary to floating panel.');
         chrome.tabs
           .sendMessage(nextSession.tabId, {
             type: 'NEW_EXPLANATIONS',
-            explanations,
+            explanations: displayList,
             session: nextSession
           })
           .catch(() => {});

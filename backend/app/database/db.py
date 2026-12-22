@@ -13,6 +13,8 @@ EXTRA_COLUMNS = {
     "provisional": "INTEGER NOT NULL DEFAULT 0",
     "occurrence_count": "INTEGER NOT NULL DEFAULT 1",
     "known": "INTEGER NOT NULL DEFAULT 0",
+    "familiarity_status": "TEXT NOT NULL DEFAULT 'Unknown'",
+    "antonyms": "TEXT NOT NULL DEFAULT '[]'",
     "last_seen": "TEXT NOT NULL DEFAULT ''",
 }
 
@@ -117,6 +119,8 @@ def row_to_term_dict(row: sqlite3.Row) -> dict:
         "favorite": bool(row["favorite"]),
         "understood": bool(row["understood"]),
         "known": bool(row["known"]) if "known" in keys else bool(row["understood"]),
+        "familiarity_status": row["familiarity_status"] if "familiarity_status" in keys else "Unknown",
+        "antonyms": json.loads(row["antonyms"] or "[]") if "antonyms" in keys else [],
         "needs_revision": bool(row["needs_revision"]),
         "review_count": int(row["review_count"]),
         "occurrence_count": int(row["occurrence_count"]) if "occurrence_count" in keys else 1,

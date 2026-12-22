@@ -91,11 +91,13 @@ export async function upsertLocalTerm(termObj) {
     favorite: Boolean(termObj.favorite),
     understood: Boolean(termObj.understood),
     known: Boolean(termObj.known),
+    familiarity_status: termObj.familiarity_status || (termObj.known ? 'Mastered' : 'Learning'),
     needs_revision: termObj.needs_revision !== undefined ? Boolean(termObj.needs_revision) : true,
     review_count: termObj.review_count || 0,
     occurrence_count: termObj.occurrence_count || 1,
     part_of_speech: termObj.part_of_speech || 'Noun',
     synonyms: termObj.synonyms || [],
+    antonyms: termObj.antonyms || [],
     confidence: termObj.confidence ?? 0.85,
     confidence_level: termObj.confidence_level || 'High',
     provisional: Boolean(termObj.provisional)

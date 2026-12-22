@@ -153,3 +153,41 @@ def test_batch_process_statistics_and_known_filter(client):
 
     known_only = client.get("/api/vocabulary?known=true").json()
     assert any(i["id"] == first_id for i in known_only)
+
+
+def test_juxtaposition_superposition_and_mastered_familiarity(client):
+    sentence = "And so these things exist in a juxtaposition or superposition."
+    res = client.post(
+        "/api/vocabulary/process",
+        json={
+            "transcript": sentence,
+            "source_title": "Nikhil Kamath x Balaji Srinivasan",
+            "timestamp": "14:22",
+            "auto_save": True,
+        },
+    )
+    assert res.status_code == 200
+    items = {i["term"].lower(): i for i in res.json()["items"]}
+    assert "juxtaposition" in items
+    assert "superposition" in items
+    assert items["juxtaposition"]["difficulty_level"] == "Hard"
+    assert items["superposition"]["difficulty_level"] == "Hard"
+    assert items["juxtaposition"]["simple_definition"]
+    assert items["superposition"]["simple_definition"]
+
+    # Mark juxtaposition as Mastered; next encounter should increment occurrence_count but omit it from live items
+    saved = client.get("/api/vocabulary?search=juxtaposition").json()
+    jux_id = saved[0]["id"]
+    client.put(f"/api/vocabulary/{jux_id}", json={"familiarity_status": "Mastered", "known": True})
+
+    res2 = client.post(
+        "/api/vocabulary/process",
+        json={"transcript": sentence, "timestamp": "16:00", "auto_save": True},
+    )
+    assert res2.status_code == 200
+    terms2 = {i["term"].lower() for i in res2.json()["items"]}
+    assert "juxtaposition" not in terms2
+    assert "superposition" in terms2
+
+    updated_jux = client.get(f"/api/vocabulary/{jux_id}").json()
+    assert updated_jux["occurrence_count"] == 2

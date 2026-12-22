@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 
 DifficultyLevel = Literal["Beginner", "Intermediate", "Advanced", "Hard"]
 ConfidenceLevel = Literal["High", "Medium", "Low"]
+FamiliarityStatus = Literal["Unknown", "Learning", "Familiar", "Mastered"]
 
 PREDEFINED_CATEGORIES = [
     "Artificial Intelligence",
@@ -149,6 +150,7 @@ class DictionaryTermUpdate(BaseModel):
     favorite: Optional[bool] = None
     understood: Optional[bool] = None
     known: Optional[bool] = None
+    familiarity_status: Optional[FamiliarityStatus] = None
     needs_revision: Optional[bool] = None
 
 
@@ -209,7 +211,9 @@ class VocabularyItem(BaseModel):
     example_sentence: str = ""
     real_world_example: str = ""
     synonyms: list[str] = Field(default_factory=list)
+    antonyms: list[str] = Field(default_factory=list)
     related_terms: list[str] = Field(default_factory=list)
+    familiarity_status: FamiliarityStatus = "Unknown"
     difficulty_level: Literal["Beginner", "Intermediate", "Hard"] = "Intermediate"
     category: str = "General Knowledge"
     original_context: str = ""
@@ -270,7 +274,9 @@ class VocabularyRecordOut(BaseModel):
     example: str
     example_sentence: str
     synonyms: list[str] = Field(default_factory=list)
+    antonyms: list[str] = Field(default_factory=list)
     related_terms: list[str] = Field(default_factory=list)
+    familiarity_status: FamiliarityStatus = "Unknown"
     difficulty_level: str
     source_website: str
     source_title: str
@@ -283,6 +289,8 @@ class VocabularyRecordOut(BaseModel):
     favorite: bool
     understood: bool
     known: bool = False
+    familiarity_status: str = "Unknown"
+    antonyms: list[str] = Field(default_factory=list)
     needs_revision: bool
     review_count: int
     occurrence_count: int = 1
