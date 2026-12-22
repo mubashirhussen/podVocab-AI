@@ -1,23 +1,10 @@
 export const PREDEFINED_CATEGORIES = [
-  'Artificial Intelligence',
-  'Machine Learning',
-  'Deep Learning',
-  'Data Science',
-  'Python',
-  'Java',
-  'JavaScript',
-  'Web Development',
-  'Backend Development',
-  'Frontend Development',
-  'Cloud Computing',
-  'DevOps',
-  'Cybersecurity',
-  'Database',
-  'Networking',
-  'Software Engineering',
-  'Mathematics',
-  'Science',
-  'Business',
+  'Extreme English & Rhetoric',
+  'Academic & Philosophy',
+  'Business & Economics',
+  'Science & Medicine',
+  'Technology & Engineering',
+  'Idioms & Expressions',
   'General Knowledge',
   'Other'
 ];
@@ -26,7 +13,7 @@ export const DEFAULT_SETTINGS = {
   backendUrl: 'http://127.0.0.1:8000',
   backendToken: '',
   difficultyLevel: 'Intermediate',
-  difficultyFilter: 'All', // 'All' | 'Heavy' | 'Expert'
+  difficultyFilter: 'Heavy', // 'Heavy' (Intermediate + Hard) | 'Expert' (Hard only) | 'All'
   autoDetect: true,
   autoSave: true,
   audioCaptureConsent: false,

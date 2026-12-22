@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const extDir = path.resolve(process.cwd(), 'PodVocab-AI', 'extension');
+const extDir = fileURLToPath(new URL('../../extension', import.meta.url));
 
 // 1. Validate manifest.json structure
 const manifest = JSON.parse(fs.readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));

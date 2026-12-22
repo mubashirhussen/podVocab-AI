@@ -281,6 +281,12 @@ async def process_vocabulary(req: VocabularyProcessRequest) -> VocabularyProcess
         if existing_row:
             item.familiarity_status = existing_row["familiarity_status"]
 
+        # Respect learner_level filter: skip Beginner when targeting Intermediate or Hard
+        if req.learner_level == "Hard" and item.difficulty_level != "Hard":
+            continue
+        if req.learner_level == "Intermediate" and item.difficulty_level == "Beginner":
+            continue
+
         items.append(item)
         # Save High and provisional Medium confidence items automatically; do not auto-save Low confidence
         if req.auto_save and item.confidence_level in {"High", "Medium"}:

@@ -22,21 +22,54 @@ const JS_STOPWORDS = new Set([
   'himself', 'however', 'including', 'instead', 'itself', 'known', 'likely', 'little',
   'maybe', 'might', 'myself', 'neither', 'never', 'nothing', 'often', 'other', 'others',
   'ourselves', 'people', 'perhaps', 'possible', 'probably', 'quite', 'rather', 'really',
-  'right', 'should', 'since', 'someone', 'something', 'sometimes', 'still', 'always',
-  'their', 'theirs', 'themselves', 'there', 'these', 'they', 'thing', 'things', 'think',
-  'those', 'though', 'through', 'today', 'together', 'toward', 'towards', 'under', 'until',
+  'right', 'should', 'since', 'someone', 'something', 'sometimes', 'still', 'their',
+  'theirs', 'themselves', 'there', 'these', 'they', 'thing', 'things', 'think', 'those',
+  'though', 'through', 'today', 'together', 'toward', 'towards', 'under', 'until',
   'using', 'usually', 'where', 'whereas', 'whether', 'which', 'while', 'without', 'would',
   'yourself', 'yourselves', 'actually', 'basically', 'literally', 'welcome', 'channel',
-  'subscribe', 'video', 'podcast', 'episode', 'thanks', 'thank', 'please', 'question'
+  'subscribe', 'video', 'podcast', 'episode', 'thanks', 'thank', 'please', 'question',
+  // Common everyday A1-B1 words that should NOT be detected as Intermediate/Hard vocabulary
+  'drinks', 'drink', 'coffee', 'work', 'working', 'works', 'worked', 'decide', 'decided',
+  'invest', 'invested', 'investing', 'construction', 'constructions', 'build', 'building',
+  'market', 'markets', 'school', 'office', 'family', 'friend', 'friends', 'person',
+  'system', 'systems', 'change', 'changes', 'number', 'numbers', 'create', 'created',
+  'reason', 'moment', 'course', 'answer', 'result', 'results', 'growth', 'simple',
+  'double', 'single', 'chance', 'choice', 'future', 'public', 'sector', 'nature',
+  'common', 'strong', 'normal', 'matter', 'social', 'design', 'record', 'finish',
+  'report', 'return', 'happen', 'expect', 'remain', 'appear', 'follow', 'provide',
+  'include', 'require', 'suggest', 'develop', 'improve', 'manage', 'believe', 'explain',
+  'discuss', 'support', 'control', 'present', 'produce', 'receive', 'achieve', 'mention',
+  'consider', 'continue', 'remember', 'discover', 'increase', 'decrease', 'compare',
+  'connect', 'protect', 'collect', 'prepare', 'prevent', 'respect', 'confirm', 'deliver',
+  'replace', 'explore', 'balance', 'benefit', 'feature', 'project', 'program', 'process',
+  'product', 'service', 'company', 'country', 'problem', 'subject', 'example', 'pattern',
+  'concept', 'context', 'article', 'chapter', 'section', 'version', 'history', 'science',
+  'student', 'teacher', 'manager', 'partner', 'customer', 'million', 'billion', 'percent',
+  'morning', 'evening', 'weekend', 'minutes', 'seconds', 'hundred', 'thousand', 'better',
+  'certain', 'general', 'special', 'similar', 'serious', 'popular', 'natural', 'medical',
+  'digital', 'central', 'current', 'private', 'foreign', 'various', 'perfect', 'exactly',
+  'finally', 'quickly', 'slowly', 'clearly', 'simply', 'nearly', 'hardly', 'merely',
+  'mostly', 'deeply', 'highly', 'widely', 'closely', 'directly', 'recently', 'suddenly',
+  'constantly', 'especially', 'completely', 'definitely', 'thinking', 'talking', 'looking',
+  'coming', 'making', 'taking', 'starting', 'running', 'playing', 'watching', 'listening',
+  'reading', 'writing', 'learning', 'helping', 'trying', 'asking', 'telling', 'showing',
+  'calling', 'moving', 'living', 'feeling', 'leaving', 'keeping', 'putting', 'turning',
+  'bringing', 'holding', 'setting', 'giving', 'finding', 'knowing', 'saying', 'seeing',
+  'wanting', 'needing', 'whether', 'already', 'several'
 ]);
 
 function classifyWordJS(word) {
   const low = word.toLowerCase();
   if (/^[A-Z0-9-]{2,6}$/.test(word)) return 'Intermediate';
-  if (/(ology|ological|asticity|morphism|ization|cognition|genous)$/i.test(low) || low.length >= 12) {
+  if (
+    /(ology|ological|asticity|morphism|ization|cognition|genous|position|ubiquit|equivoc|epistem|paradox|dichotom|heuristic|stochastic)/i.test(
+      low
+    ) ||
+    low.length >= 12
+  ) {
     return 'Hard';
   }
-  if (/(tion|ment|bility|ance|ence|ify|ize|ic|ous)$/i.test(low) || low.length >= 9) {
+  if (/(tion|sion|ment|bility|ance|ence|ify|ize|ous|ive|ism|tude)$/i.test(low) || low.length >= 9) {
     return 'Intermediate';
   }
   return 'Beginner';
@@ -151,7 +184,13 @@ async function lookupOnlineFallback(term, context = '', difficultyLevel = 'Inter
   return null;
 }
 
-async function extractTermsOffline(text, context = '', difficultyLevel = 'Intermediate', timestamp = '') {
+async function extractTermsOffline(
+  text,
+  context = '',
+  difficultyLevel = 'Intermediate',
+  timestamp = '',
+  difficultyFilter = 'Heavy'
+) {
   console.info('[VOCABULARY] Extraction started (local NLP + online dictionary fallback).');
   const glossary = await loadGlossary();
   const glossaryMap = new Map(glossary.map((g) => [(g.term || '').toLowerCase(), g]));
@@ -160,18 +199,26 @@ async function extractTermsOffline(text, context = '', difficultyLevel = 'Interm
   const seen = new Set();
   const now = Date.now();
 
+  const passesFilter = (lvl) => {
+    const norm = lvl === 'Advanced' ? 'Hard' : lvl || 'Intermediate';
+    if (difficultyFilter === 'Expert') return norm === 'Hard';
+    if (difficultyFilter === 'Heavy') return norm === 'Intermediate' || norm === 'Hard';
+    return true;
+  };
+
   // 1. Glossary multiword & single-word matches
   for (const g of glossary) {
     const key = (g.term || '').toLowerCase();
     if (!key) continue;
     const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (new RegExp(`\\b${escaped}\\b`, 'i').test(lower)) {
+      if (!passesFilter(g.difficulty_level || classifyWordJS(g.term))) continue;
       seen.add(key);
       candidates.push({ term: g.term, preset: g, confidence: 0.92 });
     }
   }
 
-  // 2. General NLP extraction: acronyms, hyphenated terms, and meaningful English/technical words (>= 6 chars)
+  // 2. General NLP extraction: acronyms & Intermediate/Hard vocabulary (>= 7 chars)
   const tokens = (text || '').match(/\b[A-Za-z][A-Za-z0-9-]{1,}\b/g) || [];
   for (const tok of tokens) {
     const low = tok.toLowerCase();
@@ -181,7 +228,10 @@ async function extractTermsOffline(text, context = '', difficultyLevel = 'Interm
 
     const isAcronym = /^[A-Z]{2,6}$/.test(tok) && !['THE', 'AND', 'FOR', 'YOU', 'ARE', 'NOT', 'USA'].includes(tok);
     const isMidProper = tok[0] === tok[0].toUpperCase() && !isAcronym && !text.startsWith(tok);
-    if (!isAcronym && (isMidProper || low.length < 6)) continue;
+    if (!isAcronym && (isMidProper || low.length < 7)) continue;
+
+    const estLevel = classifyWordJS(tok);
+    if (!passesFilter(estLevel)) continue;
 
     seen.add(low);
     candidates.push({ term: tok, preset: glossaryMap.get(low) || null, confidence: isAcronym ? 0.82 : 0.78 });
@@ -250,10 +300,16 @@ async function handleTranscriptText(text, meta = {}) {
     let explanations = [];
     let backendOnline = false;
     try {
+      const targetLevel =
+        settings.difficultyFilter === 'Expert'
+          ? 'Hard'
+          : settings.difficultyFilter === 'Heavy'
+          ? 'Intermediate'
+          : 'All';
       const res = await apiClient.processVocabulary({
         transcript: text,
         context: meta.context || text,
-        learner_level: settings.difficultyLevel === 'Advanced' ? 'Hard' : settings.difficultyLevel || 'All',
+        learner_level: targetLevel,
         source_website: meta.sourceWebsite || '',
         source_title: meta.sourceTitle || session.tabTitle || '',
         timestamp: meta.timestamp || '',
@@ -268,7 +324,8 @@ async function handleTranscriptText(text, meta = {}) {
         text,
         meta.context || text,
         settings.difficultyLevel || 'Intermediate',
-        meta.timestamp || ''
+        meta.timestamp || '',
+        settings.difficultyFilter || 'Heavy'
       );
       if (!explanations.length) {
         const qData = await chrome.storage.local.get(['offlineQueue']);
@@ -514,6 +571,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           };
           await setSessionState({ diagnostics: diag });
           console.info(`[CAPTIONS] Availability: ${diag.captionAvailability}`);
+          broadcastState(session, await getSettings());
           if (!message.available && session.status === 'listening' && session.mode === 'captions') {
             const settings = await getSettings();
             if (settings.audioCaptureConsent) {

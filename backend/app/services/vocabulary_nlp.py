@@ -22,7 +22,22 @@ STOPWORDS = {
     "take", "took", "come", "came", "look", "looked", "use", "used", "using", "need",
     "needed", "because", "though", "although", "however", "therefore", "yes", "yeah",
     "okay", "ok", "right", "let", "lets", "let's", "one", "two", "three", "first",
-    "second", "many", "much", "good", "bad", "new", "old", "big", "small", "great",
+    "wanting", "needing", "already", "several",
+    # Basic everyday words that should not be flagged as Intermediate/Hard vocabulary
+    "drinks", "drink", "coffee", "work", "working", "works", "worked", "decide", "decided",
+    "invest", "invested", "investing", "construction", "constructions", "build", "building",
+    "market", "markets", "school", "office", "family", "friend", "friends", "change", "changes",
+    "create", "created", "reason", "moment", "course", "answer", "result", "results", "growth",
+    "simple", "double", "single", "chance", "choice", "future", "public", "sector", "nature",
+    "common", "strong", "normal", "matter", "social", "design", "record", "finish", "report",
+    "return", "happen", "expect", "remain", "appear", "follow", "provide", "include", "require",
+    "suggest", "believe", "explain", "discuss", "support", "control", "present", "produce",
+    "receive", "achieve", "mention", "consider", "continue", "remember", "discover", "increase",
+    "decrease", "compare", "connect", "protect", "collect", "prepare", "prevent", "respect",
+    "confirm", "deliver", "replace", "explore", "balance", "benefit", "feature", "project",
+    "program", "product", "service", "company", "country", "problem", "subject", "example",
+    "pattern", "concept", "context", "article", "chapter", "section", "version", "history",
+    "science", "student", "teacher", "manager", "partner", "customer", "million", "billion",
 }
 
 # Curated CEFR-inspired lexical knowledge base used for NLP classification,

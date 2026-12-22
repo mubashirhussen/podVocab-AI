@@ -191,3 +191,21 @@ def test_juxtaposition_superposition_and_mastered_familiarity(client):
 
     updated_jux = client.get(f"/api/vocabulary/{jux_id}").json()
     assert updated_jux["occurrence_count"] == 2
+
+
+def test_excludes_basic_words_for_intermediate_and_hard_filter(client):
+    res = client.post(
+        "/api/vocabulary/process",
+        json={
+            "transcript": "We had coffee and drinks at work before we decide to invest in constructions, yet the juxtaposition and epistemology remain profound.",
+            "learner_level": "Intermediate",
+            "auto_save": False,
+        },
+    )
+    assert res.status_code == 200
+    terms = {i["term"].lower() for i in res.json()["items"]}
+    for basic in ("drinks", "coffee", "work", "decide", "invest", "constructions"):
+        assert basic not in terms
+    assert "juxtaposition" in terms
+    assert "epistemology" in terms
+    assert "profound" in terms

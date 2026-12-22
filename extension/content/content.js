@@ -172,10 +172,10 @@
         <div class="pv-level-row">
           <span>Filter:</span>
           <select id="pv-level-select">
+            <option value="Heavy">Intermediate &amp; Hard</option>
+            <option value="Hard">Hard Only</option>
+            <option value="Intermediate">Intermediate Only</option>
             <option value="All">All Levels</option>
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Hard">Hard</option>
             <option value="Unfamiliar">Unfamiliar Only</option>
           </select>
           <button type="button" class="pv-link-btn" id="pv-resume-podcast-btn" style="display:none; color:#ffffff; background:#2563eb; padding:2px 7px; border-radius:4px;">▶ Resume</button>
@@ -205,7 +205,7 @@
     });
 
     const levelSelect = panelEl.querySelector('#pv-level-select');
-    levelSelect.value = 'All';
+    levelSelect.value = 'Heavy';
     levelSelect.addEventListener('change', () => {
       renderExplanationCards();
     });
@@ -323,6 +323,7 @@
     const visible = currentExplanations.filter((item) => {
       const lvl = item.difficulty_level === 'Advanced' ? 'Hard' : item.difficulty_level || 'Intermediate';
       if (filterVal === 'Unfamiliar') return !item.known;
+      if (filterVal === 'Heavy') return lvl === 'Intermediate' || lvl === 'Hard';
       if (filterVal === 'All') return true;
       return lvl === filterVal;
     });
@@ -627,7 +628,8 @@
       ytVideoEl.addEventListener('timeupdate', onYouTubeTimeUpdate);
       safeSendMessage({ type: 'CAPTION_STATUS', available: true, source: 'youtube_silent_track' });
     } else if (location.hostname.includes('youtube.com')) {
-      // Fallback: enable visible CC if silent track wasn't available
+      // Silent track failed: fall back to rendered captions in the player DOM.
+      // Enable CC so subtitles appear, and let the observer/poll below confirm them.
       const ccBtn = document.querySelector('.ytp-subtitles-button');
       if (ccBtn && ccBtn.getAttribute('aria-pressed') === 'false') {
         ccBtn.click();
@@ -636,11 +638,21 @@
 
     // 2. Attach HTML5 <track> listeners for non-YouTube podcast/video players
     const hasHtml5Tracks = attachHtml5TextTracks();
+
+    // 3. Probe rendered captions immediately: this is the real source of truth
+    //    when the silent timedtext track is unavailable (user-visible subtitles
+    //    may exist even if .ytp-caption-segment had not been rendered yet).
     const hasDomCaptionsNow = document.querySelectorAll('.ytp-caption-segment').length > 0;
     if (hasDomCaptionsNow) {
       readVisibleYouTubeCaptions();
-    } else if (!hasSilentYt && !hasHtml5Tracks && !location.hostname.includes('youtube.com')) {
-      safeSendMessage({ type: 'CAPTION_STATUS', available: false, source: 'none' });
+    } else if (!hasSilentYt && !hasHtml5Tracks) {
+      if (location.hostname.includes('youtube.com')) {
+        // Keep optimistic status so the popup does not claim subtitles are
+        // missing while DOM observers are still waiting for the first cue.
+        safeSendMessage({ type: 'CAPTION_STATUS', available: true, source: 'youtube_dom_pending' });
+      } else {
+        safeSendMessage({ type: 'CAPTION_STATUS', available: false, source: 'none' });
+      }
     }
 
     // 3. Observe live YouTube DOM caption segments + 600ms poll fallback
