@@ -92,7 +92,9 @@ const JS_STOPWORDS = new Set([
   'agreements', 'agreement', 'statements', 'statement', 'environments', 'achievements',
   'achievement', 'treatments', 'treatment', 'equipment', 'departments', 'department',
   'apartments', 'apartment', 'arguments', 'argument', 'moments', 'documents', 'document',
-  'payments', 'payment', 'requirements', 'assessments', 'assessment', 'commitments'
+  'payments', 'payment', 'requirements', 'assessments', 'assessment', 'commitments',
+  'population', 'populations', 'situation', 'situations', 'condition', 'conditions',
+  'direction', 'directions', 'attention', 'education', 'collection', 'generation'
 ]);
 
 function classifyWordJS(word) {

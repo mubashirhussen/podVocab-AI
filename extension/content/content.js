@@ -390,6 +390,7 @@
     ensurePanel();
     const seen = new Set(currentExplanations.map((x) => (x.term || '').toLowerCase()));
     const fresh = items.filter((it) => !seen.has((it.term || '').toLowerCase()));
+    if (!fresh.length) return;
     currentExplanations = [...fresh, ...currentExplanations].slice(0, 20);
     renderExplanationCards();
   }
@@ -646,8 +647,7 @@
       isListening = sessionState.status === 'listening';
       updateStatusUI();
     } else if (message.type === 'PROCESSING_STARTED') {
-      ensurePanel();
-      setLoading(true);
+      // Do not toggle #pv-loading height on background caption segments to prevent panel blinking
     } else if (message.type === 'PROCESSING_FINISHED') {
       setLoading(false);
     } else if (message.type === 'NEW_EXPLANATIONS') {
