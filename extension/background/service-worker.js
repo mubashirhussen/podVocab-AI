@@ -87,7 +87,12 @@ const JS_STOPWORDS = new Set([
   'immediately', 'completely', 'absolutely', 'definitely', 'particularly', 'effectively',
   'successfully', 'significantly', 'increasingly', 'traditional', 'professional',
   'international', 'environment', 'information', 'technology', 'experience', 'government',
-  'community', 'communities', 'everybody', 'management', 'development', 'organization'
+  'community', 'communities', 'everybody', 'management', 'development', 'organization',
+  'improvement', 'improvements', 'developments', 'governments', 'movements', 'investments',
+  'agreements', 'agreement', 'statements', 'statement', 'environments', 'achievements',
+  'achievement', 'treatments', 'treatment', 'equipment', 'departments', 'department',
+  'apartments', 'apartment', 'arguments', 'argument', 'moments', 'documents', 'document',
+  'payments', 'payment', 'requirements', 'assessments', 'assessment', 'commitments'
 ]);
 
 function classifyWordJS(word) {
@@ -255,12 +260,17 @@ async function extractTermsOffline(
     const low = tok.toLowerCase();
     const baseNoLy = low.endsWith('ly') && low.length > 5 ? low.slice(0, -2) : low;
     const baseNoIng = low.endsWith('ing') && low.length > 5 ? low.slice(0, -3) : low;
+    const baseNoS = low.endsWith('s') && low.length > 4 ? low.slice(0, -1) : low;
+    const baseNoMents = low.replace(/ments?$/, '');
     if (
       seen.has(low) ||
       JS_STOPWORDS.has(low) ||
       JS_STOPWORDS.has(baseNoLy) ||
       JS_STOPWORDS.has(baseNoIng) ||
-      JS_STOPWORDS.has(baseNoIng + 'e')
+      JS_STOPWORDS.has(baseNoIng + 'e') ||
+      JS_STOPWORDS.has(baseNoS) ||
+      JS_STOPWORDS.has(baseNoMents) ||
+      JS_STOPWORDS.has(baseNoMents + 'e')
     ) {
       continue;
     }

@@ -531,7 +531,8 @@
   function readVisibleYouTubeCaptions() {
     if (!isListening || sessionState.status !== 'listening') return;
     if (!ytVideoEl) ytVideoEl = findActiveMedia();
-    const segs = document.querySelectorAll('.ytp-caption-segment, .caption-visual-line');
+    let segs = document.querySelectorAll('.ytp-caption-segment');
+    if (!segs.length) segs = document.querySelectorAll('.caption-visual-line');
     if (!segs.length) return;
     const text = Array.from(segs)
       .map((s) => s.textContent)
