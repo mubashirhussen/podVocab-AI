@@ -206,19 +206,18 @@ async function extractTermsOffline(
     return true;
   };
 
-  // 1. Glossary multiword & single-word matches
+  // 1. Fast O(1) lookup for multiword C1/C2 phrases in glossary
   for (const g of glossary) {
     const key = (g.term || '').toLowerCase();
-    if (!key) continue;
-    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (new RegExp(`\\b${escaped}\\b`, 'i').test(lower)) {
+    if (!key || !key.includes(' ')) continue;
+    if (lower.includes(key)) {
       if (!passesFilter(g.difficulty_level || classifyWordJS(g.term))) continue;
       seen.add(key);
-      candidates.push({ term: g.term, preset: g, confidence: 0.92 });
+      candidates.push({ term: g.term, preset: g, confidence: 0.94 });
     }
   }
 
-  // 2. General NLP extraction: acronyms & Intermediate/Hard vocabulary (>= 7 chars)
+  // 2. Tokenize transcript once: prioritize C1/C2 glossary words, then rare/long words (>= 9 chars)
   const tokens = (text || '').match(/\b[A-Za-z][A-Za-z0-9-]{1,}\b/g) || [];
   for (const tok of tokens) {
     const low = tok.toLowerCase();
@@ -226,15 +225,24 @@ async function extractTermsOffline(
     const lastSeen = recentExtractedTerms.get(low) || 0;
     if (now - lastSeen < 120000) continue; // avoid repeating same word across consecutive segments
 
+    const preset = glossaryMap.get(low) || null;
+    if (preset) {
+      if (!passesFilter(preset.difficulty_level || classifyWordJS(tok))) continue;
+      seen.add(low);
+      candidates.push({ term: preset.term, preset, confidence: 0.94 });
+      if (candidates.length >= 6) break;
+      continue;
+    }
+
     const isAcronym = /^[A-Z]{2,6}$/.test(tok) && !['THE', 'AND', 'FOR', 'YOU', 'ARE', 'NOT', 'USA'].includes(tok);
     const isMidProper = tok[0] === tok[0].toUpperCase() && !isAcronym && !text.startsWith(tok);
-    if (!isAcronym && (isMidProper || low.length < 7)) continue;
+    if (!isAcronym && (isMidProper || low.length < 9)) continue;
 
     const estLevel = classifyWordJS(tok);
     if (!passesFilter(estLevel)) continue;
 
     seen.add(low);
-    candidates.push({ term: tok, preset: glossaryMap.get(low) || null, confidence: isAcronym ? 0.82 : 0.78 });
+    candidates.push({ term: tok, preset: null, confidence: isAcronym ? 0.82 : 0.78 });
     if (candidates.length >= 6) break;
   }
 

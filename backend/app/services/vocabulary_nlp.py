@@ -1,6 +1,8 @@
+import csv
 import difflib
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 # Grammatical stopwords & ultra-common filler words to exclude from vocabulary candidates
 STOPWORDS = {
@@ -689,3 +691,43 @@ def spelling_suggestions(term: str, limit: int = 3) -> list[str]:
     keys = list(LEXICON.keys())
     matches = difflib.get_close_matches(q, keys, n=limit, cutoff=0.6)
     return [LEXICON[m]["term"] for m in matches]
+
+
+def _load_c1_c2_csv() -> None:
+    csv_path = Path(__file__).resolve().parent.parent / "data" / "c1_c2_vocabulary.csv"
+    if not csv_path.exists():
+        return
+    domain_map = {
+        "Tech": "Technology & Engineering",
+        "Science": "Science & Medicine",
+        "Health": "Science & Medicine",
+        "Business": "Business & Economics",
+        "Politics": "Academic & Philosophy",
+        "Law": "Academic & Philosophy",
+        "Philosophy": "Academic & Philosophy",
+        "Psychology": "Academic & Philosophy",
+        "Society": "General Knowledge",
+        "Arts": "Extreme English & Rhetoric",
+        "General": "Extreme English & Rhetoric",
+    }
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            word = (row.get("word") or "").strip()
+            key = word.lower()
+            if not key or key in LEXICON:
+                continue
+            cefr = (row.get("cefr_level") or "C1").strip().upper()
+            LEXICON[key] = {
+                "term": word,
+                "level": "Hard" if cefr == "C2" else "Intermediate",
+                "pos": (row.get("part_of_speech") or "Noun").strip().capitalize(),
+                "pronunciation": "",
+                "category": domain_map.get((row.get("domain") or "").strip(), "Extreme English & Rhetoric"),
+                "simple": (row.get("meaning") or "").strip(),
+                "synonyms": [],
+                "related": [],
+                "example_sentence": (row.get("example_sentence") or "").strip(),
+            }
+
+
+_load_c1_c2_csv()

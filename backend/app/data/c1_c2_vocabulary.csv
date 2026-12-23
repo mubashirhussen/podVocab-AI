@@ -1,0 +1,1043 @@
+id,word,part_of_speech,meaning,example_sentence,cefr_level,domain
+1,abdicate,verb,"to give up a position, duty or throne",The king abdicated.,C2,Politics
+2,abide,verb,to accept or follow a rule or decision,You must abide by the rules.,C1,General
+3,absolve,verb,to declare someone free from guilt,He was absolved of blame.,C2,General
+4,abstain,verb,to choose not to do something,Three members abstained from voting.,C1,Politics
+5,abstruse,adj,difficult to understand; obscure,The lecture was too abstruse for beginners.,C2,General
+6,accentuate,verb,to make more noticeable,The dress accentuates her figure.,C2,General
+7,acclaim,noun,enthusiastic public praise,The film received critical acclaim.,C1,Arts
+8,acclaimed,adj,publicly praised,A critically acclaimed film.,C1,Arts
+9,accountability,noun,being responsible for one's actions,We demand accountability.,C1,General
+10,accrue,verb,to accumulate or increase over time,Interest accrues daily.,C2,Business
+11,acerbic,adj,sharp and forthright in speech,Her acerbic wit.,C2,General
+12,acquiesce,verb,to accept something reluctantly without protest,She acquiesced to his demands.,C2,General
+13,acquisition,noun,the purchase of one company by another,The acquisition cost billions.,C1,Business
+14,acquit,verb,to declare not guilty,The jury acquitted him.,C2,Law
+15,acrimonious,adj,angry and bitter in speech or manner,An acrimonious divorce.,C2,General
+16,activism,noun,campaigning to bring about social change,Youth activism is growing.,C1,Society
+17,acute,adj,severe and sudden in onset,Acute pain struck him.,C1,Health
+18,ad hoc,adj,created for a particular purpose as necessary,An ad hoc committee.,C2,General
+19,adamant,adj,refusing to change one's mind,He was adamant that he was right.,C1,General
+20,adaptation,noun,a change that helps a species survive,Camouflage is an adaptation.,C1,Science
+21,adept,adj,very skilled at something,She's adept at handling criticism.,C1,General
+22,adhere,verb,to follow a rule or belief closely,Please adhere to the guidelines.,C1,General
+23,adjudicate,verb,to make a formal judgment on a dispute,A judge will adjudicate the case.,C2,Law
+24,admonish,verb,to warn or reprimand firmly,The teacher admonished the class.,C2,General
+25,adrenaline,noun,a hormone released during stress or excitement,Adrenaline surged through me.,C1,Health
+26,adroit,adj,clever and skillful in a quick way,An adroit politician.,C2,General
+27,adulate,verb,to praise excessively or flatter,Fans adulate the singer.,C2,General
+28,advocate,verb,to publicly support a cause,She advocates for mental health.,C1,Society
+29,aesthetic,adj,concerned with beauty or appreciation of beauty,It has great aesthetic appeal.,C1,Arts
+30,aesthetic,noun,a set of principles about beauty and artistic style,I love the minimalist aesthetic.,C1,Arts
+31,affable,adj,"friendly, good-natured and easy to talk to",An affable host.,C2,General
+32,affidavit,noun,a written statement made under oath,She signed an affidavit.,C2,Law
+33,affluence,noun,wealth; abundance of money,Affluence has risen.,C2,Society
+34,affluent,adj,having a great deal of money; wealthy,An affluent neighborhood.,C1,Society
+35,aficionado,noun,a person who is very knowledgeable and enthusiastic about something,A jazz aficionado.,C2,Arts
+36,algorithm,noun,a set of rules followed by a computer to solve a problem,The algorithm ranks videos.,C1,Tech
+37,algorithmic,adj,relating to or using algorithms,Algorithmic feeds shape what we see.,C2,Tech
+38,allege,verb,to claim without proof,He is alleged to have stolen it.,C1,Law
+39,allegiance,noun,loyalty or commitment to a person or group,She pledged allegiance.,C2,Politics
+40,allegory,noun,a story with a hidden moral or political meaning,The novel is an allegory of war.,C2,Arts
+41,allergen,noun,a substance that causes an allergic reaction,Peanuts are a common allergen.,C2,Health
+42,alleviate,verb,to make suffering or a problem less severe,This medicine will alleviate the pain.,C1,Health
+43,allude,verb,to mention something indirectly,She alluded to a past scandal.,C1,General
+44,aloof,adj,distant and unfriendly,She seemed aloof.,C2,Psychology
+45,altruistic,adj,showing selfless concern for others,An altruistic gesture.,C1,Psychology
+46,amass,verb,to gather a large quantity over time,He amassed a fortune.,C2,General
+47,ambiguous,adj,open to more than one interpretation,The ending was deliberately ambiguous.,C1,General
+48,ambivalent,adj,having mixed or conflicting feelings about something,I'm ambivalent about moving abroad.,C1,Psychology
+49,ameliorate,verb,to make something bad better,Policies to ameliorate poverty.,C2,Society
+50,amiable,adj,friendly and pleasant,An amiable fellow.,C2,General
+51,amicable,adj,having a friendly spirit,An amicable divorce.,C2,General
+52,amnesty,noun,an official pardon for offenses,The government offered amnesty.,C2,Law
+53,amoral,adj,lacking a moral sense; unconcerned with right or wrong,An amoral character.,C2,Philosophy
+54,amplify,verb,to increase in volume or strength,Social media amplifies outrage.,C1,General
+55,anachronistic,adj,belonging to a different time period,A phone in a medieval film is anachronistic.,C2,General
+56,anarchy,noun,absence of government; disorder,The city descended into anarchy.,C1,Politics
+57,ancillary,adj,providing support to the main activity,Ancillary staff.,C2,Business
+58,anecdotal,adj,based on personal stories rather than scientific proof,The evidence is purely anecdotal.,C1,Science
+59,anguish,noun,severe mental or physical pain,She cried in anguish.,C2,Psychology
+60,animosity,noun,strong hostility,There's animosity between them.,C2,General
+61,annul,verb,to declare something legally invalid,The marriage was annulled.,C2,Law
+62,anomaly,noun,something that deviates from what is normal,The data showed an anomaly.,C2,Science
+63,anonymity,noun,the condition of being unidentified,Online anonymity can embolden trolls.,C1,Tech
+64,antagonist,noun,a character who opposes the main character,The antagonist is menacing.,C2,Arts
+65,antagonistic,adj,showing active opposition or hostility,Antagonistic coworkers.,C2,General
+66,anthology,noun,"a collection of poems, stories or songs",A short story anthology.,C1,Arts
+67,antibiotic,noun,a medicine that kills bacteria,Antibiotic resistance is rising.,C1,Health
+68,antioxidant,noun,a substance that protects cells from damage,Berries are high in antioxidants.,C1,Health
+69,antiquated,adj,old-fashioned and out of date,The office still uses antiquated software.,C1,General
+70,apathetic,adj,showing no interest or concern,Voters have become apathetic.,C1,Society
+71,apathy,noun,lack of interest or concern,Voter apathy is rising.,C1,Psychology
+72,appease,verb,to calm someone by giving them what they want,They tried to appease the angry crowd.,C1,Politics
+73,apprehensive,adj,anxious about something that might happen,I'm apprehensive about the results.,C1,Psychology
+74,arbitrage,noun,profiting from price differences in different markets,He made money through arbitrage.,C2,Business
+75,arbitrate,verb,to settle a dispute as an impartial third party,They agreed to arbitrate.,C2,Law
+76,arcane,adj,known or understood by very few; mysterious,The rules of the game are arcane.,C2,General
+77,archaic,adj,very old-fashioned or outdated,That law is archaic.,C1,General
+78,archetypal,adj,being a typical or original example,An archetypal hero.,C2,Arts
+79,arduous,adj,involving great effort; tiring,An arduous journey.,C2,General
+80,articulate,adj,able to express thoughts clearly,She's very articulate.,C1,General
+81,articulate,verb,to express an idea or feeling clearly,She struggled to articulate her fears.,C1,General
+82,assiduous,adj,showing great care and perseverance,Assiduous research.,C2,General
+83,assuage,verb,to make an unpleasant feeling less intense,He tried to assuage her fears.,C2,Psychology
+84,astounding,adj,extremely surprising or impressive,An astounding achievement.,C1,General
+85,astute,adj,clever at judging situations to one's advantage,An astute businesswoman.,C2,Business
+86,asylum,noun,protection given to someone fleeing persecution,He sought asylum.,C1,Politics
+87,atonement,noun,making amends for a wrong,An act of atonement.,C2,General
+88,attachment,noun,an emotional bond,Secure attachment in childhood.,C1,Psychology
+89,attrition,noun,gradual reduction in number through loss,We have high employee attrition.,C2,Business
+90,audacious,adj,showing a willingness to take bold risks,An audacious plan.,C2,General
+91,augment,verb,to make something greater by adding to it,She augments her income by freelancing.,C2,General
+92,augmented,adj,made greater by adding something,Augmented reality overlays digital content.,C1,Tech
+93,austere,adj,"severe, plain and without comfort or luxury",He lived an austere life.,C2,General
+94,austerity,noun,strict economic measures to cut spending,Austerity led to protests.,C2,Politics
+95,authoritarian,adj,demanding strict obedience to authority,An authoritarian regime.,C1,Politics
+96,autocracy,noun,government by one person with absolute power,The country slid into autocracy.,C2,Politics
+97,automation,noun,using machines to perform tasks without humans,Automation threatens some jobs.,C1,Tech
+98,autonomy,noun,the freedom to act independently,Employees want more autonomy.,C1,General
+99,auxiliary,adj,providing supplementary support,Auxiliary power.,C1,General
+100,avant-garde,adj,"new and experimental, especially in the arts",An avant-garde film.,C2,Arts
+101,backlash,noun,a strong negative reaction by many people,The ad faced a backlash.,C1,Society
+102,banal,adj,so ordinary that it's boring,A banal conversation about the weather.,C2,General
+103,bandwidth,noun,capacity for data transfer; mental capacity,I don't have the bandwidth this week.,C1,Tech
+104,bawdy,adj,humorously rude about sex,A bawdy joke.,C2,General
+105,bearish,adj,expecting prices to fall,Analysts are bearish on tech.,C1,Business
+106,belittle,verb,to make someone seem unimportant,Never belittle someone's dreams.,C1,General
+107,belligerent,adj,aggressive and ready to fight,A belligerent drunk.,C2,General
+108,benevolent,adj,well meaning and kindly,A benevolent donor.,C1,General
+109,benign,adj,not harmful; gentle in effect,The tumor was benign.,C1,Health
+110,berate,verb,to scold someone angrily,She berated him for being late.,C2,General
+111,bereft,adj,"deprived of something, especially a loved one",She was bereft after his death.,C2,Psychology
+112,beseech,verb,to ask urgently and fervently,I beseech you to reconsider.,C2,General
+113,bigotry,noun,intolerant prejudice against other groups,Bigotry has no place here.,C2,Society
+114,biodiversity,noun,the variety of life in an area,Biodiversity is declining.,C1,Science
+115,biometric,adj,using physical traits like fingerprints for identification,Biometric login is faster.,C2,Tech
+116,biopic,noun,a film about the life of a real person,A new Elvis biopic.,C1,Arts
+117,bipartisan,adj,involving agreement between two political parties,A bipartisan bill passed.,C1,Politics
+118,blameless,adj,innocent of wrongdoing,She was blameless in the matter.,C1,General
+119,blasé,adj,unimpressed because of familiarity,She was blasé about fame.,C2,General
+120,blatant,adj,done openly with no attempt to hide it,It's a blatant lie.,C1,General
+121,blockchain,noun,a decentralized digital ledger of transactions,Blockchain underpins crypto.,C1,Tech
+122,bogus,adj,not genuine; fake,A bogus charity.,C1,General
+123,boisterous,adj,"noisy, energetic and cheerful",A boisterous crowd.,C2,General
+124,bolster,noun,a support or cushion,Use a bolster for back support.,C2,General
+125,bolster,verb,to support or strengthen,This will bolster confidence.,C2,General
+126,bona fide,adj,genuine; real,A bona fide expert.,C2,General
+127,bonanza,noun,a sudden source of great wealth or luck,The IPO was a bonanza.,C2,Business
+128,brazen,adj,bold and shameless,A brazen lie.,C2,General
+129,bribery,noun,offering money to influence someone's actions,Bribery scandals shook the firm.,C1,Law
+130,bullish,adj,optimistic that prices will rise,I'm bullish about the economy.,C1,Business
+131,buoyant,adj,cheerful and optimistic; able to float,A buoyant mood.,C2,General
+132,bureaucracy,noun,a complex system of official rules and procedures,Bureaucracy slows everything down.,C1,Politics
+133,burgeoning,adj,growing and developing rapidly,The burgeoning podcast scene is exciting.,C2,General
+134,burnout,noun,exhaustion from prolonged stress,Burnout affects productivity.,C1,Health
+135,buttress,verb,to give support or strength to,Studies buttress his claim.,C2,General
+136,bystander,noun,a person present but not involved in an event,The bystander effect delays help.,C1,Psychology
+137,cacophony,noun,a harsh mixture of loud sounds,A cacophony of car horns.,C2,Arts
+138,cajole,verb,to persuade through flattery or gentle urging,He cajoled her into joining.,C2,General
+139,callous,adj,showing insensitive disregard for others,A callous remark.,C2,General
+140,camaraderie,noun,mutual trust and friendship among people,The team's camaraderie is strong.,C2,General
+141,candid,adj,truthful and straightforward,A candid interview.,C1,General
+142,capitalize,verb,to take advantage of an opportunity,Capitalize on the trend.,C1,Business
+143,capitulate,verb,to cease resisting; give in,The government capitulated.,C2,Politics
+144,carbon footprint,noun,the amount of carbon dioxide produced by an activity,Reduce your carbon footprint.,C1,Science
+145,carcinogen,noun,a substance that can cause cancer,Tobacco is a carcinogen.,C2,Health
+146,carte blanche,noun,complete freedom to act as one wishes,They gave her carte blanche.,C2,General
+147,cartel,noun,a group of producers who collude to control prices,An oil cartel set prices.,C1,Business
+148,castigate,verb,to reprimand someone severely,Critics castigated the decision.,C2,General
+149,catalyst,noun,something that causes or speeds up change,The event was a catalyst for reform.,C1,General
+150,catalyze,verb,to cause or speed up a change,The crisis catalyzed reform.,C2,General
+151,catatonic,adj,"motionless and unresponsive, as if in a trance",He sat there almost catatonic.,C2,Psychology
+152,catharsis,noun,release of strong emotions through expression,Writing was a catharsis.,C2,Psychology
+153,cathartic,adj,providing release of strong emotions,Crying can be cathartic.,C2,Psychology
+154,causation,noun,the act of one thing causing another,Researchers study causation carefully.,C2,Science
+155,caustic,adj,sarcastic in a scathing and bitter way,A caustic remark.,C2,General
+156,censure,verb,to express formal disapproval,The senator was censured.,C2,Politics
+157,champion,verb,to support or fight for a cause,He championed the new law.,C1,General
+158,chastise,verb,to criticize severely,He chastised himself for the error.,C2,General
+159,chivalrous,adj,"courteous and honorable, especially toward women",A chivalrous gesture.,C2,General
+160,chronic,adj,persisting for a long time,Chronic pain affects millions.,C1,Health
+161,circadian,adj,relating to the body's roughly 24-hour cycle,Light affects your circadian rhythm.,C2,Health
+162,circumspect,adj,wary and unwilling to take risks,He was circumspect in his comments.,C2,General
+163,circumvent,verb,to find a way around an obstacle or rule,Companies circumvent regulations.,C2,Law
+164,clemency,noun,mercy shown in punishing someone,He pleaded for clemency.,C2,Law
+165,cliched,adj,overused and unoriginal,The movie was cliched and predictable.,C1,Arts
+166,clickbait,noun,content designed to attract clicks with sensational headlines,It's just clickbait.,C1,Tech
+167,clout,noun,"influence or power, especially in politics or business",She has real clout.,C2,General
+168,coalition,noun,a temporary alliance of groups or parties,A coalition government formed.,C1,Politics
+169,coax,verb,to gently persuade someone to do something,She coaxed him into singing.,C2,General
+170,codependent,adj,excessively reliant on another person emotionally,A codependent relationship.,C2,Psychology
+171,coerce,verb,to force someone to act by threats,They were coerced into signing.,C2,Law
+172,cogent,adj,"clear, logical and convincing",He made a cogent argument for change.,C2,General
+173,cognition,noun,the mental process of acquiring knowledge,Sleep improves cognition.,C2,Psychology
+174,cognitive,adj,relating to mental processes like thinking and memory,Cognitive decline with age.,C1,Psychology
+175,cognizant,adj,aware of or well informed about something,He was fully cognizant of the risks.,C2,General
+176,cohesion,noun,the quality of sticking together,Social cohesion has weakened.,C2,Society
+177,cohort,noun,a group of people sharing a characteristic studied over time,"The cohort included 5,000 adults.",C2,Science
+178,collateral,noun,an asset pledged as security for a loan,The house served as collateral.,C2,Business
+179,combative,adj,ready or eager to fight or argue,A combative tone.,C2,General
+180,commend,verb,to praise formally or officially,They were commended for bravery.,C1,General
+181,commonplace,adj,not unusual; very common,Remote work is now commonplace.,C1,General
+182,compel,verb,to force or oblige someone to do something,The law compels companies to report.,C1,General
+183,complacent,adj,smugly satisfied and unaware of possible danger,We can't afford to be complacent.,C1,Business
+184,composed,adj,calm and in control of one's feelings,She remained composed.,C1,Psychology
+185,compulsive,adj,resulting from an irresistible urge,Compulsive shopping.,C1,Psychology
+186,concede,verb,to admit something is true after resisting,I concede that you were right.,C1,General
+187,conceited,adj,excessively proud of oneself,A conceited young actor.,C1,General
+188,concoct,verb,to invent a story or plan,She concocted an excuse.,C2,General
+189,condescending,adj,acting as if one is superior,A condescending tone.,C1,General
+190,conformist,noun,a person who follows accepted norms,He's no conformist.,C2,Psychology
+191,conformity,noun,behavior that follows rules or norms,Peer pressure encourages conformity.,C1,Psychology
+192,confounding,adj,causing confusion by mixing effects in a study,A confounding variable.,C2,Science
+193,conglomerate,noun,a large company made of many different businesses,A media conglomerate bought the studio.,C1,Business
+194,connoisseur,noun,an expert judge in matters of taste,A wine connoisseur.,C2,Arts
+195,conscientious,adj,diligent and careful to do what is right,A conscientious worker.,C2,General
+196,consensus,noun,general agreement among a group,We reached a consensus.,C1,General
+197,consortium,noun,a group of companies working together,A consortium of banks funded it.,C2,Business
+198,constituency,noun,a body of voters in an area,She represents a rural constituency.,C2,Politics
+199,constrain,verb,to restrict or limit someone's actions,We're constrained by time.,C1,General
+200,contagious,adj,spread by contact; easily transmitted,The flu is highly contagious.,C1,Health
+201,contemplate,verb,to think deeply or consider an action,He contemplated quitting.,C1,General
+202,contend,verb,to assert a point of view,Critics contend that it's too expensive.,C1,General
+203,contentious,adj,causing or likely to cause argument,A contentious issue.,C2,General
+204,contrition,noun,the state of feeling remorseful,He showed deep contrition.,C2,General
+205,conundrum,noun,a confusing and difficult problem,It's a real conundrum.,C2,General
+206,convict,verb,to declare guilty in court,He was convicted of fraud.,C1,Law
+207,convivial,adj,"friendly, lively and enjoyable",A convivial gathering.,C2,General
+208,convoluted,adj,extremely complex and hard to follow,The plot was far too convoluted.,C1,General
+209,copious,adj,plentiful; large in quantity,She took copious notes.,C2,General
+210,cordial,adj,warm and friendly,A cordial welcome.,C1,General
+211,correlation,noun,a relationship between two things that vary together,Correlation doesn't imply causation.,C1,Science
+212,corroborate,verb,to confirm with additional evidence,Witnesses corroborated her story.,C2,Law
+213,counterfeit,adj,made in imitation to deceive,Counterfeit bills.,C1,Law
+214,coup,noun,a sudden illegal seizure of government,The army staged a coup.,C2,Politics
+215,covert,adj,secret or hidden; not openly shown,The company ran a covert marketing campaign.,C1,General
+216,covet,verb,to desire something belonging to another,He coveted his neighbor's car.,C2,General
+217,crafty,adj,clever in a sly or deceitful way,A crafty move.,C1,General
+218,credulous,adj,too ready to believe things,Credulous people fall for scams.,C2,Psychology
+219,crossroads,noun,a point where an important decision is needed,We're at a crossroads.,C1,General
+220,cryptic,adj,having a hidden or puzzling meaning,He left a cryptic message.,C1,General
+221,cryptocurrency,noun,digital money secured by cryptography,Bitcoin is a cryptocurrency.,C1,Tech
+222,cul-de-sac,noun,a dead end; a situation leading nowhere,The talks hit a cul-de-sac.,C2,General
+223,culpable,adj,deserving blame,The company was culpable.,C2,Law
+224,cult,adj,having a small but devoted following,A cult classic movie.,C1,Arts
+225,cultivate,verb,to develop or nurture a quality or relationship,Cultivate good habits early.,C1,General
+226,cunning,adj,having skill in achieving goals by deception,A cunning fox.,C1,General
+227,curb,verb,to restrain or keep under control,Curb your spending.,C1,General
+228,cursory,adj,hasty and not thorough,A cursory glance at the report.,C2,General
+229,curt,adj,rudely brief,A curt nod.,C2,General
+230,curtail,verb,to reduce or limit something,Budget cuts curtailed the program.,C2,Business
+231,cybersecurity,noun,protection of computer systems from attack,Cybersecurity is a priority.,C1,Tech
+232,cynical,adj,distrustful of people's motives,I'm cynical about political promises.,C1,Psychology
+233,daunting,adj,seeming difficult and intimidating,A daunting task.,C1,General
+234,de facto,adj,"existing in fact, whether or not legally recognized",The de facto leader.,C2,Politics
+235,deadpan,adj,"expressionless, delivering humor with no facial change",Deadpan humor.,C2,General
+236,debacle,noun,a sudden and ignominious failure,The election was a debacle.,C2,General
+237,debunk,verb,to expose a belief as false,The article debunks popular myths.,C1,General
+238,decentralized,adj,not controlled by a single central authority,A decentralized network.,C2,Tech
+239,decipher,verb,to work out the meaning of something unclear,I can't decipher his handwriting.,C1,General
+240,decree,verb,to officially order,The government decreed a curfew.,C2,Politics
+241,decry,verb,to publicly condemn,Activists decry the new law.,C2,General
+242,deduce,verb,to reach a conclusion by reasoning,He deduced the answer from clues.,C1,General
+243,defection,noun,abandoning a cause or country for another,His defection stunned the party.,C2,Politics
+244,defendant,noun,a person accused in a court case,The defendant pleaded not guilty.,C1,Law
+245,deferential,adj,showing polite respect,A deferential tone.,C2,General
+246,deflation,noun,a general fall in prices,Deflation can hurt growth.,C1,Business
+247,deforestation,noun,the clearing of forests,Deforestation harms wildlife.,C1,Science
+248,defy,verb,to openly resist or refuse to obey,She defied her parents.,C1,General
+249,deliberate,verb,to think carefully before deciding,The jury deliberated for hours.,C1,Law
+250,delineate,verb,to describe or outline precisely,The contract delineates each role.,C2,General
+251,delusion,noun,a false belief held despite evidence,He lived in a delusion.,C2,Psychology
+252,demagogue,noun,a leader who exploits popular emotions and prejudices,A demagogue stirred up the crowd.,C2,Politics
+253,demise,noun,an end or failure; death,The demise of the company.,C2,General
+254,demographic,noun,a particular section of the population,Young adults are the key demographic.,C1,Society
+255,denigrate,verb,to criticize unfairly; put down,He denigrated her work.,C2,General
+256,denouement,noun,the final resolution of a story,The denouement was satisfying.,C2,Arts
+257,denounce,verb,to publicly declare something wrong,Leaders denounced the attack.,C1,Politics
+258,deplete,verb,to use up a large amount of resources,The trip depleted our savings.,C1,General
+259,deplorable,adj,deserving strong condemnation; very bad,Deplorable conditions.,C1,General
+260,depression,noun,a severe long-lasting economic downturn,The Great Depression changed everything.,C1,Business
+261,deregulation,noun,removal of government rules from an industry,Deregulation boosted competition.,C2,Business
+262,derisive,adj,expressing contempt or ridicule,Derisive laughter.,C2,General
+263,despicable,adj,deserving hatred and contempt,A despicable act.,C1,General
+264,despondent,adj,in low spirits from loss of hope,He was despondent after the loss.,C2,Psychology
+265,destitute,adj,without the basic necessities of life,The war left thousands destitute.,C2,Society
+266,destitution,noun,extreme poverty,The war caused widespread destitution.,C2,Society
+267,detente,noun,easing of strained relations between nations,The two powers sought detente.,C2,Politics
+268,deter,verb,to discourage from doing something,High prices deter buyers.,C1,General
+269,detrimental,adj,causing harm or damage,Lack of sleep is detrimental to your health.,C1,General
+270,devious,adj,showing a skillful use of underhanded tactics,A devious plan.,C2,General
+271,dexterous,adj,skilled with the hands or mind,A dexterous surgeon.,C2,General
+272,diagnosis,noun,identification of an illness,The diagnosis came as a shock.,C1,Health
+273,diaspora,noun,people spread from their original homeland,The Indian diaspora is huge.,C2,Society
+274,dichotomy,noun,a division between two opposed things,The dichotomy between work and life.,C2,General
+275,dictatorship,noun,rule by one person with absolute power,They lived under a dictatorship.,C1,Politics
+276,digress,verb,to leave the main topic temporarily,"Sorry, I digress.",C2,General
+277,dilapidated,adj,in a state of disrepair,A dilapidated old farmhouse.,C1,General
+278,dilettante,noun,a person who dabbles in a subject without serious commitment,He's a mere dilettante.,C2,Arts
+279,diligence,noun,careful and persistent effort,Due diligence is essential.,C2,Business
+280,diligent,adj,having or showing care in one's work,A diligent worker.,C1,General
+281,dingy,adj,"dark, dirty and depressing",It was a dingy little room.,C1,General
+282,diplomacy,noun,managing relations between countries,Quiet diplomacy ended the standoff.,C1,Politics
+283,discern,verb,to recognize or perceive something not obvious,I can't discern any pattern.,C2,General
+284,discerning,adj,"having good judgment, especially about quality",A discerning audience.,C2,General
+285,disclose,verb,to make secret information known,The firm disclosed its losses.,C1,Business
+286,discredit,verb,to harm the reputation of someone or something,The scandal discredited him.,C1,General
+287,disdainful,adj,showing contempt for something unworthy,A disdainful glance.,C2,General
+288,disenfranchise,verb,to deprive of the right to vote or other rights,Strict ID laws disenfranchise some voters.,C2,Politics
+289,disgrace,noun,loss of reputation through dishonorable conduct,He left in disgrace.,C1,General
+290,disillusioned,adj,disappointed on finding something is not as good as believed,He grew disillusioned with politics.,C1,Psychology
+291,disinformation,noun,false information deliberately spread to deceive,State-backed disinformation.,C2,Society
+292,disingenuous,adj,"not sincere, pretending to know less than one does",A disingenuous apology.,C2,General
+293,disparage,verb,to belittle or speak of as unimportant,Don't disparage his efforts.,C2,General
+294,disparity,noun,"a great difference, especially an unfair one",There's a wage disparity.,C2,Society
+295,disrupt,verb,to radically change an industry or process,Startups disrupt old industries.,C1,Business
+296,dissect,verb,to analyze something in detail,Let's dissect that argument.,C1,General
+297,dissemble,verb,to hide one's true feelings or intentions,He dissembled to avoid blame.,C2,General
+298,disseminate,verb,to spread information widely,Social media disseminates news fast.,C2,General
+299,dissent,verb,to hold or express opinions different from the majority,Two judges dissented.,C2,Law
+300,dissident,noun,a person who opposes official policy,The dissident was jailed.,C2,Politics
+301,dissipate,verb,to disappear or scatter gradually,The tension slowly dissipated.,C2,General
+302,dissolution,noun,the formal ending of an assembly or partnership,The dissolution of parliament.,C2,Politics
+303,dissonance,noun,a clash or lack of harmony; mental conflict,Cognitive dissonance makes us uneasy.,C2,Psychology
+304,dissuade,verb,to persuade someone not to do something,I tried to dissuade him.,C2,General
+305,distraught,adj,deeply upset and agitated,She was distraught.,C1,Psychology
+306,diversify,verb,to spread investments or activities over different areas,Diversify to reduce risk.,C1,Business
+307,divestiture,noun,the sale of a business unit or asset,The divestiture raised cash.,C2,Business
+308,dividend,noun,a payment made to shareholders from profits,The company pays a quarterly dividend.,C1,Business
+309,divulge,verb,to reveal private information,He refused to divulge details.,C2,General
+310,docile,adj,ready to accept control or instruction; submissive,A docile horse.,C2,General
+311,doctrine,noun,a set of beliefs held by a group,Party doctrine was strict.,C2,Politics
+312,dogma,noun,a principle laid down as undeniably true,Religious dogma was questioned.,C2,General
+313,dogmatic,adj,asserting opinions as undeniable truth,A dogmatic approach to diet.,C2,General
+314,dominion,noun,control or sovereignty,Dominion over the seas.,C2,Politics
+315,dopamine,noun,a brain chemical linked to pleasure and reward,Social media triggers dopamine.,C1,Health
+316,dormant,adj,temporarily inactive but able to become active,The skill lay dormant for years.,C1,General
+317,dosage,noun,the size or frequency of a medicine dose,Check the dosage.,C1,Health
+318,downfall,noun,"a loss of power, status or success",Pride was his downfall.,C1,General
+319,droll,adj,curious or unusual in an amusing way,A droll sense of humor.,C2,General
+320,dubious,adj,doubtful; of questionable value or honesty,A dubious claim.,C1,General
+321,duopoly,noun,a market controlled by two companies,Two firms form a duopoly in phones.,C2,Business
+322,duplicitous,adj,deceitful; saying one thing and doing another,A duplicitous politician.,C2,General
+323,dystopian,adj,relating to an imagined society where life is miserable,A dystopian novel.,C1,Arts
+324,ebullient,adj,cheerful and full of energy,He was ebullient after the win.,C2,General
+325,eccentric,adj,unconventional and slightly strange,An eccentric billionaire.,C1,General
+326,ecstatic,adj,overwhelmingly happy,She was ecstatic.,C1,Psychology
+327,effervescent,adj,vivacious and enthusiastic; bubbling,An effervescent personality.,C2,General
+328,egalitarian,adj,believing in equal rights for all,An egalitarian society.,C2,Society
+329,egotistical,adj,excessively conceited or absorbed in oneself,An egotistical boss.,C2,Psychology
+330,egregious,adj,outstandingly bad in a shocking way,That was an egregious mistake.,C2,General
+331,elated,adj,extremely happy and excited,She was elated by the news.,C1,Psychology
+332,electorate,noun,all the people entitled to vote,The electorate is divided.,C2,Politics
+333,eloquent,adj,fluent and persuasive in speaking or writing,An eloquent speaker.,C1,General
+334,elucidate,verb,to make something clear; explain,Could you elucidate your point?,C2,General
+335,elude,verb,to escape from or avoid; to be hard to grasp,The answer eludes me.,C2,General
+336,emaciated,adj,abnormally thin from illness or lack of food,The dog was emaciated.,C2,Health
+337,embargo,noun,an official ban on trade with a country,The embargo lasted decades.,C2,Politics
+338,embellish,verb,to make a story more interesting with invented details,He embellished the story.,C2,General
+339,embezzle,verb,to steal money entrusted to one's care,He embezzled company funds.,C2,Law
+340,embezzlement,noun,theft of funds entrusted to one's care,He faced embezzlement charges.,C2,Law
+341,embody,verb,to represent an idea or quality in a physical form,She embodies kindness.,C1,General
+342,eminent,adj,famous and respected in a particular field,An eminent scientist.,C2,General
+343,emission,noun,"something released, especially gas, into the air",Emissions must fall.,C1,Science
+344,empathetic,adj,able to understand and share others' feelings,An empathetic listener.,C1,Psychology
+345,empirical,adj,based on observation or experiment rather than theory,We need empirical evidence.,C2,Science
+346,enact,verb,to make into law,Congress enacted the bill.,C1,Law
+347,encapsulate,verb,to express the essence of something briefly,The quote encapsulates his philosophy.,C2,General
+348,encryption,noun,converting data into code to prevent unauthorized access,End-to-end encryption protects chats.,C1,Tech
+349,endemic,adj,regularly found in a particular place or group,Corruption is endemic in the system.,C2,Society
+350,engender,verb,to cause or give rise to a feeling or situation,Mistrust engenders conflict.,C2,General
+351,enigmatic,adj,mysterious and difficult to understand,Her enigmatic smile gave nothing away.,C2,General
+352,enmity,noun,a state of deep-seated hostility,Years of enmity.,C2,General
+353,entice,verb,to attract by offering something appealing,Discounts entice shoppers.,C1,Business
+354,entitlement,noun,the right to have or do something,Social entitlements cost billions.,C1,Politics
+355,entropy,noun,a measure of disorder in a system,Entropy always increases.,C2,Science
+356,enunciate,verb,to pronounce words clearly,Enunciate your words on the mic.,C2,General
+357,ephemeral,adj,lasting for a very short time,Internet fame is often ephemeral.,C2,General
+358,epidemic,adj,widespread in a community at one time,An epidemic of loneliness.,C1,Health
+359,epitomize,verb,to be a perfect example of something,He epitomizes hard work.,C2,General
+360,equanimity,noun,"mental calmness, especially in difficult situations",She faced it with equanimity.,C2,Psychology
+361,equilibrium,noun,a state of balance,The system reached equilibrium.,C1,Science
+362,equity,noun,ownership value in a company or property,He sold his equity in the startup.,C1,Business
+363,equivocal,adj,deliberately unclear or open to multiple meanings,His answer was equivocal.,C2,General
+364,erosion,noun,gradual wearing away of land or something else,Coastal erosion is accelerating.,C1,Science
+365,erratic,adj,not even or regular; unpredictable,His behavior has been erratic lately.,C1,General
+366,eschew,verb,to deliberately avoid using,He eschews social media.,C2,General
+367,esoteric,adj,understood by only a small group with special knowledge,The book covers some esoteric philosophy.,C2,General
+368,espouse,verb,to adopt or support a cause or belief,He espouses free-market ideas.,C2,Politics
+369,esteemed,adj,respected and admired,An esteemed colleague.,C2,General
+370,ethos,noun,the characteristic spirit or beliefs of a group,The company's ethos is teamwork.,C2,General
+371,euphony,noun,the quality of being pleasing to the ear,The euphony of her voice.,C2,Arts
+372,euphoria,noun,a feeling of intense happiness,Euphoria filled the stadium.,C2,Psychology
+373,evade,verb,"to escape or avoid, especially cleverly",He evaded the question.,C1,General
+374,evocative,adj,bringing strong images or memories to mind,An evocative scent.,C2,Arts
+375,evolutionary,adj,relating to gradual development over time,An evolutionary advantage.,C1,Science
+376,exacerbate,verb,to make a problem or bad situation worse,Stress can exacerbate health problems.,C2,General
+377,exacerbation,noun,the act of making a problem worse,The exacerbation of tensions was clear.,C2,General
+378,exasperated,adj,intensely irritated and frustrated,She was exasperated by the delay.,C1,Psychology
+379,exculpate,verb,to show or declare that someone is not guilty,The evidence exculpated her.,C2,Law
+380,exemplary,adj,serving as a desirable model,Her exemplary conduct impressed us.,C2,General
+381,exemplify,verb,to be a typical example of something,The book exemplifies modern fiction.,C1,General
+382,exhaustive,adj,including everything; very thorough,An exhaustive list.,C1,General
+383,exhort,verb,to strongly encourage or urge,He exhorted the team to try harder.,C2,General
+384,exodus,noun,a mass departure of people,There's an exodus of talent.,C2,Society
+385,exonerate,verb,to officially clear from blame,DNA evidence exonerated him.,C2,Law
+386,exorbitant,adj,"unreasonably high, especially a price",Exorbitant rent prices.,C1,Business
+387,exploit,verb,"to use something fully, often unfairly",Companies exploit cheap labor.,C1,General
+388,exposé,noun,a report revealing something scandalous,The paper ran an exposé.,C2,General
+389,expound,verb,to present and explain in detail,He expounded his theory for an hour.,C2,General
+390,exquisite,adj,extremely beautiful and delicate,An exquisite necklace.,C1,Arts
+391,extol,verb,to praise enthusiastically,Critics extolled the film.,C2,General
+392,extort,verb,to obtain by force or threats,They extorted money from owners.,C2,Law
+393,extradite,verb,to hand over an accused person to another country,He was extradited to France.,C2,Law
+394,extraneous,adj,irrelevant or unrelated to the subject,Ignore the extraneous details.,C2,General
+395,extrapolate,verb,to extend known data to predict something unknown,You can't extrapolate from one example.,C2,Science
+396,extravagant,adj,spending or costing much more than necessary,An extravagant wedding.,C1,General
+397,extrinsic,adj,coming from outside rather than within,Extrinsic rewards like money can reduce motivation.,C2,Psychology
+398,exuberant,adj,"full of energy, excitement and cheerfulness",An exuberant crowd.,C2,General
+399,fabricate,verb,to invent something false,He fabricated the evidence.,C1,General
+400,facetious,adj,treating serious issues with inappropriate humor,I was just being facetious.,C2,General
+401,fallout,noun,the unpleasant consequences of an event,Political fallout continued.,C1,General
+402,fatalistic,adj,believing events are predetermined and unavoidable,A fatalistic attitude.,C2,Psychology
+403,fathom,verb,to understand after much thought,I can't fathom why he left.,C2,General
+404,fatigue,noun,extreme tiredness,Chronic fatigue.,C1,Health
+405,faux pas,noun,an embarrassing social mistake,It was a major faux pas.,C2,General
+406,fealty,noun,a vow of loyalty to a lord or leader,He swore fealty.,C2,General
+407,federalism,noun,a system sharing power between central and regional governments,Federalism divides power.,C2,Politics
+408,feign,verb,to pretend to feel or be something,He feigned surprise.,C2,General
+409,feisty,adj,"lively, determined and courageous",A feisty young woman.,C2,General
+410,felony,noun,a serious crime,Felony charges were filed.,C2,Law
+411,fiasco,noun,a complete failure,The launch was a fiasco.,C1,General
+412,fidelity,noun,faithfulness to a person or cause,Marital fidelity.,C2,General
+413,fiduciary,adj,"involving trust, especially in managing someone else's money",Advisors have a fiduciary duty to clients.,C2,Business
+414,filibuster,noun,a prolonged speech used to block legislation,The senator launched a filibuster.,C2,Politics
+415,firewall,noun,a security system that blocks unauthorized access,The firewall blocked the attack.,C1,Tech
+416,fiscal,adj,relating to government revenue and spending,Fiscal policy affects taxes.,C1,Business
+417,flagrant,adj,obviously and openly wrong,It was a flagrant violation of the rules.,C2,Law
+418,flippant,adj,not showing proper seriousness,A flippant remark.,C1,General
+419,flourishing,adj,"developing in a healthy, successful way",A flourishing arts community.,C1,General
+420,flout,verb,to openly disregard a rule,Drivers flout the speed limit.,C2,Law
+421,foreshadow,verb,to hint at future events,The storm foreshadows trouble.,C2,Arts
+422,forgo,verb,to go without something,I'll forgo dessert tonight.,C1,General
+423,forlorn,adj,pitifully sad and lonely,A forlorn figure at the station.,C2,Psychology
+424,formidable,adj,inspiring fear or respect through size or power,A formidable opponent.,C1,General
+425,forsake,verb,to abandon or give up,He forsook his family.,C2,General
+426,forthright,adj,direct and outspoken,She was forthright about her mistakes.,C2,General
+427,fortify,verb,to strengthen against attack or weakness,Fortify your defenses.,C2,General
+428,foster,verb,to encourage the development of something,We want to foster creativity.,C1,General
+429,frail,adj,weak and delicate,A frail old man.,C1,Health
+430,fraternity,noun,a group of people sharing a common interest,The medical fraternity.,C2,General
+431,fraudulent,adj,obtained or done by deception,A fraudulent claim.,C2,Law
+432,frugal,adj,careful with money; economical,She leads a frugal lifestyle.,C1,Business
+433,furlough,noun,temporary leave from work,Staff were placed on furlough.,C2,Business
+434,futile,adj,pointless because it has no chance of success,It's futile to argue with him.,C1,General
+435,gallant,adj,brave and heroic; polite,A gallant rescue.,C2,General
+436,galvanize,verb,to shock or excite someone into taking action,The speech galvanized the crowd.,C2,General
+437,garish,adj,obtrusively bright and showy,A garish orange sofa.,C2,Arts
+438,garrulous,adj,"excessively talkative, especially on trivial matters",A garrulous neighbor.,C2,General
+439,gaslighting,noun,manipulating someone into doubting their own sanity,Gaslighting is emotional abuse.,C1,Psychology
+440,gaunt,adj,"lean and haggard, especially from suffering",He looked gaunt and pale.,C2,Health
+441,genial,adj,friendly and cheerful,A genial smile.,C2,General
+442,gentrification,noun,wealthier people moving in and changing a poor area,Gentrification raised rents.,C2,Society
+443,geopolitics,noun,politics influenced by geography and power,Geopolitics drives energy policy.,C2,Politics
+444,geothermal,adj,relating to heat from inside the earth,Geothermal power heats homes.,C2,Science
+445,gerrymander,verb,to manipulate electoral boundaries for advantage,Parties gerrymander districts.,C2,Politics
+446,gig,adj,relating to short-term freelance work,Gig workers lack benefits.,C1,Business
+447,glean,verb,to gather information bit by bit,We gleaned a lot from the interview.,C2,General
+448,globalization,noun,the worldwide integration of economies and cultures,Globalization changed trade.,C1,Society
+449,gothic,adj,"relating to dark, mysterious and gloomy fiction",A gothic novel.,C1,Arts
+450,gracious,adj,"courteous, kind and pleasant",A gracious host.,C1,General
+451,gregarious,adj,fond of company; sociable,A gregarious guest.,C2,Psychology
+452,groundbreaking,adj,new and very important,A groundbreaking discovery.,C1,Science
+453,grudge,noun,a persistent feeling of resentment,She holds a grudge.,C1,General
+454,grueling,adj,extremely tiring and demanding,A grueling schedule.,C1,General
+455,gullible,adj,easily tricked or fooled,He's too gullible for his own good.,C1,Psychology
+456,hackneyed,adj,made unoriginal by overuse,A hackneyed phrase.,C2,General
+457,hamper,verb,to hinder or obstruct movement or progress,Bad weather hampered rescue efforts.,C1,General
+458,harangue,verb,to lecture someone at length in an aggressive way,He harangued the staff.,C2,General
+459,harness,verb,to control and use resources,Harness the power of data.,C1,General
+460,haughty,adj,arrogantly superior and disdainful,A haughty expression.,C2,General
+461,haunting,adj,"beautiful but sad, lingering in the mind",A haunting melody.,C1,Arts
+462,hedge,verb,to protect against loss by making an offsetting investment,Investors hedge against inflation.,C2,Business
+463,heedless,adj,showing a reckless lack of care or attention,Heedless of the warnings.,C2,General
+464,hegemony,noun,dominance of one country or group over others,US hegemony shaped the era.,C2,Politics
+465,heinous,adj,utterly wicked and shocking,A heinous crime.,C2,Law
+466,heresy,noun,belief contrary to orthodox doctrine,His theory was considered heresy.,C2,General
+467,heritage,noun,valued traditions passed down,Cultural heritage.,C1,General
+468,heuristic,noun,a mental shortcut or rule of thumb for solving problems,We use heuristics to make quick decisions.,C2,Psychology
+469,hierarchy,noun,a system ranking people by status,Corporate hierarchy can stifle ideas.,C1,Business
+470,hinder,verb,to make it difficult for something to happen,Noise can hinder concentration.,C1,General
+471,hoard,verb,to accumulate and keep secretly,He hoards old magazines.,C1,General
+472,holistic,adj,"treating the whole person, not just symptoms",A holistic approach to health.,C1,Health
+473,homage,noun,a show of respect or tribute to someone or something,The scene is an homage to Hitchcock.,C2,Arts
+474,hospitable,adj,friendly and welcoming to guests,A hospitable family.,C1,General
+475,humiliation,noun,the feeling of being made to look foolish,The humiliation was unbearable.,C1,General
+476,hypocritical,adj,claiming standards one does not follow,It's hypocritical to say that.,C1,General
+477,hypothesis,noun,a proposed explanation to be tested,The hypothesis was disproved.,C1,Science
+478,hypothesize,verb,to propose an explanation to be tested,They hypothesize that sleep affects memory.,C1,Science
+479,iconic,adj,widely recognized as a symbol of something,An iconic photograph.,C1,Arts
+480,ideology,noun,a system of ideas forming a political or economic theory,Their ideology is rigid.,C1,Politics
+481,idiosyncratic,adj,peculiar to one person or group,His idiosyncratic style.,C2,General
+482,idolize,verb,to admire or love excessively,Kids idolize athletes.,C1,General
+483,ignominy,noun,public shame or disgrace,The ignominy of defeat.,C2,General
+484,illustrious,adj,"well known, respected and admired",An illustrious career.,C2,General
+485,immaculate,adj,"perfectly clean, neat or tidy",Her apartment was immaculate.,C1,General
+486,imminent,adj,about to happen very soon,A storm is imminent.,C1,General
+487,immunity,noun,the ability to resist infection,Vaccines build immunity.,C1,Health
+488,impasse,noun,a situation where no progress is possible,Talks reached an impasse.,C2,General
+489,impede,verb,to delay or block progress,Red tape impedes growth.,C2,Business
+490,impel,verb,to drive or urge someone to do something,Curiosity impelled her to ask.,C2,General
+491,impending,adj,about to happen; looming,The impending deadline stressed everyone.,C1,General
+492,imperative,adj,of vital importance; essential,It's imperative that we act now.,C1,General
+493,impetuous,adj,acting quickly without thought or care,An impetuous young man.,C2,General
+494,impish,adj,inclined to do slightly naughty things for fun,An impish smile.,C2,General
+495,implicit,adj,suggested but not directly stated,There's an implicit bias in the data.,C1,General
+496,implore,verb,to beg someone earnestly,She implored him to stay.,C2,General
+497,impoverished,adj,made poor; lacking resources,Impoverished communities lack clean water.,C1,Society
+498,impromptu,adj,done without preparation,An impromptu speech.,C2,General
+499,improvise,verb,to create or perform without preparation,Jazz musicians improvise.,C1,Arts
+500,impulsive,adj,acting without thinking ahead,An impulsive purchase.,C1,Psychology
+501,inarticulate,adj,unable to express oneself clearly,He felt inarticulate with rage.,C2,General
+502,incessant,adj,continuing without pause,The incessant noise drove me crazy.,C2,General
+503,incisive,adj,intelligently analytical and clear,An incisive analysis.,C2,General
+504,incite,verb,to encourage violent or unlawful behavior,The speech incited a riot.,C2,Law
+505,incumbency,noun,the holding of an office,Incumbency gives an advantage.,C2,Politics
+506,incumbent,noun,a person or company currently holding a position,The incumbent won re-election.,C2,Politics
+507,indict,verb,to formally accuse of a serious crime,The grand jury indicted him.,C2,Law
+508,indignant,adj,feeling annoyed because of unfair treatment,He was indignant at the accusation.,C2,Psychology
+509,indispensable,adj,absolutely necessary,An indispensable tool.,C1,General
+510,indolent,adj,wanting to avoid activity; lazy,An indolent afternoon.,C2,General
+511,industrious,adj,diligent and hard-working,An industrious student.,C2,General
+512,inept,adj,having or showing no skill,An inept response to the crisis.,C1,General
+513,inequity,noun,lack of fairness,Health inequity persists.,C2,Society
+514,inexorable,adj,impossible to stop or prevent,The inexorable rise of AI.,C2,General
+515,infamous,adj,well known for a bad quality or deed,An infamous scandal.,C1,General
+516,infamy,noun,the state of being well known for something bad,A day that will live in infamy.,C2,General
+517,infer,verb,to deduce from evidence rather than direct statement,I inferred that she was upset.,C1,General
+518,inflammation,noun,redness and swelling as a response to injury,Chronic inflammation causes disease.,C1,Health
+519,influx,noun,an arrival of large numbers of people or things,An influx of tourists.,C1,Society
+520,infrastructure,noun,basic physical systems of a country,We need better infrastructure.,C1,Society
+521,inherent,adj,"existing as a natural, essential part of something",There are inherent risks in any startup.,C1,General
+522,innate,adj,inborn; existing from birth,Innate talent.,C1,Psychology
+523,innocuous,adj,not harmful or offensive,An innocuous remark.,C2,General
+524,inscrutable,adj,impossible to understand or interpret,His face was completely inscrutable.,C2,General
+525,insidious,adj,"spreading harmfully in a gradual, hidden way",Burnout is an insidious problem.,C2,General
+526,insinuate,verb,to suggest something unpleasant in an indirect way,Are you insinuating I lied?,C2,General
+527,insipid,adj,"lacking flavor, interest or vigor",An insipid performance.,C2,General
+528,insolvency,noun,inability to pay debts,The company faced insolvency.,C2,Business
+529,insomnia,noun,persistent inability to sleep,Insomnia ruined my week.,C1,Health
+530,instigate,verb,to start or provoke an action or event,He instigated the argument.,C2,General
+531,instinctive,adj,done without conscious thought,An instinctive reaction.,C1,Psychology
+532,insurgency,noun,an armed uprising against authority,The insurgency spread.,C2,Politics
+533,intact,adj,not damaged or touched,The building remained intact.,C1,General
+534,integrity,noun,the quality of being honest and having strong morals,She's a person of integrity.,C1,General
+535,intermittent,adj,stopping and starting at intervals,Intermittent rain all day.,C1,General
+536,interoperability,noun,ability of different systems to work together,Interoperability is key for apps.,C2,Tech
+537,intransigent,adj,unwilling to change one's views or compromise,Both sides remained intransigent.,C2,Politics
+538,intrepid,adj,fearless and adventurous,An intrepid explorer.,C2,General
+539,intrinsic,adj,belonging naturally to something; essential,Curiosity is intrinsic to being human.,C1,General
+540,introspection,noun,examining one's own thoughts and feelings,Introspection helps self-awareness.,C2,Psychology
+541,ipso facto,adv,by that very fact,"Ipso facto, he's guilty.",C2,General
+542,irreverent,adj,showing a lack of respect for serious things,An irreverent comedian.,C1,General
+543,isolationism,noun,a policy of avoiding involvement in other countries' affairs,Isolationism won support.,C2,Politics
+544,iteration,noun,a repeated version of a process or product,This is the third iteration.,C1,Tech
+545,jaded,adj,tired and unenthusiastic after too much experience,"After years in the industry, she felt jaded.",C1,Psychology
+546,jingoism,noun,extreme aggressive patriotism,Jingoism fueled the war.,C2,Politics
+547,jovial,adj,cheerful and friendly,A jovial uncle.,C2,General
+548,jubilant,adj,feeling or expressing great joy,Fans were jubilant.,C2,Psychology
+549,juncture,noun,a particular point in events or time,"At this juncture, we must decide.",C2,General
+550,jurisdiction,noun,the official power to make legal decisions,It's outside our jurisdiction.,C2,Law
+551,juxtapose,verb,to place close together for contrasting effect,The film juxtaposes wealth and poverty.,C2,Arts
+552,juxtaposition,noun,placing two things side by side for contrast,The juxtaposition of old and new is striking.,C2,Arts
+553,kinship,noun,a sense of closeness or shared origin,A deep sense of kinship.,C2,General
+554,kitsch,noun,art considered tasteless due to excessive sentimentality,The gift shop was full of kitsch.,C2,Arts
+555,laborious,adj,requiring much time and effort,A laborious process.,C1,General
+556,laconic,adj,using very few words,His laconic reply ended the call.,C2,General
+557,lambast,verb,to criticize harshly,Critics lambasted the film.,C2,General
+558,languid,adj,slow and relaxed in a pleasant way,A languid afternoon.,C2,General
+559,latency,noun,delay before a transfer of data begins,Low latency is vital for gaming.,C2,Tech
+560,latent,adj,existing but not yet visible or active,She had a latent talent for music.,C2,General
+561,laud,verb,"to praise highly, especially publicly",The mayor was lauded for her work.,C2,General
+562,lavish,adj,"rich, elaborate or very generous",They threw a lavish party.,C1,General
+563,lax,adj,"not strict, careful or severe enough",Security was lax.,C2,General
+564,legacy,noun,something handed down from the past,His legacy lives on.,C1,General
+565,legislation,noun,laws considered collectively,New legislation was introduced.,C1,Law
+566,lenient,adj,merciful or less strict than expected,The judge was lenient.,C1,Law
+567,lethargic,adj,"sluggish, tired and lacking energy",I feel lethargic after big meals.,C1,Health
+568,lethargy,noun,a lack of energy and enthusiasm,He felt overwhelming lethargy.,C2,Health
+569,leverage,noun,using borrowed money to increase potential return,High leverage increases risk.,C1,Business
+570,leverage,verb,to use something to maximum advantage,Leverage your strengths.,C1,Business
+571,liability,noun,legal responsibility for something,The company accepted liability.,C1,Law
+572,libel,noun,a published false statement that damages a reputation,The paper faces a libel suit.,C2,Law
+573,lineage,noun,direct descent from an ancestor,A noble lineage.,C2,General
+574,liquidation,noun,closing a business and selling its assets,The firm went into liquidation.,C2,Business
+575,liquidity,noun,how easily an asset can be turned into cash,Banks need enough liquidity.,C2,Business
+576,listless,adj,lacking energy or enthusiasm,He spent the day feeling listless.,C2,Health
+577,litigation,noun,the process of taking legal action,The case is in litigation.,C2,Law
+578,livid,adj,furiously angry,She was livid about the mistake.,C2,Psychology
+579,lobby,verb,to try to influence politicians on an issue,Groups lobby Congress.,C1,Politics
+580,longevity,noun,long life,Diet affects longevity.,C2,Health
+581,longitudinal,adj,following the same subjects over a long time,A longitudinal study of children.,C2,Science
+582,looming,adj,"appearing as a threatening, upcoming event",A looming recession.,C1,Business
+583,loophole,noun,a gap in a law that allows avoidance,Firms exploit tax loopholes.,C1,Law
+584,loquacious,adj,tending to talk a great deal,A loquacious host.,C2,General
+585,lucid,adj,clearly expressed and easy to understand,Her lucid explanation helped everyone.,C1,General
+586,lucrative,adj,producing a great deal of profit,It's a highly lucrative business.,C1,Business
+587,lure,verb,to tempt someone into doing something,Ads lure customers.,C1,General
+588,macabre,adj,disturbing because of involvement with death,A macabre sense of humor.,C2,Arts
+589,machiavellian,adj,"cunning, scheming and unscrupulous",A Machiavellian strategy.,C2,Politics
+590,machine learning,noun,systems that learn from data without being explicitly programmed,Machine learning powers recommendations.,C1,Tech
+591,maestro,noun,a distinguished conductor or expert in an art,The maestro raised his baton.,C2,Arts
+592,magnanimous,adj,"generous or forgiving, especially toward a rival",He was magnanimous in victory.,C2,General
+593,magnum opus,noun,the greatest work of an artist or writer,The novel was his magnum opus.,C2,Arts
+594,malaise,noun,a general feeling of discomfort or unease,A sense of malaise.,C2,Health
+595,malevolent,adj,having a wish to do evil to others,A malevolent glare.,C2,General
+596,malicious,adj,intending to do harm,Malicious gossip.,C1,General
+597,malign,verb,to say harmful and untrue things about,She was unfairly maligned.,C2,General
+598,malignant,adj,harmful or tending to spread dangerously,A malignant growth.,C2,Health
+599,malware,noun,software designed to damage or gain unauthorized access,The malware stole passwords.,C1,Tech
+600,mandate,noun,authority given by voters to a leader,She claimed a clear mandate.,C1,Politics
+601,mandate,verb,to officially require,The law mandates seat belts.,C1,Law
+602,manipulate,verb,to control or influence someone cleverly or unfairly,He manipulated the data.,C1,General
+603,marginalize,verb,to treat a group as unimportant or powerless,Policies marginalize the poor.,C1,Society
+604,masquerade,verb,to pretend to be something one is not,He masqueraded as a doctor.,C2,General
+605,meager,adj,small in quantity and inadequate,A meager salary.,C1,General
+606,meander,verb,"to wander aimlessly, in talk or movement",His speech meandered on.,C2,General
+607,mediate,verb,to intervene to settle a dispute,She mediated between the two sides.,C1,General
+608,meek,adj,"quiet, gentle and easily imposed on",A meek little man.,C2,General
+609,melancholy,noun,"a deep, lingering sadness",A sense of melancholy.,C2,Psychology
+610,memoir,noun,a written account of one's own experiences,She published a memoir.,C1,Arts
+611,merciless,adj,showing no mercy,A merciless critic.,C1,General
+612,mercurial,adj,unpredictable and quick to change mood,His mercurial temper kept everyone on edge.,C2,Psychology
+613,meritocracy,noun,a system where people advance by ability,We want a true meritocracy.,C2,Society
+614,metabolism,noun,chemical processes that convert food into energy,Exercise boosts metabolism.,C1,Health
+615,metadata,noun,data that describes other data,Photos contain metadata.,C2,Tech
+616,methodology,noun,the system of methods used in a study,The methodology was sound.,C1,Science
+617,meticulous,adj,showing great attention to detail,She's meticulous about her notes.,C1,General
+618,mindfulness,noun,a focus on the present moment,Mindfulness reduces stress.,C1,Psychology
+619,mischievous,adj,causing trouble in a playful way,A mischievous grin.,C1,General
+620,misdemeanor,noun,a minor crime,He was fined for a misdemeanor.,C2,Law
+621,misinformation,noun,"false information spread, regardless of intent",Misinformation spreads quickly.,C1,Society
+622,mitigate,verb,to make something less severe or harmful,We need to mitigate the risks.,C1,General
+623,mollify,verb,to soothe someone's anger or anxiety,He mollified the customer with a refund.,C2,General
+624,monetary,adj,relating to money or currency,Monetary policy controls interest rates.,C1,Business
+625,monopoly,noun,exclusive control of a market by one company,The firm has a monopoly on the market.,C1,Business
+626,monotonous,adj,dull due to lack of variety,A monotonous routine.,C1,General
+627,moralistic,adj,inclined to make judgments about morality,A moralistic speech.,C2,General
+628,morbidity,noun,the rate of disease in a population,Morbidity rates rose.,C2,Health
+629,mortality,noun,the state of being subject to death; death rate,Infant mortality has declined.,C1,Health
+630,motif,noun,a recurring theme or element in art or literature,Water is a recurring motif.,C2,Arts
+631,mundane,adj,ordinary and lacking excitement,The mundane details of daily life.,C1,General
+632,munificent,adj,larger or more generous than needed,A munificent gift.,C2,General
+633,mutation,noun,a change in genetic material,A harmful mutation.,C1,Science
+634,narcissistic,adj,having excessive interest in oneself,A narcissistic personality.,C1,Psychology
+635,narrative,noun,a spoken or written account of events; a story,Control the narrative.,C1,Arts
+636,nascent,adj,just beginning to develop,It's a nascent industry with huge potential.,C2,Business
+637,nationalism,noun,strong support for one's own nation's interests,Nationalism surged in the region.,C1,Politics
+638,nationalize,verb,to transfer a company to state ownership,The government nationalized the railways.,C2,Politics
+639,nebulous,adj,"vague, unclear or poorly defined",The idea is still pretty nebulous.,C2,General
+640,nefarious,adj,wicked or criminal,A nefarious scheme.,C2,General
+641,negligence,noun,failure to take proper care,He was sued for negligence.,C2,Law
+642,negligent,adj,failing to take proper care,A negligent driver.,C2,Law
+643,negligible,adj,so small it isn't worth considering,The difference is negligible.,C1,General
+644,nepotism,noun,favoring relatives or friends in giving jobs,Nepotism harms fair hiring.,C2,Business
+645,neural network,noun,a computer system modeled on the human brain,A neural network recognizes faces.,C1,Tech
+646,neuroplasticity,noun,the brain's ability to form new connections,Neuroplasticity lets us learn at any age.,C2,Health
+647,neurotic,adj,prone to anxiety and worry,I'm a bit neurotic about timing.,C2,Psychology
+648,niche,noun,a specialized segment of a market or interest,A niche audience.,C1,Business
+649,nonchalant,adj,casually calm and relaxed,He seemed nonchalant.,C2,General
+650,nonconformist,noun,a person who does not follow accepted norms,He was a lifelong nonconformist.,C2,Society
+651,nostalgic,adj,longing for the past,I feel nostalgic about school days.,C1,Psychology
+652,notoriety,noun,the state of being famous for something bad,He gained notoriety.,C2,General
+653,notorious,adj,famous for something bad,A notorious criminal.,C1,General
+654,noxious,adj,"harmful, poisonous or very unpleasant",Noxious fumes filled the room.,C2,General
+655,nuanced,adj,having subtle differences or shades of meaning,She gave a really nuanced take on the debate.,C1,General
+656,nullify,verb,to make legally invalid,The court nullified the contract.,C2,Law
+657,obfuscate,verb,to make something unclear or hard to understand,Jargon can obfuscate the message.,C2,General
+658,oblivion,noun,the state of being forgotten or unaware,The band faded into oblivion.,C2,General
+659,oblivious,adj,not aware of what is happening,He was oblivious to the danger.,C1,General
+660,obscure,adj,not well known or hard to understand,He quoted some obscure poet.,C1,General
+661,obsequious,adj,too eager to please or obey,An obsequious waiter.,C2,General
+662,obsessive,adj,excessively preoccupied with something,Obsessive thoughts.,C1,Psychology
+663,obsolescence,noun,the process of becoming outdated,Planned obsolescence annoys users.,C2,Tech
+664,obsolete,adj,no longer used or useful,Fax machines are almost obsolete.,C1,Tech
+665,obstinate,adj,stubbornly refusing to change opinion,An obstinate old man.,C2,Psychology
+666,obstruct,verb,to block or make progress difficult,Don't obstruct the investigation.,C1,Law
+667,oeuvre,noun,the complete body of work of an artist,His entire oeuvre is brilliant.,C2,Arts
+668,oligarchy,noun,rule by a small group of powerful people,Russia's oligarchy controls media.,C2,Politics
+669,oligopoly,noun,a market dominated by a small number of sellers,Airlines form an oligopoly.,C2,Business
+670,onerous,adj,involving heavy effort or burden,An onerous set of requirements.,C2,Business
+671,open-source,adj,software whose code is freely available,An open-source project.,C1,Tech
+672,optimize,verb,to make as effective as possible,Optimize your daily routine.,C1,Tech
+673,opulent,adj,ostentatiously rich and luxurious,The hotel lobby was opulent.,C2,General
+674,ornate,adj,elaborately decorated,An ornate ceiling.,C1,Arts
+675,orthodoxy,noun,"accepted beliefs, especially in religion or politics",He challenged economic orthodoxy.,C2,General
+676,ostentatious,adj,showy in a way meant to impress,An ostentatious display of wealth.,C2,General
+677,oust,verb,to drive out from a position,The CEO was ousted.,C2,Business
+678,outsourcing,noun,hiring outside firms to do work,Outsourcing cut costs.,C1,Business
+679,overhaul,verb,to thoroughly examine and improve,They overhauled the system.,C1,Business
+680,overt,adj,done or shown openly,There was no overt hostility in the room.,C1,General
+681,pacify,verb,to bring peace to or calm down,The nurse pacified the crying child.,C1,General
+682,palliative,adj,relieving symptoms without curing,Palliative care eases suffering.,C2,Health
+683,paltry,adj,ridiculously small or inadequate,A paltry sum of money.,C2,General
+684,paradigm,noun,a typical model or framework of thinking,It was a paradigm shift.,C2,General
+685,paradoxical,adj,seemingly contradictory but possibly true,It's paradoxical that more choice makes us less happy.,C1,General
+686,paramount,adj,more important than anything else,Safety is paramount.,C1,General
+687,paranoid,adj,unreasonably distrustful or suspicious,Don't be paranoid.,C1,Psychology
+688,paraphrase,verb,to express in different words,Try to paraphrase the quote.,C1,General
+689,parasitic,adj,living on another organism at its expense,Parasitic worms.,C2,Science
+690,pardon,noun,official forgiveness for a crime,The governor granted a pardon.,C1,Law
+691,parody,noun,an imitation that mocks a style or work,It's a parody of horror films.,C1,Arts
+692,partisan,adj,strongly supporting one party or cause,A partisan debate.,C1,Politics
+693,pastiche,noun,a work that imitates the style of other works,The film is a pastiche of 80s movies.,C2,Arts
+694,patronizing,adj,treating someone as less intelligent,Don't be so patronizing.,C1,General
+695,pedigree,noun,the background or history of a person or thing,A candidate with an impressive pedigree.,C2,General
+696,peer-reviewed,adj,evaluated by other experts before publication,It's a peer-reviewed study.,C1,Science
+697,penance,noun,an act performed to show repentance,He did penance for his sins.,C2,General
+698,perceptive,adj,having sharp insight or understanding,A perceptive observation.,C1,General
+699,perfunctory,adj,done as routine with little effort,A perfunctory handshake.,C2,General
+700,peripheral,adj,of secondary importance; on the edge,A peripheral issue.,C1,General
+701,perjury,noun,the crime of lying under oath,She was charged with perjury.,C2,Law
+702,pernicious,adj,"having a harmful effect, often in a subtle way",The pernicious influence of fake news is growing.,C2,Society
+703,perpetual,adj,never ending or changing,A perpetual state of anxiety.,C1,General
+704,perpetuate,verb,to make something continue indefinitely,Stereotypes perpetuate inequality.,C1,Society
+705,peruse,verb,to read or examine carefully,She perused the contract.,C2,General
+706,pervasive,adj,spreading widely throughout an area or group,Misinformation is pervasive online.,C1,Society
+707,petition,verb,to make a formal written request,Residents petitioned the council.,C1,Politics
+708,philanthropic,adj,"seeking to help others, especially by giving money",A philanthropic foundation.,C1,Society
+709,philanthropy,noun,donating money or effort to good causes,Her philanthropy funded schools.,C1,Society
+710,phishing,noun,fraudulent attempts to steal data by pretending to be trustworthy,Beware of phishing emails.,C1,Tech
+711,phlegmatic,adj,"having a calm, unemotional disposition",A phlegmatic manager.,C2,Psychology
+712,phobia,noun,an extreme irrational fear,She has a phobia of heights.,C1,Psychology
+713,photosynthesis,noun,the process by which plants make food from light,Plants rely on photosynthesis.,C1,Science
+714,picturesque,adj,visually charming like a picture,A picturesque village.,C1,Arts
+715,pilfer,verb,to steal small items,Someone's been pilfering supplies.,C2,General
+716,pioneering,adj,introducing new ideas or methods,A pioneering study.,C1,General
+717,pitfall,noun,a hidden danger or difficulty,Avoid common pitfalls.,C1,General
+718,pithy,adj,concise and forceful in expression,A pithy comment.,C2,General
+719,pittance,noun,a very small or inadequate amount of money,They paid a mere pittance.,C2,Business
+720,pivot,verb,to change business strategy fundamentally,They pivoted to subscriptions.,C1,Business
+721,pivotal,adj,of crucial importance for the outcome,A pivotal moment.,C1,General
+722,placate,verb,to make someone less angry or hostile,She placated him with an apology.,C2,General
+723,placebo,noun,a harmless inactive treatment given as a control,The placebo group improved too.,C1,Health
+724,placebo effect,noun,a benefit felt from a treatment with no active ingredient,Part of it is the placebo effect.,C1,Health
+725,placid,adj,calm and not easily upset,A placid lake.,C2,General
+726,plaintiff,noun,a person who brings a case to court,The plaintiff sought damages.,C2,Law
+727,platitudinous,adj,"full of dull, obvious remarks",A platitudinous speech.,C2,General
+728,pliable,adj,easily bent; easily influenced,A pliable young mind.,C2,General
+729,plunder,verb,to steal goods by force during war,Invaders plundered the city.,C2,General
+730,plutocracy,noun,rule by the wealthy,Critics warn of plutocracy.,C2,Politics
+731,poignant,adj,evoking a keen sense of sadness or regret,A poignant film about loss.,C2,Arts
+732,polarization,noun,division into sharply contrasting groups,Political polarization is rising.,C2,Society
+733,pompous,adj,affectedly grand or self-important,A pompous speech.,C1,General
+734,ponder,verb,to think about something carefully,I pondered the offer overnight.,C1,General
+735,populism,noun,politics that appeals to ordinary people against elites,Populism is on the rise.,C2,Politics
+736,portfolio,noun,a collection of investments,She diversified her portfolio.,C1,Business
+737,posit,verb,to put forward as a basis for argument,She posits that humans are social by nature.,C2,General
+738,posterity,noun,all future generations,Preserved for posterity.,C2,General
+739,postulate,verb,to suggest a theory as a basis for reasoning,Scientists postulate a hidden planet.,C2,Science
+740,pragmatic,adj,dealing with things practically rather than ideally,"We need a pragmatic solution, not a perfect one.",C1,General
+741,pragmatism,noun,a practical approach to problems,Her pragmatism won the debate.,C2,General
+742,precarious,adj,not securely held; dangerously uncertain,He's in a precarious financial position.,C1,General
+743,precedent,noun,an earlier case used as a guide,The ruling sets a precedent.,C1,Law
+744,precipitate,verb,to cause something to happen suddenly,The scandal precipitated his resignation.,C2,General
+745,predicament,noun,a difficult or unpleasant situation,I'm in quite a predicament.,C1,General
+746,predisposition,noun,a tendency to a particular condition or behavior,A genetic predisposition.,C2,Health
+747,prescient,adj,knowing or suggesting events before they happen,His warnings proved prescient.,C2,General
+748,prestige,noun,widespread respect and admiration,A job with prestige.,C1,General
+749,prestigious,adj,inspiring respect and admiration; high status,A prestigious award.,C1,General
+750,pretentious,adj,trying to impress by affecting greater importance,A pretentious restaurant.,C1,General
+751,prevalent,adj,widespread in a particular area or time,Anxiety is prevalent among teens.,C1,Society
+752,preventive,adj,intended to stop something from happening,Preventive care saves money.,C1,Health
+753,principled,adj,acting in accordance with moral principles,A principled stand.,C1,General
+754,pristine,adj,"in perfect, original condition",The beach was pristine.,C1,General
+755,privatization,noun,transfer of a business from public to private ownership,Privatization sparked debate.,C2,Business
+756,proclivity,noun,a natural tendency to do something,A proclivity for risk.,C2,Psychology
+757,procrastinate,verb,to delay doing something out of laziness,I always procrastinate on taxes.,C1,Psychology
+758,procure,verb,to obtain something with care or effort,He procured tickets for the show.,C2,General
+759,prodigy,noun,a young person with exceptional talent,A child prodigy.,C2,Arts
+760,proficient,adj,competent and skilled,He's proficient in three languages.,C1,General
+761,profound,adj,very great; showing deep insight,A profound effect on my life.,C1,General
+762,profuse,adj,given or occurring in large amounts,She offered profuse apologies.,C2,General
+763,progeny,noun,offspring; descendants,The king's progeny.,C2,General
+764,prognosis,noun,a forecast of the likely course of a disease,The prognosis is good.,C2,Health
+765,prohibit,verb,to formally forbid by law or rule,Laws prohibit discrimination.,C1,Law
+766,prohibitive,adj,so high that it prevents people from buying,The cost is prohibitive.,C2,Business
+767,projection,noun,attributing one's own feelings to someone else,It's just projection.,C2,Psychology
+768,proliferate,verb,to increase rapidly in number,Fake accounts continue to proliferate.,C2,General
+769,propaganda,noun,biased information used to promote a cause,State propaganda filled the media.,C1,Politics
+770,propagate,verb,to spread an idea or practice widely,They propagate harmful myths.,C2,General
+771,proprietary,adj,owned and controlled by a company,Proprietary software is paid.,C2,Tech
+772,prosecute,verb,to take legal action against someone,They will prosecute the case.,C1,Law
+773,prosperous,adj,"successful, especially financially",A prosperous economy.,C1,Business
+774,protagonist,noun,the main character in a story,The protagonist faces a choice.,C1,Arts
+775,prototype,noun,a first model of something to be developed,They built a prototype.,C1,Tech
+776,provoke,verb,to deliberately annoy or cause a reaction,Don't let him provoke you.,C1,General
+777,prudence,noun,"careful good judgment, especially with money",Financial prudence pays off.,C2,Business
+778,pundit,noun,an expert who comments publicly on a subject,Political pundits predicted the result.,C2,Politics
+779,puritanical,adj,having strict moral attitudes,A puritanical upbringing.,C2,General
+780,purport,verb,"to claim to be or do something, often falsely",The report purports to be unbiased.,C2,General
+781,quagmire,noun,"a complicated, hard-to-escape situation",The war became a quagmire.,C2,Politics
+782,quandary,noun,a state of uncertainty over what to do,I'm in a quandary.,C2,General
+783,quash,verb,to reject or void by legal procedure; suppress,The court quashed the verdict.,C2,Law
+784,quell,verb,"to put an end to, usually by force",Police quelled the riot.,C2,General
+785,questionable,adj,open to doubt or suspicion,Questionable ethics.,C1,General
+786,quid pro quo,noun,a favor given in return for something,It was a quid pro quo.,C2,General
+787,quintessential,adj,representing the perfect example of something,The quintessential American road trip.,C2,General
+788,quota,noun,a fixed limit or share,Each country has a quota.,C1,Business
+789,ramble,verb,to talk at length without a clear point,He tends to ramble.,C1,General
+790,ramification,noun,a complex consequence of an action,Consider the ramifications.,C2,General
+791,rampant,adj,spreading uncontrollably,Corruption is rampant.,C1,Society
+792,rancor,noun,"bitter, long-lasting resentment",He spoke without rancor.,C2,General
+793,rancorous,adj,"characterized by bitter, long-lasting resentment",A rancorous debate.,C2,General
+794,rapport,noun,a close and harmonious relationship,They built rapport quickly.,C1,General
+795,rash,adj,acting without careful thought,A rash decision.,C1,General
+796,ratify,verb,to formally approve an agreement,Countries ratified the treaty.,C2,Politics
+797,raucous,adj,"making a disturbingly harsh, loud noise",A raucous party.,C2,General
+798,rebuke,verb,to express sharp disapproval,She rebuked him for his rudeness.,C2,General
+799,rebut,verb,to claim or prove something is false,He rebutted the allegations.,C2,Law
+800,recapitulate,verb,to summarize and state again the main points,Let me briefly recapitulate.,C2,General
+801,recession,noun,a period of economic decline,The country entered a recession.,C1,Business
+802,reciprocate,verb,to respond to an action with a corresponding one,I reciprocated her kindness.,C2,General
+803,reckless,adj,without thinking about the consequences,Reckless driving.,C1,General
+804,reclusive,adj,avoiding the company of others,A reclusive author.,C2,Psychology
+805,reconcile,verb,to make two opposing things compatible,How do you reconcile work and family?,C1,General
+806,recondite,adj,little known and hard to grasp,She studies recondite medieval texts.,C2,General
+807,redemption,noun,the act of being saved from error or evil,A story of redemption.,C2,General
+808,redundancy,noun,loss of a job because it is no longer needed,Hundreds faced redundancy.,C1,Business
+809,redundant,adj,not needed because it's repeated or surplus,Remove the redundant steps.,C1,General
+810,referendum,noun,a direct public vote on a single question,The UK held a referendum.,C1,Politics
+811,refurbish,verb,to renovate and redecorate,The hotel was refurbished.,C1,General
+812,refute,verb,to prove a statement or theory wrong,She refuted every argument.,C2,General
+813,regime,noun,"a government, especially authoritarian",The regime collapsed.,C1,Politics
+814,rehabilitation,noun,restoring health or normal life after illness,Rehabilitation takes months.,C1,Health
+815,reinvent,verb,to change so much that it appears new,She reinvented herself.,C1,General
+816,reiterate,verb,to say something again for emphasis,Let me reiterate my main point.,C1,General
+817,rejuvenate,verb,to make look or feel younger or more vital,A holiday will rejuvenate you.,C2,Health
+818,relentless,adj,continuing without becoming less intense,Her relentless pursuit of success.,C1,General
+819,relinquish,verb,to voluntarily give up,She relinquished control.,C2,General
+820,relish,verb,to enjoy greatly,He relishes a challenge.,C1,General
+821,remission,noun,a period when a disease's symptoms lessen,The cancer is in remission.,C2,Health
+822,remorse,noun,deep regret for a wrongdoing,He felt remorse.,C1,General
+823,remuneration,noun,money paid for work or a service,The remuneration package was generous.,C2,Business
+824,renounce,verb,to formally give up a claim or belief,He renounced his citizenship.,C2,General
+825,renowned,adj,known and admired by many,A renowned chef.,C1,General
+826,repeal,verb,to officially cancel a law,They voted to repeal the tax.,C1,Law
+827,repel,verb,to drive back or cause dislike,The smell repelled me.,C1,General
+828,repercussion,noun,"an unintended consequence, usually bad",It had serious repercussions.,C2,General
+829,replenish,verb,to fill up again,Replenish your energy with rest.,C2,General
+830,replicate,verb,to repeat an experiment to confirm results,Other labs couldn't replicate the findings.,C1,Science
+831,reprehensible,adj,deserving strong criticism or condemnation,Reprehensible behavior.,C2,General
+832,repression,noun,the suppression of thoughts or feelings,Emotional repression harms health.,C2,Psychology
+833,reprimand,verb,to criticize formally for wrongdoing,The officer was reprimanded.,C1,Business
+834,reprisal,noun,an act of retaliation,They feared reprisals.,C2,General
+835,reputable,adj,having a good reputation,A reputable company.,C1,Business
+836,rescind,verb,to cancel or take back an order or decision,The company rescinded the offer.,C2,Law
+837,resilience,noun,the capacity to recover quickly from difficulty,Build emotional resilience.,C1,Psychology
+838,resilient,adj,able to recover quickly from difficulties,Kids are remarkably resilient.,C1,Psychology
+839,resonate,verb,to evoke a strong response or feeling,The message really resonates with me.,C1,Arts
+840,resurrect,verb,to bring back into use or existence,They resurrected an old idea.,C2,General
+841,retaliate,verb,to make an attack in return for a similar attack,They retaliated with sanctions.,C1,General
+842,reticent,adj,not revealing one's thoughts readily,He was reticent about his past.,C2,General
+843,retribution,noun,punishment inflicted as vengeance,They sought retribution.,C2,General
+844,retrospective,noun,a look back at past work or events,A Picasso retrospective.,C2,Arts
+845,revamp,verb,to improve the form or structure of,We revamped the website.,C1,Business
+846,revel,verb,to take great pleasure in something,They reveled in the victory.,C2,General
+847,revere,verb,to feel deep respect or admiration for,They revere their elders.,C2,General
+848,revitalize,verb,to give new life or vitality to,They revitalized the downtown area.,C1,Society
+849,revoke,verb,to officially cancel or withdraw,His license was revoked.,C1,Law
+850,rhetoric,noun,persuasive or exaggerated language,Political rhetoric heated up.,C1,Politics
+851,righteous,adj,morally right or justifiable,Righteous anger.,C2,General
+852,rigorous,adj,extremely thorough and strict,Rigorous testing is required.,C1,Science
+853,rivalry,noun,competition for the same objective,A fierce rivalry.,C1,General
+854,robust,adj,strong and healthy; vigorous,A robust economy.,C1,General
+855,robustness,noun,strength and ability to withstand stress,The robustness of the system.,C2,Tech
+856,roguish,adj,playfully mischievous or unprincipled,A roguish charm.,C2,General
+857,rotund,adj,plump; round in shape,A rotund little man.,C2,General
+858,rowdy,adj,noisy and disorderly,A rowdy bar.,C1,General
+859,ruminate,verb,to think deeply or repeatedly about something,She ruminated over her mistake.,C2,Psychology
+860,rumination,noun,repetitive dwelling on negative thoughts,Rumination fuels anxiety.,C2,Psychology
+861,ruthless,adj,having no pity or compassion,A ruthless businessman.,C1,General
+862,sabbatical,noun,a long break from work for rest or study,She took a year's sabbatical.,C2,Business
+863,sabotage,verb,to deliberately damage or obstruct,He sabotaged the project.,C1,General
+864,salient,adj,most noticeable or important,Let's focus on the salient facts.,C2,General
+865,sanctimonious,adj,making a show of being morally superior,A sanctimonious lecture.,C2,General
+866,sanction,verb,to give official permission or approval,The board sanctioned the merger.,C1,Law
+867,sanguine,adj,"optimistic, especially in a difficult situation",I'm sanguine about our chances.,C2,Psychology
+868,sardonic,adj,grimly mocking or cynical,He gave a sardonic laugh.,C2,General
+869,satire,noun,using humor and exaggeration to criticize,The show is political satire.,C1,Arts
+870,savor,verb,to enjoy slowly and fully,Savor every moment.,C1,General
+871,savvy,adj,knowledgeable and practical,She's a media-savvy entrepreneur.,C1,General
+872,scalability,noun,the ability of a system to handle growth,Scalability is our big concern.,C2,Tech
+873,scalable,adj,able to grow without losing efficiency,We need a scalable model.,C1,Business
+874,scant,adj,barely enough; very little,There's scant evidence for that theory.,C2,General
+875,scathing,adj,severely critical,A scathing review.,C2,General
+876,scornful,adj,feeling or expressing contempt,A scornful look.,C1,General
+877,scrutinize,verb,to examine closely and critically,Investors scrutinize every report.,C1,General
+878,sedentary,adj,involving much sitting and little exercise,A sedentary lifestyle is risky.,C2,Health
+879,sedulous,adj,showing dedication and diligence,A sedulous student.,C2,General
+880,self-righteous,adj,convinced of one's own moral superiority,A self-righteous tone.,C1,General
+881,seminal,adj,strongly influencing later developments,A seminal work in psychology.,C2,General
+882,serendipity,noun,a happy accident; finding good things by chance,Meeting her was pure serendipity.,C2,General
+883,serene,adj,"calm, peaceful and untroubled",A serene landscape.,C1,General
+884,serotonin,noun,a brain chemical that affects mood,Low serotonin affects mood.,C2,Health
+885,servile,adj,excessively willing to serve others,A servile attitude.,C2,General
+886,severance,noun,payment given to an employee who loses their job,He got six months' severance.,C2,Business
+887,shrewd,adj,"having sharp judgment, especially in business",A shrewd investor.,C1,Business
+888,sidestep,verb,to avoid dealing with a problem,He sidestepped the issue.,C1,General
+889,singularity,noun,a hypothetical point when AI surpasses human intelligence,Some fear the singularity.,C2,Tech
+890,siphon,verb,"to draw off gradually, often illicitly",He siphoned money from the fund.,C2,General
+891,slander,verb,to make a false spoken statement that damages a reputation,He sued for slander.,C1,Law
+892,slothful,adj,habitually lazy,A slothful attitude.,C2,General
+893,sly,adj,having a cunning and deceitful nature,A sly grin.,C1,General
+894,sobriety,noun,the state of not being intoxicated,He celebrated a year of sobriety.,C2,Health
+895,solicit,verb,"to ask for something, such as money or help",They solicited donations.,C2,General
+896,solidarity,noun,unity among people with shared interests,They stood in solidarity.,C1,Society
+897,solvent,adj,having enough money to pay debts,The firm remains solvent.,C2,Business
+898,sovereignty,noun,a country's right to govern itself,Nations defend their sovereignty.,C2,Politics
+899,spartan,adj,"simple, plain and without luxury",A spartan little apartment.,C2,General
+900,spearhead,verb,to lead an attack or movement,She spearheaded the campaign.,C1,Business
+901,speculate,verb,to invest in risky ventures hoping for profit,Many speculate on crypto.,C1,Business
+902,spirited,adj,full of energy and determination,A spirited debate.,C1,General
+903,splurge,verb,to spend money freely on something luxurious,I splurged on new headphones.,C1,General
+904,sporadic,adj,occurring at irregular intervals,There were sporadic outbursts of violence.,C1,General
+905,sporadically,adv,at irregular intervals; not constantly,He posts sporadically.,C2,General
+906,spurious,adj,not genuine; false or fake,A spurious argument.,C2,General
+907,squalid,adj,extremely dirty and unpleasant,They lived in squalid conditions.,C2,Society
+908,squander,verb,to waste something valuable,Don't squander this chance.,C2,General
+909,squirrel,verb,to hide away or store for future use,She squirreled away some cash.,C2,General
+910,stagflation,noun,high inflation combined with slow growth,1970s stagflation hurt workers.,C2,Business
+911,stagnant,adj,not growing or developing; stale,The market has been stagnant for years.,C1,Business
+912,stakeholder,noun,a person with an interest in a business or project,We must consult stakeholders.,C1,Business
+913,stalemate,noun,a deadlock where neither side can win,The war ended in stalemate.,C2,Politics
+914,standoffish,adj,cold and distant in manner,He's rather standoffish.,C2,Psychology
+915,status quo,noun,the existing state of affairs,They want to challenge the status quo.,C1,General
+916,statute,noun,a written law passed by a legislature,The statute was amended.,C2,Law
+917,steadfast,adj,firmly loyal and unwavering,A steadfast friend.,C2,General
+918,stifle,verb,to restrain or prevent from happening or growing,Rules can stifle creativity.,C1,General
+919,stigma,noun,a mark of disgrace associated with something,There's still stigma around therapy.,C1,Society
+920,stipulate,verb,to specify as a condition,The contract stipulates a 30-day notice.,C2,Law
+921,stockpile,verb,to accumulate a large supply,People stockpiled food.,C1,General
+922,stoic,adj,enduring pain or hardship without complaint,He remained stoic.,C2,Psychology
+923,streamline,verb,to make more efficient by simplifying,We streamlined the process.,C1,Business
+924,stringent,adj,strict and demanding,Stringent safety regulations.,C2,Law
+925,subconscious,noun,mental activity beneath awareness,The subconscious shapes choices.,C1,Psychology
+926,sublimation,noun,channeling unacceptable impulses into acceptable activity,Art can be sublimation.,C2,Psychology
+927,sublime,adj,of such excellence or beauty as to inspire awe,A sublime performance.,C2,Arts
+928,subliminal,adj,below the threshold of consciousness,Subliminal messaging.,C2,Psychology
+929,subpoena,noun,a legal order to appear in court or provide evidence,He received a subpoena.,C2,Law
+930,subservient,adj,too willing to obey others,A subservient employee.,C2,General
+931,subsidy,noun,money given by government to support an industry,Farmers receive subsidies.,C1,Business
+932,substantiate,verb,to provide evidence to support a claim,Can you substantiate that claim?,C2,General
+933,subvert,verb,to undermine the power of an established system,The film subverts genre expectations.,C2,Arts
+934,succinct,adj,briefly and clearly expressed,A succinct summary.,C2,General
+935,succumb,verb,to give in to pressure or temptation,She succumbed to the stress.,C2,General
+936,superficial,adj,existing only on the surface; shallow,A superficial understanding.,C1,General
+937,superfluous,adj,"unnecessary, especially through being more than enough",Cut the superfluous words.,C2,General
+938,supersede,verb,to take the place of something outdated,Email superseded letters.,C2,General
+939,supplant,verb,"to take the place of, often by force",Streaming has supplanted cable.,C2,General
+940,suppress,verb,to forcibly put an end to or hold back,The regime suppressed dissent.,C1,Politics
+941,surreal,adj,"having the strange, dreamlike quality of surrealism",The whole day felt surreal.,C1,Arts
+942,surveillance,noun,close monitoring of a person or group,Mass surveillance raises privacy concerns.,C1,Society
+943,susceptible,adj,likely to be affected by something,Children are susceptible to flu.,C1,Health
+944,sway,noun,influence or control,He held sway over the board.,C2,General
+945,sway,verb,to influence someone's opinion,The speech swayed voters.,C1,Politics
+946,sycophantic,adj,flattering powerful people to gain advantage,Sycophantic advisers.,C2,General
+947,symbiosis,noun,a mutually beneficial relationship between organisms,Bees and flowers live in symbiosis.,C2,Science
+948,synergy,noun,combined effect greater than the sum of parts,The merger created synergy.,C1,Business
+949,synthesis,noun,the combining of parts into a whole,A synthesis of research.,C2,Science
+950,taboo,noun,a social ban on something considered improper,Death is still a taboo topic.,C1,Society
+951,tacit,adj,understood without being said aloud,There was a tacit agreement not to mention it.,C2,General
+952,taciturn,adj,reserved and saying little,A taciturn farmer.,C2,General
+953,tangential,adj,only slightly connected to the main topic,"That's a tangential point, but interesting.",C2,General
+954,tariff,noun,a tax on imported goods,New tariffs raised prices.,C1,Business
+955,technocracy,noun,government by technical experts,A technocracy values data.,C2,Politics
+956,telepathy,noun,supposed communication between minds without speech,It felt like telepathy.,C2,General
+957,temper,verb,to moderate or soften,Temper your expectations.,C2,General
+958,tenacious,adj,holding firmly to a goal; persistent,A tenacious negotiator.,C2,Psychology
+959,tenuous,adj,"very weak, slight or thin",The link between those two events is pretty tenuous.,C1,General
+960,terminal,adj,leading to death; incurable,A terminal illness.,C1,Health
+961,terse,adj,sparing in words; abrupt,A terse reply.,C2,General
+962,testimony,noun,a formal statement given in court,Her testimony was crucial.,C1,Law
+963,theocracy,noun,government by religious leaders,Iran is a theocracy.,C2,Politics
+964,therapeutic,adj,relating to the healing of disease; soothing,Writing is therapeutic.,C1,Health
+965,thrifty,adj,using money and resources carefully,A thrifty shopper.,C1,Business
+966,thwart,verb,to prevent someone from accomplishing something,Police thwarted the plan.,C2,General
+967,tipping point,noun,the moment when change becomes unstoppable,We reached a tipping point.,C1,General
+968,tongue-in-cheek,adj,"ironic, not meant seriously",A tongue-in-cheek comment.,C1,General
+969,topple,verb,to overthrow or cause to fall,Protests toppled the regime.,C1,Politics
+970,totalitarian,adj,ruling with complete control over life,A totalitarian state.,C2,Politics
+971,tranquil,adj,free from disturbance; calm,A tranquil village.,C1,General
+972,transcend,verb,to go beyond the limits of,Music transcends language.,C2,General
+973,transparency,noun,openness and honesty in sharing information,Voters want transparency.,C1,Politics
+974,treachery,noun,betrayal of trust,An act of treachery.,C2,General
+975,trenchant,adj,vigorous or incisive in expression,A trenchant critique.,C2,General
+976,trepidation,noun,a feeling of fear about something to come,I felt trepidation about the interview.,C2,Psychology
+977,tribalism,noun,strong loyalty to one's own group,Online tribalism is toxic.,C2,Society
+978,trite,adj,overused and lacking originality,A trite remark.,C2,General
+979,tumultuous,adj,marked by great upheaval or noise,A tumultuous year for the company.,C2,General
+980,turbulent,adj,characterized by conflict or confusion,A turbulent period in history.,C1,General
+981,turmoil,noun,a state of great confusion or disturbance,The country was in turmoil.,C1,General
+982,tyranny,noun,cruel and oppressive government,They fought against tyranny.,C1,Politics
+983,ubiquitous,adj,present or found everywhere,Smartphones have become ubiquitous in modern life.,C1,General
+984,unassuming,adj,not pretentious or showy,"A quiet, unassuming man.",C1,General
+985,uncompromising,adj,unwilling to make concessions,He took an uncompromising stance.,C1,General
+986,unconventional,adj,not following accepted rules or ways,An unconventional career path.,C1,General
+987,undermine,verb,"to weaken gradually, especially confidence or authority",Don't undermine her confidence.,C1,General
+988,underscore,verb,to emphasize something,This underscores the need for change.,C1,General
+989,undeterred,adj,persevering despite setbacks,"Undeterred, they tried again.",C2,General
+990,unequivocal,adj,leaving no doubt; completely clear,She gave an unequivocal no.,C2,General
+991,unfazed,adj,not disturbed or bothered,She was unfazed by the criticism.,C1,General
+992,unflappable,adj,not easily upset in a crisis,An unflappable pilot.,C2,Psychology
+993,unorthodox,adj,contrary to what is usual or accepted,An unorthodox method.,C1,General
+994,unravel,verb,to solve or make clear something complicated,Detectives unraveled the mystery.,C1,General
+995,unruly,adj,disorderly and disruptive,An unruly child.,C1,General
+996,unscathed,adj,without injury or damage,He emerged unscathed.,C2,General
+997,unscripted,adj,not planned or rehearsed,An unscripted conversation.,C1,Arts
+998,unscrupulous,adj,having no moral principles; dishonest,An unscrupulous dealer.,C2,General
+999,unveil,verb,to reveal or announce publicly for the first time,Apple unveiled a new device.,C1,General
+1000,unwavering,adj,steady and firm; not changing,She has unwavering confidence.,C1,General
+1001,upheaval,noun,a violent or sudden change or disruption,Years of political upheaval.,C1,Society
+1002,urbanization,noun,growth of towns and cities,Urbanization strains infrastructure.,C1,Society
+1003,usurp,verb,to take a position illegally or by force,He usurped the throne.,C2,Politics
+1004,utopian,adj,idealistic and unrealistically perfect,A utopian vision.,C1,Arts
+1005,valiant,adj,showing courage or determination,A valiant effort.,C2,General
+1006,validate,verb,to check or prove something is correct,Data must be validated first.,C1,General
+1007,vapid,adj,offering nothing stimulating or challenging,Vapid small talk.,C2,General
+1008,vendetta,noun,a prolonged bitter quarrel or campaign,He has a personal vendetta.,C2,General
+1009,venerate,verb,to regard with great respect,Monks venerate the saint.,C2,General
+1010,vengeance,noun,punishment inflicted in return for harm,He sought vengeance.,C1,General
+1011,venture,noun,a risky business project,The venture failed.,C1,Business
+1012,verbose,adj,using more words than needed,A verbose email.,C2,General
+1013,verdict,noun,a decision made by a jury or judge,The verdict surprised everyone.,C1,Law
+1014,vexed,adj,"annoyed, frustrated or worried",He looked vexed.,C2,Psychology
+1015,vicarious,adj,experienced through someone else,She lived vicariously through her kids.,C2,Psychology
+1016,vice versa,adv,the other way around,I help him and vice versa.,C1,General
+1017,vigilant,adj,keeping careful watch for danger,Remain vigilant online.,C1,General
+1018,vilify,verb,to speak about in an abusively critical way,The media vilified him.,C2,General
+1019,vindicate,verb,to clear of blame or prove right,The results vindicated her approach.,C2,General
+1020,vindication,noun,clearance from blame; proof of being right,The result was vindication.,C2,General
+1021,virtuoso,noun,"a person highly skilled in an art, especially music",A piano virtuoso.,C2,Arts
+1022,virtuous,adj,having high moral standards,A virtuous life.,C1,General
+1023,visceral,adj,"relating to deep, instinctive feelings",A visceral reaction.,C2,Psychology
+1024,visionary,adj,thinking about the future with imagination,A visionary leader.,C1,Business
+1025,vitality,noun,the state of being strong and active,Exercise boosts vitality.,C1,Health
+1026,vitriolic,adj,filled with bitter criticism or malice,Vitriolic attacks online.,C2,General
+1027,vivacious,adj,attractively lively and animated,A vivacious host.,C2,General
+1028,volatile,adj,liable to change rapidly and unpredictably,Oil prices are volatile.,C1,Business
+1029,vulnerable,adj,open to emotional or physical harm,It's hard to feel vulnerable.,C1,Psychology
+1030,wary,adj,cautious about possible dangers,Be wary of strangers.,C1,General
+1031,watershed,noun,a turning point that changes things greatly,It was a watershed moment.,C2,General
+1032,whimsical,adj,playfully quaint or fanciful,A whimsical illustration.,C1,Arts
+1033,whistleblower,noun,a person who exposes wrongdoing in an organization,The whistleblower revealed the fraud.,C1,Business
+1034,wily,adj,skilled at gaining an advantage cleverly,A wily negotiator.,C2,General
+1035,windfall,noun,an unexpected gain of money,The bonus was a windfall.,C2,Business
+1036,wistful,adj,"having a feeling of vague, longing sadness",A wistful smile.,C2,Psychology
+1037,withdrawal,noun,unpleasant symptoms on stopping an addictive substance,He suffered withdrawal symptoms.,C1,Health
+1038,wry,adj,"using dry, mocking humor",A wry smile.,C2,General
+1039,xenophobia,noun,dislike or fear of foreigners,Xenophobia is on the rise.,C2,Society
+1040,yearn,verb,to have an intense longing for,She yearned for home.,C1,General
+1041,yield,verb,to give way to pressure or produce a result,He refused to yield.,C1,General
+1042,zeitgeist,noun,the defining spirit or mood of a particular time,The film captured the zeitgeist.,C2,Society
