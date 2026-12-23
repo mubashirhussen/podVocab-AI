@@ -95,10 +95,7 @@ function render() {
     const h3 = document.createElement('h3');
     h3.className = 'term-title';
     h3.textContent = item.term;
-    const badge = document.createElement('span');
-    badge.className = 'badge';
-    badge.textContent = item.category || 'Other';
-    head.append(h3, badge);
+    head.append(h3);
 
     const def = document.createElement('p');
     def.style.margin = '0';
@@ -108,7 +105,7 @@ function render() {
     const meta = document.createElement('div');
     meta.className = 'term-meta';
     const ctxCount = (item.contexts || []).length;
-    meta.textContent = `${item.difficulty_level || 'Intermediate'}${item.source_title ? ` • ${item.source_title.slice(0, 32)}` : ''}${ctxCount > 1 ? ` • ${ctxCount} contexts` : ''}`;
+    meta.textContent = `${item.source_title ? item.source_title.slice(0, 36) : 'Saved term'}${ctxCount > 1 ? ` • ${ctxCount} contexts` : ''}`;
 
     const actions = document.createElement('div');
     actions.className = 'term-actions';

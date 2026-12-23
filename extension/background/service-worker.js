@@ -481,6 +481,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           sendResponse({ ok: true });
           break;
         }
+        case 'OPEN_DICTIONARY': {
+          await chrome.tabs.create({ url: chrome.runtime.getURL('dictionary/dictionary.html') });
+          sendResponse({ ok: true });
+          break;
+        }
         case 'QUICK_LOOKUP': {
           const q = (message.term || '').trim().toLowerCase();
           const [dict, glossary, settings] = await Promise.all([

@@ -170,16 +170,8 @@
           <button type="button" class="pv-btn" id="pv-search-btn">Explain</button>
         </div>
         <div class="pv-level-row">
-          <span>Filter:</span>
-          <select id="pv-level-select">
-            <option value="Heavy">Intermediate &amp; Hard</option>
-            <option value="Hard">Hard Only</option>
-            <option value="Intermediate">Intermediate Only</option>
-            <option value="All">All Levels</option>
-            <option value="Unfamiliar">Unfamiliar Only</option>
-          </select>
           <button type="button" class="pv-link-btn" id="pv-resume-podcast-btn" style="display:none; color:#ffffff; background:#2563eb; padding:2px 7px; border-radius:4px;">▶ Resume</button>
-          <button type="button" class="pv-link-btn" id="pv-clear-btn">Clear</button>
+          <button type="button" class="pv-link-btn" id="pv-clear-btn" style="margin-left:0;">Clear</button>
           <button type="button" class="pv-link-btn" id="pv-open-dict-btn">Dictionary ↗</button>
         </div>
         <div id="pv-loading" class="pv-loading" style="display:none;">Analyzing terminology...</div>
@@ -204,12 +196,6 @@
       panelEl = null;
     });
 
-    const levelSelect = panelEl.querySelector('#pv-level-select');
-    levelSelect.value = 'Heavy';
-    levelSelect.addEventListener('change', () => {
-      renderExplanationCards();
-    });
-
     panelEl.querySelector('#pv-clear-btn').addEventListener('click', () => {
       currentExplanations = [];
       renderExplanationCards();
@@ -220,8 +206,7 @@
     });
 
     panelEl.querySelector('#pv-open-dict-btn').addEventListener('click', () => {
-      if (!isRuntimeAlive()) return;
-      window.open(chrome.runtime.getURL('dictionary/dictionary.html'), '_blank');
+      safeSendMessage({ type: 'OPEN_DICTIONARY' });
     });
 
     const searchInput = panelEl.querySelector('#pv-search-input');
@@ -237,7 +222,7 @@
         type: 'EXPLAIN_SINGLE_TERM',
         term,
         context: lastCaptionLine,
-        difficultyLevel: levelSelect.value,
+        difficultyLevel: settings.difficultyLevel || 'Intermediate',
         sourceWebsite: location.href,
         sourceTitle: getSourceTitle(),
         timestamp: media ? formatTimestamp(media.currentTime) : ''
@@ -317,16 +302,9 @@
   function renderExplanationCards() {
     if (!panelEl) return;
     const listEl = panelEl.querySelector('#pv-list');
-    const filterVal = panelEl.querySelector('#pv-level-select')?.value || 'All';
     listEl.textContent = '';
 
-    const visible = currentExplanations.filter((item) => {
-      const lvl = item.difficulty_level === 'Advanced' ? 'Hard' : item.difficulty_level || 'Intermediate';
-      if (filterVal === 'Unfamiliar') return !item.known;
-      if (filterVal === 'Heavy') return lvl === 'Intermediate' || lvl === 'Hard';
-      if (filterVal === 'All') return true;
-      return lvl === filterVal;
-    });
+    const visible = currentExplanations;
 
     if (!visible.length) {
       const empty = document.createElement('div');
@@ -345,10 +323,7 @@
       head.className = 'pv-card-head';
       const title = document.createElement('strong');
       title.textContent = item.pronunciation ? `${item.term} (${item.pronunciation})` : item.term;
-      const lvlBadge = document.createElement('span');
-      lvlBadge.className = `pv-chip pv-lvl-${lvl.toLowerCase()}`;
-      lvlBadge.textContent = lvl;
-      head.append(title, lvlBadge);
+      head.append(title);
 
       const simple = document.createElement('p');
       simple.className = 'pv-simple';
