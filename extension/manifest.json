@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PodVocab AI — Podcast & YouTube Terminology Assistant",
   "version": "1.0.0",
-  "description": "Continuously monitors captions or permitted tab audio on YouTube and podcasts, extracts contextual technical terminology with AI, and saves it to your personal dictionary.",
+  "description": "Automatically detects unfamiliar & advanced English vocabulary while watching YouTube, podcasts, speeches, and communication classes, shows meanings, and saves to your dictionary.",
   "permissions": [
     "storage",
     "activeTab",
