@@ -236,7 +236,8 @@ async function extractTermsOffline(
 
     const isAcronym = /^[A-Z]{2,6}$/.test(tok) && !['THE', 'AND', 'FOR', 'YOU', 'ARE', 'NOT', 'USA'].includes(tok);
     const isMidProper = tok[0] === tok[0].toUpperCase() && !isAcronym && !text.startsWith(tok);
-    if (!isAcronym && (isMidProper || low.length < 9)) continue;
+    const hasHardSuffix = /(ology|ological|asticity|morphism|cognition|genous|position|ization)$/i.test(low);
+    if (!isAcronym && (isMidProper || low.length < 11 || !hasHardSuffix)) continue;
 
     const estLevel = classifyWordJS(tok);
     if (!passesFilter(estLevel)) continue;
@@ -673,6 +674,23 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         case 'AUDIO_CAPTURE_ERROR': {
           const session = await setSessionState({ status: 'error', lastError: message.error || 'Audio error' });
           broadcastState(session, await getSettings());
+          sendResponse({ ok: true });
+          break;
+        }
+        case 'DELETE_LOCAL_TERM': {
+          const target = (message.term || '').trim().toLowerCase();
+          const dict = await getLocalDictionary();
+          const removed = dict.filter((d) => (d.term || '').trim().toLowerCase() === target);
+          const next = dict.filter((d) => (d.term || '').trim().toLowerCase() !== target);
+          await setLocalDictionary(next);
+          for (const r of removed) {
+            if (r.id) apiClient.deleteDictionaryTerm(r.id).catch(() => {});
+          }
+          const session = await getSessionState();
+          const nextRecent = (session.recentTerms || []).filter(
+            (r) => (r.term || '').trim().toLowerCase() !== target
+          );
+          await setSessionState({ recentTerms: nextRecent });
           sendResponse({ ok: true });
           break;
         }

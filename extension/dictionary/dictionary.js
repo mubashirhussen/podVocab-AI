@@ -102,46 +102,23 @@ function render() {
     def.style.color = 'var(--text-secondary)';
     def.textContent = item.simple_definition;
 
-    const meta = document.createElement('div');
-    meta.className = 'term-meta';
-    const ctxCount = (item.contexts || []).length;
-    meta.textContent = `${item.source_title ? item.source_title.slice(0, 36) : 'Saved term'}${ctxCount > 1 ? ` • ${ctxCount} contexts` : ''}`;
-
     const actions = document.createElement('div');
     actions.className = 'term-actions';
 
-    const favBtn = document.createElement('button');
-    favBtn.className = 'btn-secondary';
-    favBtn.style.padding = '5px 9px';
-    favBtn.textContent = item.favorite ? '★ Favorited' : '☆ Favorite';
-    favBtn.addEventListener('click', async () => {
-      item.favorite = !item.favorite;
-      await setLocalDictionary(dictionary);
-      apiClient.updateDictionaryTerm(item.id, { favorite: item.favorite }).catch(() => {});
-      render();
-    });
-
-    const editBtn = document.createElement('button');
-    editBtn.className = 'btn-secondary';
-    editBtn.style.padding = '5px 9px';
-    editBtn.textContent = 'View / Edit';
-    editBtn.addEventListener('click', () => openModal(item));
-
     const delBtn = document.createElement('button');
     delBtn.className = 'btn-secondary';
-    delBtn.style.padding = '5px 9px';
+    delBtn.style.padding = '5px 12px';
     delBtn.style.marginLeft = 'auto';
     delBtn.textContent = 'Delete';
     delBtn.addEventListener('click', async () => {
-      if (!confirm(`Delete "${item.term}" from your dictionary?`)) return;
       dictionary = dictionary.filter((d) => d.id !== item.id);
       await setLocalDictionary(dictionary);
       apiClient.deleteDictionaryTerm(item.id).catch(() => {});
       render();
     });
 
-    actions.append(favBtn, editBtn, delBtn);
-    card.append(head, def, meta, actions);
+    actions.append(delBtn);
+    card.append(head, def, actions);
     gridEl.appendChild(card);
   }
 }

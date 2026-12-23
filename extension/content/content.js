@@ -315,117 +315,36 @@
     }
 
     for (const item of visible) {
-      const lvl = item.difficulty_level === 'Advanced' ? 'Hard' : item.difficulty_level || 'Intermediate';
       const card = document.createElement('div');
       card.className = 'pv-card';
 
       const head = document.createElement('div');
       head.className = 'pv-card-head';
       const title = document.createElement('strong');
-      title.textContent = item.pronunciation ? `${item.term} (${item.pronunciation})` : item.term;
+      title.textContent = item.term;
       head.append(title);
 
       const simple = document.createElement('p');
       simple.className = 'pv-simple';
       simple.textContent = item.simple_definition;
 
-      const ctx = document.createElement('p');
-      ctx.className = 'pv-context';
-      const tsText = item.timestamp ? ` [${item.timestamp}]` : '';
-      ctx.textContent = item.contextual_meaning
-        ? `In this sentence${tsText}: ${item.contextual_meaning}`
-        : `Detected${tsText} • Auto-saved`;
-
-      const detail = document.createElement('p');
-      detail.className = 'pv-detail';
-      detail.style.display = 'none';
-      const synText = item.synonyms?.length ? ` • Synonyms: ${item.synonyms.join(', ')}` : '';
-      detail.textContent = `${item.part_of_speech ? `[${item.part_of_speech}] ` : ''}${item.detailed_explanation || ''}${item.example_sentence ? ` Example: ${item.example_sentence}` : ''}${synText}`;
-
       const actions = document.createElement('div');
       actions.className = 'pv-card-actions';
 
-      const toggleBtn = document.createElement('button');
-      toggleBtn.type = 'button';
-      toggleBtn.className = 'pv-mini-btn';
-      toggleBtn.textContent = 'View Details';
-      toggleBtn.addEventListener('click', () => {
-        if (settings.pauseOnTermClick) {
-          const media = findActiveMedia();
-          if (media && !media.paused) media.pause();
-        }
-        const shown = detail.style.display !== 'none';
-        detail.style.display = shown ? 'none' : 'block';
-        toggleBtn.textContent = shown ? 'View Details' : 'Hide';
-      });
-
-      const familiarBtn = document.createElement('button');
-      familiarBtn.type = 'button';
-      familiarBtn.className = 'pv-mini-btn';
-      familiarBtn.textContent = item.familiarity_status === 'Familiar' ? 'Familiar ✓' : 'Familiar';
-      familiarBtn.addEventListener('click', async () => {
-        item.familiarity_status = 'Familiar';
-        await safeSendMessage({
-          type: 'SAVE_TERM',
-          term: {
-            ...item,
-            difficulty_level: lvl,
-            familiarity_status: 'Familiar',
-            source_website: location.href,
-            source_title: getSourceTitle()
-          }
-        });
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'pv-mini-btn';
+      delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', async () => {
+        currentExplanations = currentExplanations.filter(
+          (x) => (x.term || '').toLowerCase() !== (item.term || '').toLowerCase()
+        );
         renderExplanationCards();
+        await safeSendMessage({ type: 'DELETE_LOCAL_TERM', term: item.term });
       });
 
-      const masteredBtn = document.createElement('button');
-      masteredBtn.type = 'button';
-      masteredBtn.className = 'pv-mini-btn';
-      masteredBtn.textContent = item.familiarity_status === 'Mastered' ? 'Mastered ✓' : 'Mastered';
-      masteredBtn.addEventListener('click', async () => {
-        item.familiarity_status = 'Mastered';
-        item.known = true;
-        await safeSendMessage({
-          type: 'SAVE_TERM',
-          term: {
-            ...item,
-            difficulty_level: lvl,
-            known: true,
-            understood: true,
-            familiarity_status: 'Mastered',
-            needs_revision: false,
-            source_website: location.href,
-            source_title: getSourceTitle()
-          }
-        });
-        currentExplanations = currentExplanations.filter((x) => x.term !== item.term);
-        renderExplanationCards();
-      });
-
-      const favBtn = document.createElement('button');
-      favBtn.type = 'button';
-      favBtn.className = 'pv-mini-btn';
-      favBtn.textContent = item.favorite ? '★' : '☆';
-      favBtn.title = 'Favorite';
-      favBtn.addEventListener('click', async () => {
-        item.favorite = !item.favorite;
-        await safeSendMessage({
-          type: 'SAVE_TERM',
-          term: {
-            ...item,
-            difficulty_level: lvl,
-            favorite: item.favorite,
-            source_website: location.href,
-            source_title: getSourceTitle()
-          }
-        });
-        renderExplanationCards();
-      });
-
-      actions.append(toggleBtn, familiarBtn, masteredBtn, favBtn);
-      card.append(head, simple);
-      if (item.contextual_meaning) card.append(ctx);
-      card.append(detail, actions);
+      actions.append(delBtn);
+      card.append(head, simple, actions);
       listEl.appendChild(card);
     }
   }
