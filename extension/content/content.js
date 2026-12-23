@@ -205,13 +205,13 @@
           <button type="button" class="pv-btn" id="pv-search-btn">Explain</button>
         </div>
         <div class="pv-level-row">
-          <button type="button" class="pv-link-btn" id="pv-resume-podcast-btn" style="display:none; color:#ffffff; background:#2563eb; padding:2px 7px; border-radius:4px;">▶ Resume</button>
+          <button type="button" class="pv-link-btn" id="pv-resume-podcast-btn" style="display:none; color:#ffffff; background:#dc2626; padding:2px 7px; border-radius:4px;">▶ Resume</button>
           <button type="button" class="pv-link-btn" id="pv-clear-btn" style="margin-left:0;">Clear</button>
           <button type="button" class="pv-link-btn" id="pv-open-dict-btn">Dictionary ↗</button>
         </div>
         <div id="pv-loading" class="pv-loading" style="display:none;">Analyzing terminology...</div>
         <div id="pv-error" class="pv-error" style="display:none;"></div>
-        <div id="pv-caption-preview" style="font-size:11px; color:#93c5fd; opacity:0.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:none;"></div>
+        <div id="pv-caption-preview" style="font-size:11px; color:#fca5a5; opacity:0.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:none;"></div>
         <div id="pv-list" class="pv-list">
           <div class="pv-empty">Detected terminology and AI explanations will appear here while you watch.</div>
         </div>

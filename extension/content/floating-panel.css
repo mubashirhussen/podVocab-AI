@@ -1,18 +1,18 @@
-/* PodVocab AI Floating Panel — 3-Color System: Dark Navy (#0b1324/#131e36), White (#ffffff), Blue (#2563eb) */
+/* PodVocab AI Floating Panel — Red Combination (Dark Crimson, White, Red) */
 #podvocab-panel {
   position: fixed;
   top: 76px;
   right: 20px;
   width: 340px;
   max-width: calc(100vw - 24px);
-  background: #0b1324;
+  background: #14080a;
   color: #ffffff;
-  border: 1px solid #1e3a8a;
+  border: 1px solid #991b1b;
   border-radius: 10px;
   z-index: 2147483647;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
 
 #podvocab-panel * {
@@ -28,8 +28,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  background: #131e36;
-  border-bottom: 1px solid #1e293b;
+  background: #1f0d11;
+  border-bottom: 1px solid #4c1d24;
   border-radius: 10px 10px 0 0;
   cursor: move;
 }
@@ -44,20 +44,20 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #64748b;
+  background: #7f1d1d;
 }
 
 #podvocab-panel .pv-dot.pv-listening {
-  background: #3b82f6;
+  background: #ef4444;
 }
 
 #podvocab-panel .pv-dot.pv-paused {
-  background: #94a3b8;
+  background: #fca5a5;
 }
 
 #podvocab-panel .pv-dot.pv-error {
   background: #ffffff;
-  border: 2px solid #2563eb;
+  border: 2px solid #dc2626;
 }
 
 #podvocab-panel .pv-title {
@@ -67,7 +67,7 @@
 
 #podvocab-panel .pv-status-text {
   font-size: 11px;
-  color: #93c5fd;
+  color: #fca5a5;
 }
 
 #podvocab-panel .pv-header-actions {
@@ -86,7 +86,7 @@
 }
 
 #podvocab-panel .pv-icon-btn:hover {
-  background: #1e293b;
+  background: #4c1d24;
 }
 
 #podvocab-panel .pv-body {
@@ -104,8 +104,8 @@
 
 #podvocab-panel #pv-search-input {
   flex: 1;
-  background: #131e36;
-  border: 1px solid #334155;
+  background: #1f0d11;
+  border: 1px solid #4c1d24;
   border-radius: 6px;
   color: #ffffff;
   padding: 6px 8px;
@@ -114,11 +114,11 @@
 }
 
 #podvocab-panel #pv-search-input:focus {
-  border-color: #2563eb;
+  border-color: #dc2626;
 }
 
 #podvocab-panel .pv-btn {
-  background: #2563eb;
+  background: #dc2626;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -129,7 +129,7 @@
 }
 
 #podvocab-panel .pv-btn:hover {
-  background: #1d4ed8;
+  background: #b91c1c;
 }
 
 #podvocab-panel .pv-level-row {
@@ -137,13 +137,13 @@
   align-items: center;
   gap: 8px;
   font-size: 11.5px;
-  color: #cbd5e1;
+  color: #ffe4e6;
 }
 
 #podvocab-panel #pv-level-select {
-  background: #131e36;
+  background: #1f0d11;
   color: #ffffff;
-  border: 1px solid #334155;
+  border: 1px solid #4c1d24;
   border-radius: 6px;
   padding: 3px 6px;
   font-size: 11.5px;
@@ -153,7 +153,7 @@
   margin-left: auto;
   background: none;
   border: none;
-  color: #60a5fa;
+  color: #f87171;
   font-size: 11.5px;
   cursor: pointer;
   padding: 0;
@@ -161,15 +161,15 @@
 
 #podvocab-panel .pv-loading {
   font-size: 12px;
-  color: #93c5fd;
+  color: #fca5a5;
   padding: 4px 0;
 }
 
 #podvocab-panel .pv-error {
   font-size: 11.5px;
   color: #ffffff;
-  background: #1e3a8a;
-  border: 1px solid #3b82f6;
+  background: #450a0a;
+  border: 1px solid #dc2626;
   border-radius: 6px;
   padding: 6px 8px;
 }
@@ -183,15 +183,15 @@
 }
 
 #podvocab-panel .pv-empty {
-  color: #94a3b8;
+  color: #fda4af;
   font-size: 12px;
   text-align: center;
   padding: 16px 8px;
 }
 
 #podvocab-panel .pv-card {
-  background: #131e36;
-  border: 1px solid #1e293b;
+  background: #1f0d11;
+  border: 1px solid #4c1d24;
   border-radius: 8px;
   padding: 9px;
 }
@@ -210,7 +210,7 @@
 }
 
 #podvocab-panel .pv-chip {
-  background: #1e3a8a;
+  background: #991b1b;
   color: #ffffff;
   font-size: 10px;
   font-weight: 700;
@@ -218,36 +218,18 @@
   border-radius: 4px;
 }
 
-#podvocab-panel .pv-chip.pv-lvl-beginner {
-  background: #2563eb;
-}
-
-#podvocab-panel .pv-chip.pv-lvl-intermediate {
-  background: #1e3a8a;
-}
-
-#podvocab-panel .pv-chip.pv-lvl-hard {
-  background: #6d28d9;
-}
-
-#podvocab-panel .pv-context {
-  margin: 0 0 6px 0;
-  font-size: 11px;
-  color: #93c5fd;
-}
-
 #podvocab-panel .pv-simple,
 #podvocab-panel .pv-detail {
   margin: 0 0 6px 0;
   font-size: 12px;
   line-height: 1.4;
-  color: #e2e8f0;
+  color: #ffe4e6;
 }
 
 #podvocab-panel .pv-detail {
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #4c1d24;
   padding-top: 6px;
-  color: #cbd5e1;
+  color: #fecdd3;
 }
 
 #podvocab-panel .pv-card-actions {
@@ -257,15 +239,20 @@
 }
 
 #podvocab-panel .pv-mini-btn {
-  background: #1e293b;
+  background: #2c1218;
   color: #ffffff;
-  border: none;
+  border: 1px solid #4c1d24;
   border-radius: 5px;
   padding: 4px 8px;
   font-size: 11px;
   cursor: pointer;
 }
 
+#podvocab-panel .pv-mini-btn:hover {
+  border-color: #dc2626;
+}
+
 #podvocab-panel .pv-mini-btn.pv-save {
-  background: #2563eb;
+  background: #dc2626;
+  border-color: #dc2626;
 }
