@@ -1,15 +1,15 @@
-/* PodVocab AI Shared Design System — Red Combination (Dark Crimson, White, Red) */
+/* PodVocab AI Shared Design System — Dark Charcoal, White, Crimson Red */
 :root {
-  --bg-primary: #14080a;
-  --bg-surface: #1f0d11;
-  --bg-elevated: #2c1218;
-  --border-subtle: #4c1d24;
+  --bg-primary: #0f1115;
+  --bg-surface: #161920;
+  --bg-elevated: #1e222b;
+  --border-subtle: #2a2f3a;
   --text-primary: #ffffff;
-  --text-secondary: #ffe4e6;
-  --text-muted: #fda4af;
+  --text-secondary: #e5e7eb;
+  --text-muted: #9ca3af;
   --accent-blue: #dc2626;
   --accent-blue-hover: #b91c1c;
-  --accent-blue-soft: #450a0a;
+  --accent-blue-soft: #3f1519;
 }
 
 * {

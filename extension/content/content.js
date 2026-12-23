@@ -211,7 +211,7 @@
         </div>
         <div id="pv-loading" class="pv-loading" style="display:none;">Analyzing terminology...</div>
         <div id="pv-error" class="pv-error" style="display:none;"></div>
-        <div id="pv-caption-preview" style="font-size:11px; color:#fca5a5; opacity:0.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:none;"></div>
+        <div id="pv-caption-preview" style="font-size:11px; color:#9ca3af; opacity:0.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:none;"></div>
         <div id="pv-list" class="pv-list">
           <div class="pv-empty">Detected terminology and AI explanations will appear here while you watch.</div>
         </div>
