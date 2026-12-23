@@ -10,7 +10,7 @@ export const PREDEFINED_CATEGORIES = [
 ];
 
 export const DEFAULT_SETTINGS = {
-  backendUrl: 'http://127.0.0.1:8000',
+  backendUrl: 'https://podvocab-ai.vercel.app',
   backendToken: '',
   difficultyLevel: 'Intermediate',
   difficultyFilter: 'Heavy', // 'Heavy' (Intermediate + Hard) | 'Expert' (Hard only) | 'All'
