@@ -13,6 +13,28 @@ const OFFSCREEN_PATH = 'audio/offscreen.html';
 const recentTranscriptHashes = new Set();
 const recentExtractedTerms = new Map(); // normalized term -> timestamp
 let glossaryCache = null;
+let backendLlmCooldownUntil = 0;
+
+function findGlossaryMatch(low, glossaryMap) {
+  if (glossaryMap.has(low)) return glossaryMap.get(low);
+  const stems = [];
+  if (low.endsWith('ies') && low.length > 4) stems.push(low.slice(0, -3) + 'y');
+  if (low.endsWith('es') && low.length > 4) stems.push(low.slice(0, -2));
+  if (low.endsWith('s') && low.length > 3) stems.push(low.slice(0, -1));
+  if (low.endsWith('ied') && low.length > 4) stems.push(low.slice(0, -3) + 'y');
+  if (low.endsWith('ed') && low.length > 4) {
+    stems.push(low.slice(0, -2));
+    stems.push(low.slice(0, -1)); // e.g. juxtaposed -> juxtapose
+  }
+  if (low.endsWith('ing') && low.length > 5) {
+    stems.push(low.slice(0, -3));
+    stems.push(low.slice(0, -3) + 'e'); // e.g. mitigating -> mitigate
+  }
+  for (const s of stems) {
+    if (glossaryMap.has(s)) return glossaryMap.get(s);
+  }
+  return null;
+}
 
 const JS_STOPWORDS = new Set([
   'about', 'after', 'again', 'against', 'almost', 'already', 'always', 'among', 'another',
@@ -225,7 +247,7 @@ async function extractTermsOffline(
     const lastSeen = recentExtractedTerms.get(low) || 0;
     if (now - lastSeen < 120000) continue; // avoid repeating same word across consecutive segments
 
-    const preset = glossaryMap.get(low) || null;
+    const preset = findGlossaryMatch(low, glossaryMap);
     if (preset) {
       if (!passesFilter(preset.difficulty_level || classifyWordJS(tok))) continue;
       seen.add(low);
@@ -236,8 +258,8 @@ async function extractTermsOffline(
 
     const isAcronym = /^[A-Z]{2,6}$/.test(tok) && !['THE', 'AND', 'FOR', 'YOU', 'ARE', 'NOT', 'USA'].includes(tok);
     const isMidProper = tok[0] === tok[0].toUpperCase() && !isAcronym && !text.startsWith(tok);
-    const hasHardSuffix = /(ology|ological|asticity|morphism|cognition|genous|position|ization)$/i.test(low);
-    if (!isAcronym && (isMidProper || low.length < 11 || !hasHardSuffix)) continue;
+    const hasHardSuffix = /(ology|ological|asticity|morphism|cognition|genous|position|ization|itious|acious|escent)$/i.test(low);
+    if (!isAcronym && (isMidProper || (low.length < 10 && !hasHardSuffix))) continue;
 
     const estLevel = classifyWordJS(tok);
     if (!passesFilter(estLevel)) continue;
@@ -308,7 +330,9 @@ async function handleTranscriptText(text, meta = {}) {
 
     let explanations = [];
     let backendOnline = false;
+    const canTryBackend = Date.now() >= backendLlmCooldownUntil;
     try {
+      if (!canTryBackend) throw new Error('Backend LLM in cooldown');
       const targetLevel =
         settings.difficultyFilter === 'Expert'
           ? 'Hard'
@@ -327,8 +351,11 @@ async function handleTranscriptText(text, meta = {}) {
       backendOnline = true;
       explanations = res?.items || [];
       console.info(`[AI] Backend returned ${explanations.length} contextual explanation(s).`);
-    } catch {
-      console.info('[VOCABULARY] Backend offline; using local NLP + dictionary fallback.');
+    } catch (err) {
+      if (canTryBackend && /429|503|quota/i.test(err?.message || '')) {
+        backendLlmCooldownUntil = Date.now() + 60000;
+      }
+      console.info('[VOCABULARY] Using local C1/C2 NLP + dictionary fallback.');
       explanations = await extractTermsOffline(
         text,
         meta.context || text,

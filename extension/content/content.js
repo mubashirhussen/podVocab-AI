@@ -133,10 +133,10 @@
     console.debug('[CAPTIONS] New caption segment received:', clean);
 
     clearTimeout(bufferTimer);
-    if (captionBuffer.join(' ').length >= 90 || /[.!?]$/.test(clean)) {
+    if (captionBuffer.join(' ').length >= 50 || /[.!?]$/.test(clean)) {
       flushCaptionBuffer();
     } else {
-      bufferTimer = setTimeout(flushCaptionLineSafe, 2000);
+      bufferTimer = setTimeout(flushCaptionLineSafe, 1500);
     }
   }
 
