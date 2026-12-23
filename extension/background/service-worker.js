@@ -310,7 +310,7 @@ async function handleTranscriptText(text, meta = {}) {
   if (session.status !== 'listening') return { ok: true, skipped: true };
 
   const clean = hashText(text);
-  if (!clean || clean.length < 12 || recentTranscriptHashes.has(clean)) {
+  if (!clean || clean.length < 4 || recentTranscriptHashes.has(clean)) {
     return { ok: true, duplicate: true };
   }
   recentTranscriptHashes.add(clean);
@@ -411,10 +411,11 @@ async function handleTranscriptText(text, meta = {}) {
         lastError: ''
       });
 
-      if (nextSession.tabId && displayList.length) {
+      const targetTabId = meta.senderTabId || nextSession.tabId;
+      if (targetTabId && displayList.length) {
         console.info('[DISPLAY] Delivering vocabulary to floating panel.');
         chrome.tabs
-          .sendMessage(nextSession.tabId, {
+          .sendMessage(targetTabId, {
             type: 'NEW_EXPLANATIONS',
             explanations: displayList,
             session: nextSession
@@ -422,15 +423,17 @@ async function handleTranscriptText(text, meta = {}) {
           .catch(() => { });
       }
       broadcastState(nextSession, settings);
+      return { ok: true, explanations: displayList };
     } else {
       const nextSession = await setSessionState({ diagnostics: diagUpdate });
-      if (nextSession.tabId) {
-        chrome.tabs.sendMessage(nextSession.tabId, { type: 'PROCESSING_FINISHED' }).catch(() => { });
+      const targetTabId = meta.senderTabId || nextSession.tabId;
+      if (targetTabId) {
+        chrome.tabs.sendMessage(targetTabId, { type: 'PROCESSING_FINISHED' }).catch(() => { });
       }
       broadcastState(nextSession, settings);
     }
 
-    return { ok: true, explanations };
+    return { ok: true, explanations: [] };
   } catch (err) {
     const nextSession = await setSessionState({ lastError: err?.message || 'Processing failed' });
     broadcastState(nextSession, settings);
@@ -630,6 +633,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         case 'CAPTION_SEGMENT': {
           const res = await handleTranscriptText(message.text, {
             context: message.context,
+            senderTabId: sender.tab?.id,
             sourceWebsite: sender.tab?.url || '',
             sourceTitle: message.sourceTitle || sender.tab?.title || '',
             timestamp: message.timestamp || ''

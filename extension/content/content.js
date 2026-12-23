@@ -106,16 +106,23 @@
     if (!isListening || sessionState.status !== 'listening' || !isRuntimeAlive()) return;
     const joined = captionBuffer.join(' ').replace(/\s+/g, ' ').trim();
     captionBuffer = [];
-    if (!joined || joined.length < 15) return;
+    if (!joined || joined.length < 4) return;
 
     const media = findActiveMedia();
     console.info('[CAPTIONS] Sending buffered caption segment:', joined.slice(0, 80));
     safeSendMessage({
       type: 'CAPTION_SEGMENT',
       text: joined,
-      context: joined,
+      context: lastCaptionLine || joined,
       sourceTitle: getSourceTitle(),
       timestamp: media ? formatTimestamp(media.currentTime) : ''
+    }).then((res) => {
+      if (res?.ok && Array.isArray(res.explanations) && res.explanations.length) {
+        setLoading(false);
+        setError('');
+        prependExplanations(res.explanations);
+        speakMeaningInsteadOfPodcast(res.explanations[0]);
+      }
     });
   }
 
