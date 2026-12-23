@@ -107,12 +107,12 @@ class ContextOccurrence(BaseModel):
 
 class DictionaryTermCreate(BaseModel):
     term: str = Field(..., min_length=1, max_length=120)
-    simple_definition: str = Field(..., min_length=1, max_length=1000)
+    simple_definition: str = Field(..., min_length=1, max_length=7000)
     detailed_explanation: str = Field(default="", max_length=3000)
     contextual_meaning: str = Field(default="", max_length=1500)
     category: str = Field(default="Other", max_length=80)
-    example: str = Field(default="", max_length=1000)
-    example_sentence: str = Field(default="", max_length=1000)
+    example: str = Field(default="", max_length=7000)
+    example_sentence: str = Field(default="", max_length=7000)
     related_terms: list[str] = Field(default_factory=list)
     difficulty_level: DifficultyLevel = "Intermediate"
     source_website: str = Field(default="", max_length=300)
@@ -125,12 +125,12 @@ class DictionaryTermCreate(BaseModel):
 
 class DictionaryTermUpdate(BaseModel):
     term: Optional[str] = Field(default=None, min_length=1, max_length=120)
-    simple_definition: Optional[str] = Field(default=None, min_length=1, max_length=1000)
+    simple_definition: Optional[str] = Field(default=None, min_length=1, max_length=7000)
     detailed_explanation: Optional[str] = Field(default=None, max_length=3000)
     contextual_meaning: Optional[str] = Field(default=None, max_length=1500)
     category: Optional[str] = Field(default=None, max_length=80)
-    example: Optional[str] = Field(default=None, max_length=1000)
-    example_sentence: Optional[str] = Field(default=None, max_length=1000)
+    example: Optional[str] = Field(default=None, max_length=7000)
+    example_sentence: Optional[str] = Field(default=None, max_length=7000)
     related_terms: Optional[list[str]] = None
     difficulty_level: Optional[DifficultyLevel] = None
     user_notes: Optional[str] = Field(default=None, max_length=2000)

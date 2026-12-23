@@ -24,6 +24,6 @@ export const DEFAULT_SETTINGS = {
   autoResumeAfterMeaning: true,
   showFloatingPanel: true,
   notificationsEnabled: true,
-  chunkIntervalMs: 6000,
+  chunkIntervalMs: 7000,
   customCategories: []
 };

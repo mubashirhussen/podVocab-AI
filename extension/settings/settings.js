@@ -20,7 +20,7 @@ async function load() {
   urlEl.value = s.backendUrl || 'http://127.0.0.1:8000';
   tokenEl.value = s.backendToken || '';
   diffEl.value = s.difficultyLevel || 'Intermediate';
-  chunkEl.value = s.chunkIntervalMs || 6000;
+  chunkEl.value = s.chunkIntervalMs || 7000;
   autoDetectEl.checked = Boolean(s.autoDetect);
   autoSaveEl.checked = Boolean(s.autoSave);
   consentEl.checked = Boolean(s.audioCaptureConsent);
@@ -36,7 +36,7 @@ async function saveAll() {
     backendUrl: urlEl.value.trim() || 'http://127.0.0.1:8000',
     backendToken: tokenEl.value.trim(),
     difficultyLevel: diffEl.value,
-    chunkIntervalMs: Math.max(3000, Math.min(15000, parseInt(chunkEl.value, 10) || 6000)),
+    chunkIntervalMs: Math.max(3000, Math.min(15000, parseInt(chunkEl.value, 10) || 7000)),
     autoDetect: autoDetectEl.checked,
     autoSave: autoSaveEl.checked,
     audioCaptureConsent: consentEl.checked,

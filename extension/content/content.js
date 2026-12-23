@@ -29,7 +29,7 @@
     const resumeBtn = panelEl?.querySelector('#pv-resume-podcast-btn');
     if (resumeBtn) resumeBtn.style.display = 'none';
     if (wasPlayingBeforeSpeak && speakingMediaEl && speakingMediaEl.paused) {
-      speakingMediaEl.play().catch(() => {});
+      speakingMediaEl.play().catch(() => { });
     }
     wasPlayingBeforeSpeak = false;
     speakingMediaEl = null;
@@ -425,8 +425,8 @@
           const text = ev.segs.map((s) => s.utf8 || '').join('').replace(/\s+/g, ' ').trim();
           if (text) {
             cues.push({
-              start: (ev.tStartMs || 0) / 1000,
-              end: ((ev.tStartMs || 0) + (ev.dDurationMs || 3000)) / 1000,
+              start: (ev.tStartMs || 0) / 7000,
+              end: ((ev.tStartMs || 0) + (ev.dDurationMs || 3000)) / 7000,
               text
             });
           }
@@ -494,7 +494,7 @@
 
   function readVisibleYouTubeCaptions() {
     if (!isListening || sessionState.status !== 'listening') return;
-    const segs = document.querySelectorAll('.ytp-caption-segment');
+    const segs = document.querySelectorAll('.ytp-caption-segment, .caption-visual-line');
     if (!segs.length) return;
     const text = Array.from(segs)
       .map((s) => s.textContent)
@@ -504,6 +504,8 @@
     if (!text) return;
     if (!domCaptionConfirmed) {
       domCaptionConfirmed = true;
+      const statusTxt = panelEl?.querySelector('#pv-status-text');
+      if (statusTxt) statusTxt.textContent = 'Listening • Captions OK';
       safeSendMessage({ type: 'CAPTION_STATUS', available: true, source: 'youtube_dom' });
     }
     queueCaptionLine(text);

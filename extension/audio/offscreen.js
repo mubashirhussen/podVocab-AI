@@ -11,11 +11,11 @@ let isMutedProcessing = false;
 let config = {
   backendUrl: 'http://127.0.0.1:8000',
   backendToken: '',
-  chunkIntervalMs: 6000
+  chunkIntervalMs: 7000
 };
 
 async function sendAudioChunk(blob) {
-  if (!blob || blob.size < 1000 || isPaused || isMutedProcessing) return;
+  if (!blob || blob.size < 7000 || isPaused || isMutedProcessing) return;
   try {
     const form = new FormData();
     form.append('file', blob, 'tab-audio.webm');
@@ -37,7 +37,7 @@ async function sendAudioChunk(blob) {
       chrome.runtime.sendMessage({
         type: 'AUDIO_CAPTURE_ERROR',
         error: errBody.detail || `Transcription failed (HTTP ${res.status})`
-      }).catch(() => {});
+      }).catch(() => { });
       return;
     }
 
@@ -47,13 +47,13 @@ async function sendAudioChunk(blob) {
         type: 'TRANSCRIPT_FROM_AUDIO',
         text: data.text,
         timestamp: data.timestamp || ''
-      }).catch(() => {});
+      }).catch(() => { });
     }
   } catch (err) {
     chrome.runtime.sendMessage({
       type: 'AUDIO_CAPTURE_ERROR',
       error: err?.message || 'Network error sending audio chunk'
-    }).catch(() => {});
+    }).catch(() => { });
   }
 }
 
@@ -80,7 +80,7 @@ function startRecorderLoop() {
         recorder.stop();
       }
       if (mediaStream) startSlice();
-    }, config.chunkIntervalMs || 6000);
+    }, config.chunkIntervalMs || 7000);
   };
 
   startSlice();
@@ -91,7 +91,7 @@ async function startCapture(msg) {
   config = {
     backendUrl: msg.backendUrl || 'http://127.0.0.1:8000',
     backendToken: msg.backendToken || '',
-    chunkIntervalMs: msg.chunkIntervalMs || 6000
+    chunkIntervalMs: msg.chunkIntervalMs || 7000
   };
   isPaused = false;
   isMutedProcessing = false;
@@ -122,7 +122,7 @@ function stopCapture() {
   if (recorder && recorder.state === 'recording') {
     try {
       recorder.stop();
-    } catch {}
+    } catch { }
   }
   recorder = null;
   if (mediaStream) {
@@ -130,7 +130,7 @@ function stopCapture() {
     mediaStream = null;
   }
   if (audioContext) {
-    audioContext.close().catch(() => {});
+    audioContext.close().catch(() => { });
     audioContext = null;
   }
 }

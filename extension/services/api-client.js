@@ -24,12 +24,15 @@ async function requestWithRetry(path, options = {}, retries = 2) {
       const body = contentType.includes('application/json') ? await res.json() : await res.text();
       if (!res.ok) {
         const msg = typeof body === 'object' && body?.detail ? body.detail : `HTTP ${res.status}`;
-        throw new Error(msg);
+        const err = new Error(msg);
+        err.noRetry = res.status === 400 || res.status === 401 || res.status === 403 || res.status === 429 || res.status === 503;
+        throw err;
       }
       return body;
     } catch (err) {
       clearTimeout(timer);
       lastError = err;
+      if (err?.noRetry) break;
       if (attempt < retries) {
         await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
       }

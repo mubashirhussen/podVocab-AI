@@ -124,9 +124,9 @@ async function ensureOffscreenDocument() {
 }
 
 function broadcastState(session, settings) {
-  chrome.runtime.sendMessage({ type: 'SESSION_UPDATED', session, settings }).catch(() => {});
+  chrome.runtime.sendMessage({ type: 'SESSION_UPDATED', session, settings }).catch(() => { });
   if (session?.tabId) {
-    chrome.tabs.sendMessage(session.tabId, { type: 'SESSION_UPDATED', session, settings }).catch(() => {});
+    chrome.tabs.sendMessage(session.tabId, { type: 'SESSION_UPDATED', session, settings }).catch(() => { });
   }
 }
 
@@ -175,7 +175,7 @@ async function lookupOnlineFallback(term, context = '', difficultyLevel = 'Inter
         };
       }
     }
-  } catch {}
+  } catch { }
 
   // Wikipedia REST Summary fallback
   try {
@@ -201,7 +201,7 @@ async function lookupOnlineFallback(term, context = '', difficultyLevel = 'Inter
         };
       }
     }
-  } catch {}
+  } catch { }
 
   return null;
 }
@@ -258,8 +258,7 @@ async function extractTermsOffline(
 
     const isAcronym = /^[A-Z]{2,6}$/.test(tok) && !['THE', 'AND', 'FOR', 'YOU', 'ARE', 'NOT', 'USA'].includes(tok);
     const isMidProper = tok[0] === tok[0].toUpperCase() && !isAcronym && !text.startsWith(tok);
-    const hasHardSuffix = /(ology|ological|asticity|morphism|cognition|genous|position|ization|itious|acious|escent)$/i.test(low);
-    if (!isAcronym && (isMidProper || (low.length < 10 && !hasHardSuffix))) continue;
+    if (!isAcronym && (isMidProper || low.length < 8)) continue;
 
     const estLevel = classifyWordJS(tok);
     if (!passesFilter(estLevel)) continue;
@@ -325,7 +324,7 @@ async function handleTranscriptText(text, meta = {}) {
 
   try {
     if (session.tabId) {
-      chrome.tabs.sendMessage(session.tabId, { type: 'PROCESSING_STARTED' }).catch(() => {});
+      chrome.tabs.sendMessage(session.tabId, { type: 'PROCESSING_STARTED' }).catch(() => { });
     }
 
     let explanations = [];
@@ -337,8 +336,8 @@ async function handleTranscriptText(text, meta = {}) {
         settings.difficultyFilter === 'Expert'
           ? 'Hard'
           : settings.difficultyFilter === 'Heavy'
-          ? 'Intermediate'
-          : 'All';
+            ? 'Intermediate'
+            : 'All';
       const res = await apiClient.processVocabulary({
         transcript: text,
         context: meta.context || text,
@@ -353,7 +352,7 @@ async function handleTranscriptText(text, meta = {}) {
       console.info(`[AI] Backend returned ${explanations.length} contextual explanation(s).`);
     } catch (err) {
       if (canTryBackend && /429|503|quota/i.test(err?.message || '')) {
-        backendLlmCooldownUntil = Date.now() + 60000;
+        backendLlmCooldownUntil = Date.now() + 70000;
       }
       console.info('[VOCABULARY] Using local C1/C2 NLP + dictionary fallback.');
       explanations = await extractTermsOffline(
@@ -420,13 +419,13 @@ async function handleTranscriptText(text, meta = {}) {
             explanations: displayList,
             session: nextSession
           })
-          .catch(() => {});
+          .catch(() => { });
       }
       broadcastState(nextSession, settings);
     } else {
       const nextSession = await setSessionState({ diagnostics: diagUpdate });
       if (nextSession.tabId) {
-        chrome.tabs.sendMessage(nextSession.tabId, { type: 'PROCESSING_FINISHED' }).catch(() => {});
+        chrome.tabs.sendMessage(nextSession.tabId, { type: 'PROCESSING_FINISHED' }).catch(() => { });
       }
       broadcastState(nextSession, settings);
     }
@@ -467,7 +466,7 @@ async function startListening(tab, mode = 'captions') {
     lastError: ''
   });
 
-  chrome.tabs.sendMessage(tab.id, { type: 'START_CONTENT_LISTENING', mode, settings }).catch(() => {});
+  chrome.tabs.sendMessage(tab.id, { type: 'START_CONTENT_LISTENING', mode, settings }).catch(() => { });
   broadcastState(nextSession, settings);
   return nextSession;
 }
@@ -475,9 +474,9 @@ async function startListening(tab, mode = 'captions') {
 async function stopListening() {
   const session = await getSessionState();
   const settings = await getSettings();
-  await chrome.runtime.sendMessage({ type: 'OFFSCREEN_STOP_CAPTURE' }).catch(() => {});
+  await chrome.runtime.sendMessage({ type: 'OFFSCREEN_STOP_CAPTURE' }).catch(() => { });
   if (session.tabId) {
-    chrome.tabs.sendMessage(session.tabId, { type: 'STOP_CONTENT_LISTENING' }).catch(() => {});
+    chrome.tabs.sendMessage(session.tabId, { type: 'STOP_CONTENT_LISTENING' }).catch(() => { });
   }
   const nextSession = await setSessionState({ status: 'idle', lastError: '' });
   broadcastState(nextSession, settings);
@@ -578,14 +577,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           break;
         }
         case 'PAUSE_LISTENING': {
-          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_PAUSE_CAPTURE' }).catch(() => {});
+          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_PAUSE_CAPTURE' }).catch(() => { });
           const session = await setSessionState({ status: 'paused' });
           broadcastState(session, await getSettings());
           sendResponse({ ok: true, session });
           break;
         }
         case 'RESUME_LISTENING': {
-          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_RESUME_CAPTURE' }).catch(() => {});
+          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_RESUME_CAPTURE' }).catch(() => { });
           const session = await setSessionState({ status: 'listening' });
           broadcastState(session, await getSettings());
           sendResponse({ ok: true, session });
@@ -593,7 +592,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }
         case 'MUTE_PROCESSING': {
           const muted = Boolean(message.muted);
-          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_MUTE_PROCESSING', muted }).catch(() => {});
+          await chrome.runtime.sendMessage({ type: 'OFFSCREEN_MUTE_PROCESSING', muted }).catch(() => { });
           const session = await setSessionState({ status: muted ? 'muted' : 'listening' });
           broadcastState(session, await getSettings());
           sendResponse({ ok: true, session });
@@ -711,7 +710,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           const next = dict.filter((d) => (d.term || '').trim().toLowerCase() !== target);
           await setLocalDictionary(next);
           for (const r of removed) {
-            if (r.id) apiClient.deleteDictionaryTerm(r.id).catch(() => {});
+            if (r.id) apiClient.deleteDictionaryTerm(r.id).catch(() => { });
           }
           const session = await getSessionState();
           const nextRecent = (session.recentTerms || []).filter(
