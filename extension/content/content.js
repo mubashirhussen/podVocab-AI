@@ -130,21 +130,41 @@
     const clean = (line || '').replace(/\s+/g, ' ').trim();
     if (!clean || clean === lastCaptionLine) return;
 
-    // If YouTube progressively appends words to the same caption line, replace the prefix in buffer
-    if (lastCaptionLine && clean.startsWith(lastCaptionLine) && captionBuffer.length > 0) {
-      captionBuffer[captionBuffer.length - 1] = clean;
-    } else {
-      captionBuffer.push(clean);
+    // Extract only the new portion if YouTube scrolled or extended the previous caption line
+    let toQueue = clean;
+    if (lastCaptionLine) {
+      if (clean.startsWith(lastCaptionLine)) {
+        toQueue = clean.slice(lastCaptionLine.length).trim();
+        // Replace partial prefix in buffer with the full line
+        if (captionBuffer.length > 0 && lastCaptionLine.length < 40) {
+          captionBuffer[captionBuffer.length - 1] = clean;
+          toQueue = '';
+        }
+      } else {
+        // Check tail-to-head overlap (YouTube scrolling line 2 -> line 1)
+        const prevWords = lastCaptionLine.split(' ');
+        const currWords = clean.split(' ');
+        for (let k = Math.min(prevWords.length, currWords.length); k >= 2; k--) {
+          if (prevWords.slice(-k).join(' ').toLowerCase() === currWords.slice(0, k).join(' ').toLowerCase()) {
+            toQueue = currWords.slice(k).join(' ');
+            break;
+          }
+        }
+      }
     }
+
     lastCaptionLine = clean;
     showCaptionPreview(`Heard: ${clean}`);
-    console.debug('[CAPTIONS] New caption segment received:', clean);
+
+    if (toQueue) {
+      captionBuffer.push(toQueue);
+    }
 
     clearTimeout(bufferTimer);
-    if (captionBuffer.join(' ').length >= 50 || /[.!?]$/.test(clean)) {
+    if (captionBuffer.join(' ').length >= 35 || /[.!?]$/.test(clean)) {
       flushCaptionBuffer();
     } else {
-      bufferTimer = setTimeout(flushCaptionLineSafe, 1500);
+      bufferTimer = setTimeout(flushCaptionLineSafe, 900);
     }
   }
 

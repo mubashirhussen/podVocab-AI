@@ -244,8 +244,8 @@ async function extractTermsOffline(
   for (const tok of tokens) {
     const low = tok.toLowerCase();
     if (seen.has(low) || JS_STOPWORDS.has(low)) continue;
-    const lastSeen = recentExtractedTerms.get(low) || 0;
-    if (now - lastSeen < 120000) continue; // avoid repeating same word across consecutive segments
+    // Never repeat a word already detected in this listening session
+    if (recentExtractedTerms.has(low)) continue;
 
     const preset = findGlossaryMatch(low, glossaryMap);
     if (preset) {
@@ -474,6 +474,8 @@ async function startListening(tab, mode = 'captions') {
 async function stopListening() {
   const session = await getSessionState();
   const settings = await getSettings();
+  recentExtractedTerms.clear();
+  recentTranscriptHashes.clear();
   await chrome.runtime.sendMessage({ type: 'OFFSCREEN_STOP_CAPTURE' }).catch(() => { });
   if (session.tabId) {
     chrome.tabs.sendMessage(session.tabId, { type: 'STOP_CONTENT_LISTENING' }).catch(() => { });
