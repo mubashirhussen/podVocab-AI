@@ -269,6 +269,7 @@
         return;
       }
       prependExplanations([res.explanation]);
+      speakMeaningInsteadOfPodcast(res.explanation);
     };
 
     searchBtn.addEventListener('click', triggerManualExplain);
@@ -650,10 +651,10 @@
       // Do not toggle #pv-loading height on background caption segments to prevent panel blinking
     } else if (message.type === 'PROCESSING_FINISHED') {
       setLoading(false);
-    } else if (message.type === 'NEW_EXPLANATIONS') {
+    } else if (message.type === 'NEW_EXPLANATIONS' || message.type === 'SHOW_EXPLAINED_TERM_ON_PAGE') {
       setLoading(false);
       setError('');
-      const list = message.explanations || [];
+      const list = message.explanations || (message.explanation ? [message.explanation] : []);
       console.info(`[DISPLAY] Delivering ${list.length} vocabulary item(s) to floating panel.`);
       prependExplanations(list);
       if (list.length) {

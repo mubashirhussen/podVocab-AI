@@ -687,8 +687,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }
         case 'EXPLAIN_SINGLE_TERM': {
           const settings = await getSettings();
+          let explained = null;
           try {
-            const explained = await apiClient.explainTerm({
+            explained = await apiClient.explainTerm({
               term: message.term,
               transcript_context: message.context || '',
               difficulty_level: message.difficultyLevel || settings.difficultyLevel || 'Intermediate',
@@ -696,19 +697,26 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
               source_title: message.sourceTitle || sender.tab?.title || '',
               timestamp: message.timestamp || ''
             });
-            sendResponse({ ok: true, explanation: explained });
           } catch {
-            const fallback = await lookupOnlineFallback(
+            explained = await lookupOnlineFallback(
               message.term,
               message.context || '',
               message.difficultyLevel || settings.difficultyLevel || 'Intermediate',
               message.timestamp || ''
             );
-            if (fallback) {
-              sendResponse({ ok: true, explanation: fallback });
-            } else {
-              sendResponse({ ok: false, error: `No definition found for "${message.term}".` });
+          }
+          if (explained) {
+            if (settings.autoSave) {
+              await upsertLocalTerm({
+                ...explained,
+                source_website: message.sourceWebsite || sender.tab?.url || '',
+                source_title: message.sourceTitle || sender.tab?.title || '',
+                original_context: message.context || ''
+              });
             }
+            sendResponse({ ok: true, explanation: explained });
+          } else {
+            sendResponse({ ok: false, error: `No definition found for "${message.term}".` });
           }
           break;
         }

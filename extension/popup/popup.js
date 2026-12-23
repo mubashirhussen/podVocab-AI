@@ -123,6 +123,11 @@ async function runQuickLookup() {
   p.style.marginTop = '4px';
   p.textContent = e.simple_definition;
   lookupResult.append(strong, p);
+
+  // Also display the searched word & its meaning on the active video/podcast screen
+  if (tab?.id) {
+    chrome.tabs.sendMessage(tab.id, { type: 'SHOW_EXPLAINED_TERM_ON_PAGE', explanation: e }).catch(() => {});
+  }
 }
 
 document.getElementById('btn-lookup').addEventListener('click', runQuickLookup);
