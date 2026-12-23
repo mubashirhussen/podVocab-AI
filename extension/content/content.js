@@ -119,6 +119,13 @@
     });
   }
 
+  function showCaptionPreview(text) {
+    const el = panelEl?.querySelector('#pv-caption-preview');
+    if (!el) return;
+    el.style.display = 'block';
+    el.textContent = text;
+  }
+
   function queueCaptionLine(line) {
     const clean = (line || '').replace(/\s+/g, ' ').trim();
     if (!clean || clean === lastCaptionLine) return;
@@ -130,6 +137,7 @@
       captionBuffer.push(clean);
     }
     lastCaptionLine = clean;
+    showCaptionPreview(`Heard: ${clean}`);
     console.debug('[CAPTIONS] New caption segment received:', clean);
 
     clearTimeout(bufferTimer);
@@ -176,6 +184,7 @@
         </div>
         <div id="pv-loading" class="pv-loading" style="display:none;">Analyzing terminology...</div>
         <div id="pv-error" class="pv-error" style="display:none;"></div>
+        <div id="pv-caption-preview" style="font-size:11px; color:#93c5fd; opacity:0.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:none;"></div>
         <div id="pv-list" class="pv-list">
           <div class="pv-empty">Detected terminology and AI explanations will appear here while you watch.</div>
         </div>
@@ -494,6 +503,7 @@
 
   function readVisibleYouTubeCaptions() {
     if (!isListening || sessionState.status !== 'listening') return;
+    if (!ytVideoEl) ytVideoEl = findActiveMedia();
     const segs = document.querySelectorAll('.ytp-caption-segment, .caption-visual-line');
     if (!segs.length) return;
     const text = Array.from(segs)
@@ -522,6 +532,8 @@
     if (hasSilentYt && ytVideoEl) {
       ytVideoEl.removeEventListener('timeupdate', onYouTubeTimeUpdate);
       ytVideoEl.addEventListener('timeupdate', onYouTubeTimeUpdate);
+      const statusTxt = panelEl?.querySelector('#pv-status-text');
+      if (statusTxt) statusTxt.textContent = 'Listening • Captions OK';
       safeSendMessage({ type: 'CAPTION_STATUS', available: true, source: 'youtube_silent_track' });
     } else if (location.hostname.includes('youtube.com')) {
       // Silent track failed: fall back to rendered captions in the player DOM.
@@ -530,6 +542,7 @@
       if (ccBtn && ccBtn.getAttribute('aria-pressed') === 'false') {
         ccBtn.click();
       }
+      showCaptionPreview('Waiting for YouTube captions (ensure CC is enabled)...');
     }
 
     // 2. Attach HTML5 <track> listeners for non-YouTube podcast/video players
