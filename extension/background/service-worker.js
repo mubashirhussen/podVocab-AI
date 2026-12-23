@@ -77,7 +77,17 @@ const JS_STOPWORDS = new Set([
   'reading', 'writing', 'learning', 'helping', 'trying', 'asking', 'telling', 'showing',
   'calling', 'moving', 'living', 'feeling', 'leaving', 'keeping', 'putting', 'turning',
   'bringing', 'holding', 'setting', 'giving', 'finding', 'knowing', 'saying', 'seeing',
-  'wanting', 'needing', 'whether', 'already', 'several'
+  'wanting', 'needing', 'whether', 'already', 'several',
+  'beautiful', 'wonderful', 'powerful', 'helpful', 'thankful', 'peaceful', 'colorful',
+  'continuous', 'continuously', 'improving', 'everything', 'anything', 'nothing',
+  'everyone', 'someone', 'understand', 'understanding', 'important', 'different',
+  'interesting', 'comfortable', 'impossible', 'available', 'necessary', 'excellent',
+  'fantastic', 'amazing', 'surprised', 'excited', 'obviously', 'naturally', 'seriously',
+  'generally', 'specially', 'originally', 'normally', 'currently', 'frequently',
+  'immediately', 'completely', 'absolutely', 'definitely', 'particularly', 'effectively',
+  'successfully', 'significantly', 'increasingly', 'traditional', 'professional',
+  'international', 'environment', 'information', 'technology', 'experience', 'government',
+  'community', 'communities', 'everybody', 'management', 'development', 'organization'
 ]);
 
 function classifyWordJS(word) {
@@ -239,11 +249,21 @@ async function extractTermsOffline(
     }
   }
 
-  // 2. Tokenize transcript once: prioritize C1/C2 glossary words, then rare/long words (>= 9 chars)
+  // 2. Tokenize transcript once: prioritize C1/C2 glossary words, then genuinely rare/hard words
   const tokens = (text || '').match(/\b[A-Za-z][A-Za-z0-9-]{1,}\b/g) || [];
   for (const tok of tokens) {
     const low = tok.toLowerCase();
-    if (seen.has(low) || JS_STOPWORDS.has(low)) continue;
+    const baseNoLy = low.endsWith('ly') && low.length > 5 ? low.slice(0, -2) : low;
+    const baseNoIng = low.endsWith('ing') && low.length > 5 ? low.slice(0, -3) : low;
+    if (
+      seen.has(low) ||
+      JS_STOPWORDS.has(low) ||
+      JS_STOPWORDS.has(baseNoLy) ||
+      JS_STOPWORDS.has(baseNoIng) ||
+      JS_STOPWORDS.has(baseNoIng + 'e')
+    ) {
+      continue;
+    }
     // Never repeat a word already detected in this listening session
     if (recentExtractedTerms.has(low)) continue;
 
@@ -258,7 +278,10 @@ async function extractTermsOffline(
 
     const isAcronym = /^[A-Z]{2,6}$/.test(tok) && !['THE', 'AND', 'FOR', 'YOU', 'ARE', 'NOT', 'USA'].includes(tok);
     const isMidProper = tok[0] === tok[0].toUpperCase() && !isAcronym && !text.startsWith(tok);
-    if (!isAcronym && (isMidProper || low.length < 8)) continue;
+    // Reject common everyday suffixes (-ly, -ful, -less, -ing, -ed, -ness, -er) for non-glossary words
+    const hasEverydaySuffix = /(ly|ful|less|ing|ed|ness|er|est)$/i.test(low);
+    const hasHardSuffix = /(ology|ological|asticity|morphism|cognition|genous|position|ization|itious|acious|escent|ment|tude)$/i.test(low);
+    if (!isAcronym && (isMidProper || hasEverydaySuffix || (low.length < 10 && !hasHardSuffix))) continue;
 
     const estLevel = classifyWordJS(tok);
     if (!passesFilter(estLevel)) continue;
